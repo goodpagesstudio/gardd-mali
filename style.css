@@ -60,7 +60,7 @@ p{margin:0 0 1.1em}
 @media (max-width:1080px){
   .header-inner{min-height:66px;gap:.6rem;position:relative}
   .nav{margin-left:auto}
-  .brand{margin-right:auto}
+  .brand{margin-right:auto;min-width:0}
   .brand .emblem{width:36px;height:36px}
   .brand-name{font-size:1.2rem}
   .brand-sub{display:none}
@@ -69,13 +69,17 @@ p{margin:0 0 1.1em}
   .nav.is-open ul{display:flex}
   .nav a{padding:.8rem .9rem;border-radius:12px;font-size:1.05rem}
 }
-@media (max-width:380px){
-  .header-inner{gap:.45rem}
-  .brand{gap:.45rem}
+@media (max-width:480px){
+  .header-inner{gap:.5rem}
+  .brand{gap:.5rem}
   .brand .emblem{width:32px;height:32px}
-  .brand-name{font-size:1.1rem}
-  .menu-btn{padding:.5rem .75rem}
-  .lang a,.lang span{min-width:31px}
+  .brand-name{font-size:1.12rem}
+  .menu-btn{padding:.5rem .75rem;font-size:.88rem}
+  .lang a,.lang span{min-width:30px;padding:0 .35rem}
+}
+@media (max-width:340px){
+  .brand-name{font-size:1rem}
+  .menu-btn span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 }
 
 /* Hero */
@@ -253,3 +257,26 @@ p{margin:0 0 1.1em}
   .actions .btn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Compact mobile header: keep wordmark, FR|EN and Menu comfortably inside both edges */
+@media (max-width:600px){
+  .site-header .wrap{width:min(100% - 2rem,var(--max))}
+  .header-inner{gap:.5rem}
+  .brand{gap:.5rem}
+  .brand .emblem{width:32px;height:32px}
+  .brand-name{font-size:1.1rem}
+  .menu-btn{padding:.5rem .75rem;font-size:.88rem}
+  .lang a,.lang span{min-width:30px;padding:0 .35rem}
+}
+@media (max-width:340px){
+  .brand-name{font-size:1rem}
+}
+@media (max-width:380px){
+  .header-inner{gap:.4rem}
+  .brand{gap:.4rem}
+  .brand .emblem{width:30px;height:30px}
+  .brand-name{font-size:1.04rem}
+  .menu-btn{padding:.48rem .62rem;gap:.35rem}
+  .lang{padding:2px}
+  .lang a,.lang span{min-width:28px;padding:0 .25rem}
+}
