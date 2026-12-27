@@ -11,15 +11,16 @@ PAIRS = [
     ("programmes", "programmes.html", "en/programmes.html"),
     ("results", "resultats.html", "en/results.html"),
     ("publications", "publications.html", "en/publications.html"),
+    ("events", "evenements.html", "en/events.html"),
     ("partner", "partenariats.html", "en/partner.html"),
     ("support", "nous-soutenir.html", "en/support.html"),
     ("contact", "contact.html", "en/contact.html"),
 ]
 NAV = {
     "fr": [("home", "Accueil"), ("about", "À propos"), ("programmes", "Programmes"), ("results", "Résultats"),
-           ("publications", "Publications"), ("partner", "Partenariats"), ("support", "Soutenir"), ("contact", "Contact")],
+           ("publications", "Publications"), ("events", "Événements"), ("partner", "Partenariats"), ("support", "Soutenir"), ("contact", "Contact")],
     "en": [("home", "Home"), ("about", "About"), ("programmes", "Programmes"), ("results", "Results"),
-           ("publications", "Publications"), ("partner", "Partner"), ("support", "Support"), ("contact", "Contact")],
+           ("publications", "Publications"), ("events", "Events"), ("partner", "Partner"), ("support", "Support"), ("contact", "Contact")],
 }
 FILE = {k: {"fr": fr, "en": en} for k, fr, en in PAIRS}
 
@@ -333,6 +334,43 @@ def photo_figure(lang, src, w, h, alt, caption, portrait=False):
     cls = "shot portrait" if portrait else "shot"
     return f'''<figure class="{cls}"><img src="{asset(src, lang)}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async"><figcaption>{caption}</figcaption></figure>'''
 
+# Real field photos (visually checked: outdoor / community / garden scenes, no documents).
+FIELD = [
+ ("jardin-maraicher", 625, 625,
+  "Planches de laitues et d’oignons dans un jardin maraîcher au Mali", "Lettuce and onion beds in a market garden in Mali",
+  "Jardin maraîcher et agroécologie au Mali", "Market garden and agroecology in Mali"),
+ ("cultures-maraicheres", 625, 625,
+  "Cultures maraîchères verdoyantes dans un jardin au Mali", "Lush vegetable crops in a garden in Mali",
+  "Cultures maraîchères en plein champ", "Vegetable crops grown in the field"),
+ ("arrosage-jardin-communautaire", 625, 625,
+  "Des femmes arrosent les planches d’un jardin communautaire au Mali", "Women watering the beds of a community garden in Mali",
+  "Arrosage d’un jardin communautaire", "Watering a community garden"),
+ ("point-eau-jardin", 625, 625,
+  "Une femme remplit un seau à un point d’eau près d’un jardin au Mali", "A woman filling a bucket at a water point beside a garden in Mali",
+  "Accès à l’eau pour le maraîchage", "Access to water for market gardening"),
+ ("jeunes-arbres", 625, 625,
+  "Jeunes arbres plantés dans un jardin au Mali", "Young trees planted in a garden in Mali",
+  "Jeunes arbres et reboisement", "Young trees and reforestation"),
+ ("preparation-plants", 471, 352,
+  "Des femmes préparent de jeunes plants en pots", "Women preparing young seedlings in pots",
+  "Préparation de plants en pépinière", "Preparing seedlings for the nursery"),
+ ("plantation-jeune-plant", 434, 578,
+  "Un homme met en terre un jeune plant dans un champ", "A man planting a young seedling in a field",
+  "Plantation d’un jeune plant", "Planting a young seedling"),
+ ("travaux-champ-communautaire", 649, 487,
+  "Des membres de la communauté travaillent ensemble dans un champ", "Community members working together in a field",
+  "Travaux communautaires de terrain", "Community field work"),
+]
+FIELD_BY = {f[0]: f for f in FIELD}
+
+def field_figure(lang, key):
+    _, w, h, alt_fr, alt_en, cap_fr, cap_en = FIELD_BY[key]
+    return (f'<figure class="shot field"><img src="{asset("assets/img/field/" + key + ".jpg", lang)}" width="{w}" height="{h}" '
+            f'alt="{L(lang, alt_fr, alt_en)}" loading="lazy" decoding="async"><figcaption>{L(lang, cap_fr, cap_en)}</figcaption></figure>')
+
+def field_grid(lang, keys, cls="field-grid"):
+    return f'<div class="{cls}">' + "".join(field_figure(lang, k) for k in keys) + "</div>"
+
 def home(lang):
     tag = L(lang, "Des communautés actrices de leur développement humain et environnemental durable",
             "Communities driving their own sustainable human and environmental development")
@@ -369,6 +407,10 @@ def home(lang):
 <section class="section section-alt"><div class="wrap split highlight">
   <div class="prose"><p class="kicker">{L(lang,"Engagement international","International engagement")}</p><h2>{L(lang,"Reçu à l’Ambassade des Pays-Bas au Mali","Received at the Embassy of the Netherlands in Mali")}</h2><p>{L(lang,"Le 29 juillet 2026, GARDD-MALI a été reçu à l’Ambassade des Pays-Bas au Mali.","On July 29, 2026, GARDD-MALI was received at the Embassy of the Netherlands in Mali.")}</p><a class="btn btn-ghost" href="{href("results", lang, lang)}">{L(lang,"Voir les résultats","See the results")}</a></div>
   {photo_figure(lang, "assets/img/ambassade-pays-bas-2026.jpg", 1200, 900, embassy_alt, embassy_cap)}
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="section-head section-head-row"><div><p class="kicker">{L(lang,"Sur le terrain","In the field")}</p><h2>{L(lang,"GARDD-MALI en action auprès des communautés","GARDD-MALI working alongside communities")}</h2><p>{L(lang,"Jardins maraîchers, préparation de plants, plantation d’arbres et travaux communautaires : quelques images de nos activités de terrain au Mali.","Market gardens, seedling preparation, tree planting and community work: a few images of our field activities in Mali.")}</p></div><a class="btn btn-ghost" href="{href("results", lang, lang)}">{L(lang,"Voir toutes les photos","See all photos")}</a></div>
+  {field_grid(lang, ["jardin-maraicher", "arrosage-jardin-communautaire", "jeunes-arbres", "preparation-plants"])}
 </div></section>
 {cta_band(lang)}'''
     title = L(lang, "GARDD-MALI · Développement durable au Mali", "GARDD-MALI · Sustainable development in Mali")
@@ -463,57 +505,182 @@ def results(lang):
                     "Received at the Embassy of the Netherlands in Mali, July 29, 2026")
     au_cap = L(lang, "GARDD-MALI à l’Union africaine", "GARDD-MALI at the African Union")
     cdc_cap = L(lang, "GARDD-MALI à Africa CDC", "GARDD-MALI at Africa CDC")
-    placeholders = "".join(
-        f'''<div class="photo-ph">{icon("photo")}<span>{L(lang,"Photo de projet ou de communauté","Project or community photo")}</span><span class="pill">{L(lang,"Emplacement réservé","Placeholder")}</span></div>'''
-        for _ in range(3))
     body = page_hero(L(lang, "Résultats", "Results"), L(lang, "Résultats de terrain", "Field results"),
-        L(lang, "Temps forts de l’engagement de GARDD-MALI, et espaces réservés aux projets et photos de terrain.",
-          "Highlights of GARDD-MALI’s engagement, and spaces reserved for future field projects and photos.")) + f'''
+        L(lang, "Nos activités de terrain auprès des communautés et les temps forts de l’engagement de GARDD-MALI.",
+          "Our field activities alongside communities and the highlights of GARDD-MALI’s engagement.")) + f'''
 <section class="section"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Engagement international","International engagement")}</p><h2>{L(lang,"Rencontres et représentations","Meetings and representation")}</h2></div>
-  <div class="gallery-feature">
+  <div class="section-head"><p class="kicker">{L(lang,"Sur le terrain","In the field")}</p><h2>{L(lang,"Activités de terrain et actions communautaires","Field activities and community action")}</h2><p>{L(lang,"Jardins maraîchers, agroécologie, préparation de plants, plantation d’arbres et travaux communautaires au Mali.","Market gardens, agroecology, seedling preparation, tree planting and community field work in Mali.")}</p></div>
+  {field_grid(lang, [f[0] for f in FIELD])}
+  <p class="gallery-note">{L(lang,"D’autres photos et récits de projets seront ajoutés au fur et à mesure de leur validation par GARDD-MALI.",
+    "More photos and project stories will be added as GARDD-MALI approves them.")}</p>
+</div></section>
+<section class="section section-alt"><div class="wrap">
+  <div class="section-head"><p class="kicker">{L(lang,"Engagement international","International engagement")}</p><h2>{L(lang,"Rencontres et représentations","Meetings and representation")}</h2><p>{L(lang,"GARDD-MALI porte la voix des communautés auprès de ses partenaires au Mali et à l’international.","GARDD-MALI brings the voice of communities to its partners in Mali and internationally.")}</p></div>
+  <div class="engage-grid">
     {photo_figure(lang, "assets/img/ambassade-pays-bas-2026.jpg", 1200, 900, embassy_cap, embassy_cap)}
-  </div>
-  <div class="gallery-portraits">
     {photo_figure(lang, "assets/img/union-africaine.jpg", 1200, 1600, au_cap, au_cap, True)}
     {photo_figure(lang, "assets/img/africa-cdc.jpg", 1200, 1600, cdc_cap, cdc_cap, True)}
   </div>
-</div></section>
-<section class="section section-alt"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"À venir","Coming soon")}</p><h2>{L(lang,"Projets et photos de terrain","Field projects and photos")}</h2><p>{L(lang,"Ces emplacements sont réservés aux projets de terrain et aux photos de communauté, une fois que GARDD-MALI aura confirmé ce qui peut être publié.",
-    "These spaces are reserved for field projects and community photos, once GARDD-MALI confirms what can be published.")}</p></div>
-  <div class="photo-grid">{placeholders}</div>
+  <div class="actions"><a class="btn btn-ghost" href="{href("events", lang, lang)}">{L(lang,"Voir les événements et visites","See events and visits")}</a></div>
 </div></section>
 {cta_band(lang)}'''
     return (L(lang, "Résultats · GARDD-MALI", "Results · GARDD-MALI"),
-            L(lang, "Résultats et temps forts de GARDD-MALI, dont la réception à l’Ambassade des Pays-Bas au Mali le 29 juillet 2026.",
-              "GARDD-MALI results and highlights, including the reception at the Embassy of the Netherlands in Mali on July 29, 2026."), body)
+            L(lang, "Résultats de terrain de GARDD-MALI : activités communautaires, jardins maraîchers, reboisement et engagement international.",
+              "GARDD-MALI field results: community activities, market gardens, reforestation and international engagement."), body)
+
+PUB_CATS = [
+ ("research", "Articles scientifiques &amp; recherche", "Scientific articles &amp; research papers"),
+ ("analysis", "Analyses &amp; tribunes", "Analyses &amp; opinion"),
+ ("blog", "Blog de terrain", "Field blog"),
+ ("reports", "Rapports", "Reports"),
+]
 
 def publications(lang):
-    cats = [
-      (L(lang, "Rapports publics", "Public reports"),
-       L(lang, "Emplacement réservé aux rapports que GARDD-MALI choisira de publier.",
-         "Placeholder for the reports GARDD-MALI chooses to publish.")),
-      (L(lang, "Documents de présentation", "Presentation documents"),
-       L(lang, "Emplacement réservé aux documents publics de présentation de l’organisation.",
-         "Placeholder for public documents presenting the organization.")),
-      (L(lang, "Autres publications", "Other publications"),
-       L(lang, "Emplacement réservé à d’autres publications approuvées par GARDD-MALI.",
-         "Placeholder for other publications approved by GARDD-MALI.")),
+    soon = L(lang, "Bientôt disponible", "Coming soon")
+    items = [
+      ("research", L(lang, "Article scientifique", "Scientific article"),
+       L(lang, "Emplacement réservé à un article scientifique ou un travail de recherche de l’équipe de GARDD-MALI ou de chercheurs partenaires.",
+         "Placeholder for a scientific article or research paper by the GARDD-MALI team or partner researchers.")),
+      ("analysis", L(lang, "Analyse ou tribune", "Analysis or opinion piece"),
+       L(lang, "Emplacement réservé à une analyse ou une tribune sur le développement durable, le changement climatique, l’agroécologie, la biodiversité ou l’agriculture.",
+         "Placeholder for an analysis or opinion piece on sustainable development, climate change, agroecology, biodiversity or agriculture.")),
+      ("blog", L(lang, "Article du blog de terrain", "Field blog post"),
+       L(lang, "Emplacement réservé à un article de blog : expériences de terrain, leçons apprises, actualités des projets et recommandations pratiques.",
+         "Placeholder for a blog post: field experiences, lessons learned, project updates and practical recommendations.")),
+      ("reports", L(lang, "Rapport public", "Public report"),
+       L(lang, "Emplacement réservé aux rapports publics que GARDD-MALI préparera et approuvera pour publication.",
+         "Placeholder for the public reports GARDD-MALI prepares and approves for publication.")),
     ]
-    rows = "".join(f'''<div class="pub"><div class="doc-icon" aria-hidden="true">PDF</div><div><h3>{c}</h3><p>{d}</p></div><div class="status"><span class="pill">{L(lang,"À venir","Coming soon")}</span></div></div>''' for c, d in cats)
-    body = page_hero("Publications", "Publications",
-        L(lang, "Cette page accueillera les publications publiques de GARDD-MALI.",
-          "This page will host GARDD-MALI’s public publications.")) + f'''
+    cat_label = {k: L(lang, fr, en) for k, fr, en in PUB_CATS}
+    cards = "".join(f'''<article class="pub-card" data-cat="{cat}">
+      <div class="pub-top"><span class="badge badge-{cat}">{cat_label[cat]}</span><span class="pill">{soon}</span></div>
+      <h3>{title}</h3>
+      <p class="pub-meta"><span>{L(lang,"Date : à venir","Date: to be announced")}</span><span aria-hidden="true">·</span><span>{L(lang,"Auteur(s) : à confirmer","Author(s): to be confirmed")}</span></p>
+      <p class="pub-summary">{summary}</p>
+      <div class="pub-actions"><span class="btn btn-ghost is-disabled" aria-disabled="true">{L(lang,"Lire","Read")}</span><span class="btn btn-ghost is-disabled" aria-disabled="true">{L(lang,"Télécharger PDF","Download PDF")}</span></div>
+    </article>''' for cat, title, summary in items)
+    tabs = f'<button type="button" class="filter-tab is-active" data-filter="all" aria-pressed="true">{L(lang,"Tout","All")}</button>' + "".join(
+        f'<button type="button" class="filter-tab" data-filter="{k}" aria-pressed="false">{L(lang, fr, en)}</button>' for k, fr, en in PUB_CATS)
+    cat_intro = {
+      "research": L(lang, "Articles et travaux de recherche de l’équipe et de chercheurs partenaires.", "Articles and research by the team and partner researchers."),
+      "analysis": L(lang, "Réflexions sur le développement durable, le climat, l’agroécologie, la biodiversité et l’agriculture.", "Reflections on sustainable development, climate, agroecology, biodiversity and agriculture."),
+      "blog": L(lang, "Expériences de terrain, leçons apprises, actualités des projets et recommandations pratiques.", "Field experiences, lessons learned, project updates and practical recommendations."),
+      "reports": L(lang, "Rapports publics, publiés après validation par GARDD-MALI.", "Public reports, published after approval by GARDD-MALI."),
+    }
+    cat_list = "".join(f'<li><strong>{L(lang, fr, en)}</strong><span>{cat_intro[k]}</span></li>' for k, fr, en in PUB_CATS)
+    body = page_hero("Publications",
+        L(lang, "Publications scientifiques, Rapports &amp; Blog", "Scientific Publications, Reports &amp; Blog"),
+        L(lang, "Articles scientifiques, analyses, blog de terrain et rapports publics de GARDD-MALI. Les premières publications seront mises en ligne prochainement.",
+          "Scientific articles, analyses, field blog and public reports from GARDD-MALI. The first publications will be posted soon.")) + f'''
 <section class="section"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Bibliothèque","Library")}</p><h2>{L(lang,"Documents à venir","Documents coming soon")}</h2><p>{L(lang,"Les rubriques ci-dessous sont des emplacements réservés, prêts à accueillir les rapports publics que GARDD-MALI approuvera.",
-    "The sections below are clearly labeled placeholders, ready for the public reports GARDD-MALI approves.")}</p></div>
-  <div class="pub-list">{rows}</div>
+  <div class="section-head"><p class="kicker">{L(lang,"Rubriques","Categories")}</p><h2>{L(lang,"Quatre rubriques pour suivre nos travaux","Four categories to follow our work")}</h2></div>
+  <ul class="cat-overview">{cat_list}</ul>
+</div></section>
+<section class="section section-alt"><div class="wrap">
+  <div class="section-head"><p class="kicker">{L(lang,"Bibliothèque","Library")}</p><h2>{L(lang,"Publications à venir","Upcoming publications")}</h2><p>{L(lang,"Les fiches ci-dessous sont des emplacements réservés, clairement identifiés. Aucun contenu n’est publié avant validation par GARDD-MALI.",
+    "The cards below are clearly labeled placeholders. No content is published before approval by GARDD-MALI.")}</p></div>
+  <div class="filter-tabs" role="group" aria-label="{L(lang,"Filtrer par rubrique","Filter by category")}">{tabs}</div>
+  <p class="filter-count" aria-live="polite" data-one="{L(lang,"publication affichée","publication shown")}" data-many="{L(lang,"publications affichées","publications shown")}"></p>
+  <div class="pub-cards" id="pub-cards">{cards}</div>
+</div></section>
+{cta_band(lang)}
+<script>
+(function(){{
+  var tabs=[].slice.call(document.querySelectorAll('.filter-tab'));
+  var cards=[].slice.call(document.querySelectorAll('.pub-card'));
+  var count=document.querySelector('.filter-count');
+  if(!tabs.length) return;
+  function apply(f){{
+    var n=0;
+    cards.forEach(function(c){{ var show=(f==='all'||c.getAttribute('data-cat')===f); c.hidden=!show; if(show) n++; }});
+    tabs.forEach(function(t){{ var on=t.getAttribute('data-filter')===f; t.classList.toggle('is-active',on); t.setAttribute('aria-pressed',on?'true':'false'); }});
+    if(count) count.textContent=n+' '+(n>1?count.getAttribute('data-many'):count.getAttribute('data-one'));
+  }}
+  tabs.forEach(function(t){{ t.addEventListener('click', function(){{ apply(t.getAttribute('data-filter')); }}); }});
+  apply('all');
+}})();
+</script>'''
+    return (L(lang, "Publications scientifiques, Rapports &amp; Blog · GARDD-MALI", "Scientific Publications, Reports &amp; Blog · GARDD-MALI"),
+            L(lang, "Publications scientifiques, rapports et blog de terrain de GARDD-MALI : articles scientifiques et recherche, analyses et tribunes, blog de terrain, rapports.",
+              "GARDD-MALI scientific publications, reports and field blog: scientific articles and research, analyses and opinion, field blog, reports."), body)
+
+def events(lang):
+    t = T[lang]
+    embassy_alt = L(lang, "Délégation de GARDD-MALI reçue à l’Ambassade des Pays-Bas au Mali",
+                    "GARDD-MALI delegation received at the Embassy of the Netherlands in Mali")
+    review = L(lang, "Les événements sont publiés après validation par GARDD-MALI.",
+               "Events are published after review by GARDD-MALI.")
+    subj = L(lang, "Proposition%20d%E2%80%99%C3%A9v%C3%A9nement%20%E2%80%93%20GARDD-MALI",
+             "Event%20proposal%20%E2%80%93%20GARDD-MALI")
+    body = page_hero(L(lang, "Agenda", "Agenda"), L(lang, "Événements &amp; Visites", "Events &amp; Visits"),
+        L(lang, "Les visites, rencontres et événements de GARDD-MALI, au Mali et à l’international.",
+          "GARDD-MALI’s visits, meetings and events, in Mali and internationally.")) + f'''
+<section class="section"><div class="wrap">
+  <div class="section-head"><p class="kicker">{L(lang,"Événements","Events")}</p><h2>{L(lang,"Visites et rencontres","Visits and meetings")}</h2></div>
+  <div class="event-grid">
+    <article class="event-card">
+      <div class="event-media"><img src="{asset("assets/img/ambassade-pays-bas-2026.jpg", lang)}" width="1200" height="900" alt="{embassy_alt}" loading="lazy" decoding="async"></div>
+      <div class="event-body">
+        <span class="badge badge-visit">{L(lang,"Visite","Visit")}</span>
+        <h3>{L(lang,"Réception à l’Ambassade des Pays-Bas au Mali","Reception at the Embassy of the Netherlands in Mali")}</h3>
+        <ul class="event-meta">
+          <li><span class="lbl">{L(lang,"Date","Date")}</span><time datetime="2026-07-29">{L(lang,"29 juillet 2026","July 29, 2026")}</time></li>
+          <li><span class="lbl">{L(lang,"Lieu","Venue")}</span><span>{L(lang,"Ambassade des Pays-Bas au Mali","Embassy of the Netherlands in Mali")}</span></li>
+        </ul>
+        <p>{L(lang,"Le 29 juillet 2026, GARDD-MALI a eu l’honneur d’être reçu à l’Ambassade des Pays-Bas au Mali.",
+              "On July 29, 2026, GARDD-MALI had the honour of being received at the Embassy of the Netherlands in Mali.")}</p>
+      </div>
+    </article>
+    <article class="event-card event-soon">
+      <div class="event-media event-media-ph" aria-hidden="true">{icon("people")}</div>
+      <div class="event-body">
+        <span class="pill">{L(lang,"À venir","Coming soon")}</span>
+        <h3>{L(lang,"Prochains événements et visites","Upcoming events and visits")}</h3>
+        <ul class="event-meta">
+          <li><span class="lbl">{L(lang,"Date","Date")}</span><span>{L(lang,"À annoncer","To be announced")}</span></li>
+          <li><span class="lbl">{L(lang,"Lieu","Venue")}</span><span>{L(lang,"À annoncer","To be announced")}</span></li>
+        </ul>
+        <p>{L(lang,"Les prochains événements et visites de GARDD-MALI seront annoncés ici.",
+              "GARDD-MALI’s upcoming events and visits will be announced here.")}</p>
+        <!-- Optional external registration link, once an event provides one:
+        <a class="btn btn-primary" href="REGISTRATION_URL" target="_blank" rel="noopener">{L(lang,"S’inscrire","Register")}</a>
+        -->
+      </div>
+    </article>
+  </div>
+  <p class="review-note">{review}</p>
+</div></section>
+<section class="section section-alt" id="proposer"><div class="wrap propose">
+  <div class="prose">
+    <p class="kicker">{L(lang,"Participer","Get involved")}</p>
+    <h2>{L(lang,"Proposer un événement","Propose an event")}</h2>
+    <p>{L(lang,"Vous organisez un événement, une rencontre ou une visite en lien avec le développement durable au Mali ? Écrivez-nous pour le proposer à GARDD-MALI. Merci d’indiquer le titre, la description, la date et l’heure, le lieu, l’organisateur et ses coordonnées, ainsi que toute information utile.",
+      "Are you organising an event, meeting or visit related to sustainable development in Mali? Write to us to propose it to GARDD-MALI. Please include the title, description, date and time, venue, organiser and contact details, and any useful information.")}</p>
+    <div class="actions"><a class="btn btn-primary" href="mailto:{EMAIL}?subject={subj}">{L(lang,"Proposer un événement par e-mail","Propose an event by email")}</a></div>
+    <p class="email-plain">{L(lang,"Adresse e-mail :","Email address:")} <a href="mailto:{EMAIL}">{EMAIL.replace("@", "@<wbr>")}</a></p>
+    <p class="review-note">{review}</p>
+  </div>
+  <div class="form-slot">
+    <!--
+      GOOGLE FORM — ready spot for a GARDD-MALI form (owned by GARDD-MALI).
+      Option A, link button: replace the placeholder below with
+        <a class="btn btn-accent" href="https://forms.gle/XXXXXXXX" target="_blank" rel="noopener">FORM_BUTTON_LABEL</a>
+      Option B, embed: replace the placeholder below with
+        <iframe src="https://docs.google.com/forms/d/e/FORM_ID/viewform?embedded=true" title="FORM_TITLE" width="100%" height="900" loading="lazy">…</iframe>
+      Keep the site static: no login, no back-end storage.
+    -->
+    <div class="form-slot-ph">
+      <div class="icon">{icon("mail")}</div>
+      <p class="form-slot-title">{L(lang,"Formulaire de proposition","Proposal form")}</p>
+      <p>{L(lang,"Un formulaire en ligne pourra être proposé ici. En attendant, écrivez-nous par e-mail.","An online form may be offered here. In the meantime, please write to us by email.")}</p>
+      <span class="pill">{L(lang,"Bientôt disponible","Coming soon")}</span>
+    </div>
+  </div>
 </div></section>
 {cta_band(lang)}'''
-    return ("Publications · GARDD-MALI",
-            L(lang, "Publications de GARDD-MALI : emplacements réservés aux documents publics à venir.",
-              "GARDD-MALI publications: placeholders for upcoming public documents."), body)
+    return (L(lang, "Événements &amp; Visites · GARDD-MALI", "Events &amp; Visits · GARDD-MALI"),
+            L(lang, "Événements et visites de GARDD-MALI, dont la réception à l’Ambassade des Pays-Bas au Mali le 29 juillet 2026, et comment proposer un événement.",
+              "GARDD-MALI events and visits, including the reception at the Embassy of the Netherlands in Mali on July 29, 2026, and how to propose an event."), body)
 
 def partner(lang):
     t = T[lang]
@@ -556,10 +723,10 @@ def support(lang):
         L(lang, "Votre soutien aide les communautés à être actrices de leur développement humain et environnemental durable.",
           "Your support helps communities drive their own sustainable human and environmental development.")) + f'''
 <section class="section"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Contribuer","Contribute")}</p><h2>{L(lang,"Comment contribuer","Ways to contribute")}</h2></div>
+  <div class="section-head"><p class="kicker">{L(lang,"Contribuer","Contribute")}</p><h2>{L(lang,"Comment contribuer","Ways to contribute")}</h2><p>{L(lang,"Chacun peut contribuer, à sa mesure, au développement humain et environnemental durable des communautés.","Everyone can contribute, in their own way, to the sustainable human and environmental development of communities.")}</p></div>
   <div class="partner-types">{way_cards}</div>
 </div></section>
-<section class="section section-alt"><div class="wrap split">
+<section class="section section-alt"><div class="wrap split support-split">
   <div class="prose"><p class="kicker">{L(lang,"Impact","Impact")}</p><h2>{L(lang,"Ce que votre soutien rend possible","What support makes possible")}</h2>
     <ul class="bullets">{enables}</ul>
   </div>
@@ -605,7 +772,7 @@ def contact(lang):
               "Contact GARDD-MALI in Sikasso or Bamako, by email or phone."), body)
 
 BUILDERS = {"home": home, "about": about, "programmes": programmes, "results": results,
-            "publications": publications, "partner": partner, "support": support, "contact": contact}
+            "publications": publications, "events": events, "partner": partner, "support": support, "contact": contact}
 
 def main():
     root = os.path.dirname(os.path.abspath(__file__))
@@ -617,7 +784,7 @@ def main():
             with open(os.path.join(root, path), "w", encoding="utf-8") as f:
                 f.write(layout(lang, key, title, desc, body))
     open(os.path.join(root, ".nojekyll"), "w").close()
-    print("built 16 pages")
+    print("built", len(PAIRS) * 2, "pages")
 
 if __name__ == "__main__":
     main()
