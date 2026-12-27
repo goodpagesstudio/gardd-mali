@@ -12,13 +12,14 @@ PAIRS = [
     ("results", "resultats.html", "en/results.html"),
     ("publications", "publications.html", "en/publications.html"),
     ("partner", "partenariats.html", "en/partner.html"),
+    ("support", "nous-soutenir.html", "en/support.html"),
     ("contact", "contact.html", "en/contact.html"),
 ]
 NAV = {
     "fr": [("home", "Accueil"), ("about", "À propos"), ("programmes", "Programmes"), ("results", "Résultats"),
-           ("publications", "Publications"), ("partner", "Partenariats"), ("contact", "Contact")],
-    "en": [("home", "Home"), ("about", "About"), ("programmes", "Programmes"), ("results", "Field Results"),
-           ("publications", "Publications"), ("partner", "Partner With Us"), ("contact", "Contact")],
+           ("publications", "Publications"), ("partner", "Partenariats"), ("support", "Soutenir"), ("contact", "Contact")],
+    "en": [("home", "Home"), ("about", "About"), ("programmes", "Programmes"), ("results", "Results"),
+           ("publications", "Publications"), ("partner", "Partner"), ("support", "Support"), ("contact", "Contact")],
 }
 FILE = {k: {"fr": fr, "en": en} for k, fr, en in PAIRS}
 
@@ -31,21 +32,28 @@ def href(key, target_lang, from_lang):
 def asset(path, lang):
     return ("../" if lang == "en" else "") + path
 
-EMBLEM = '''<svg class="emblem" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect width="48" height="48" rx="13" fill="#1f4a33"/><circle cx="24" cy="17" r="7" fill="#c8913a"/><path d="M24 40V25" stroke="#f4efe4" stroke-width="2.2" stroke-linecap="round"/><path d="M24 31c-5 0-8-3-8.5-7.5 5 0 8 3 8.5 7.5z" fill="#9cc49a"/><path d="M24 27.5c4.5 0 7.5-2.8 8-7-4.5 0-7.5 2.8-8 7z" fill="#cfe3c6"/><path d="M9 40c5-2.5 10-2.5 15 0s10 2.5 15 0" stroke="#c8913a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>'''
+def L(lang, fr, en):
+    return fr if lang == "fr" else en
+
+def logo(lang, cls="logo"):
+    alt = "GARDD-MALI — Groupe Action Recherche pour le Développement Durable au Mali"
+    return f'<img class="{cls}" src="{asset("assets/img/logo-gardd.jpg", lang)}" width="560" height="217" alt="{alt}">'
 
 def icon(name):
-    s = 'fill="none" stroke="#1f4a33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'
+    s = 'fill="none" stroke="#1e5c2c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'
     P = {
       "agro": f'<path d="M12 21V11" {s}/><path d="M12 13c-4 0-6.5-2.5-7-6.5 4 0 6.5 2.5 7 6.5z" {s}/><path d="M12 10c3.5 0 6-2.3 6.5-6-3.5 0-6 2.3-6.5 6z" {s}/><path d="M4 21h16" {s}/>',
       "climate": f'<circle cx="12" cy="12" r="4" {s}/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" {s}/>',
-      "bio": f'<path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14z" {s}/><path d="M5 19c3-4 6-7 10-9" {s}/>',
+      "social": f'<path d="M4 20V10l8-6 8 6v10" {s}/><path d="M9 20v-6h6v6" {s}/>',
+      "rights": f'<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z" {s}/><path d="M9 12l2.2 2.2L15.5 10" {s}/>',
       "youth": f'<circle cx="9" cy="8" r="3" {s}/><circle cx="16.5" cy="9.5" r="2.4" {s}/><path d="M3.5 19c.5-3.5 2.7-5.5 5.5-5.5s5 2 5.5 5.5" {s}/><path d="M15 14.2c2.6 0 4.6 1.6 5.2 4.8" {s}/>',
-      "resilience": f'<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6z" {s}/><path d="M9 12l2.2 2.2L15.5 10" {s}/>',
-      "sustain": f'<circle cx="12" cy="12" r="9" {s}/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z" {s}/>',
+      "gov": f'<path d="M4 10h16M6 10v8M10 10v8M14 10v8M18 10v8M3 18h18M12 4l8 4H4z" {s}/>',
       "mail": f'<rect x="3" y="5" width="18" height="14" rx="2.5" {s}/><path d="M3.5 7l8.5 6 8.5-6" {s}/>',
       "phone": f'<path d="M5 4h3.5l1.8 4.5-2.2 1.4a11 11 0 0 0 5.9 5.9l1.4-2.2L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A15.5 15.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z" {s}/>',
       "pin": f'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" {s}/><circle cx="12" cy="10" r="2.4" {s}/>',
       "photo": f'<rect x="3" y="5" width="18" height="14" rx="2.5" {s}/><circle cx="9" cy="10" r="1.8" {s}/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5" {s}/>',
+      "people": f'<circle cx="12" cy="8" r="3.2" {s}/><path d="M5 20c.6-3.6 3.2-5.6 7-5.6s6.4 2 7 5.6" {s}/>',
+      "bank": f'<path d="M4 10h16M6 10v7M10 10v7M14 10v7M18 10v7M3 17h18M12 4l8 4H4z" {s}/>',
     }
     return f'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">{P[name]}</svg>'
 
@@ -66,51 +74,26 @@ SOCIALS = [
  ("YouTube", "https://youtube.com/@garddmali2021"),
 ]
 
+
 def socials_html():
     items = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{SOCIAL_ICONS[n]}<span>{n}</span></a></li>' for n, u in SOCIALS)
     return f'<ul class="socials">{items}</ul>'
 
-LANDSCAPE = '''<svg viewBox="0 0 520 560" role="img" aria-label="{alt}" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e3bf"/><stop offset="1" stop-color="#efc98f"/></linearGradient>
-<clipPath id="c"><rect width="520" height="560" rx="28"/></clipPath></defs>
-<g clip-path="url(#c)">
-<rect width="520" height="560" fill="url(#sky)"/>
-<circle cx="360" cy="170" r="78" fill="#d98a3c"/>
-<circle cx="360" cy="170" r="104" fill="none" stroke="#d98a3c" stroke-opacity=".35" stroke-width="2"/>
-<circle cx="360" cy="170" r="130" fill="none" stroke="#d98a3c" stroke-opacity=".2" stroke-width="2"/>
-<g fill="#a8502f" opacity=".55"><circle cx="70" cy="70" r="3"/><circle cx="90" cy="70" r="3"/><circle cx="110" cy="70" r="3"/><circle cx="70" cy="90" r="3"/><circle cx="90" cy="90" r="3"/><circle cx="110" cy="90" r="3"/><circle cx="80" cy="110" r="3"/><circle cx="100" cy="110" r="3"/></g>
-<path d="M0 330c80-40 150-30 230-8s190 10 290-30v268H0z" fill="#c8913a"/>
-<path d="M0 380c110-30 200-10 290 8s160 0 230-18v190H0z" fill="#b5762f"/>
-<path d="M0 440c120-26 230 4 320 10s140-10 200-20v130H0z" fill="#2f6a48"/>
-<path d="M0 500c140-20 260 8 340 10s130-8 180-14v64H0z" fill="#1f4a33"/>
-<g stroke="#f3e3c4" stroke-opacity=".55" stroke-width="2" fill="none"><path d="M0 462c120-22 230 4 320 10s140-8 200-18"/><path d="M0 482c120-22 230 4 320 10s140-8 200-18"/></g>
-<g><path d="M128 420v-92" stroke="#3b2a1c" stroke-width="7" stroke-linecap="round"/><path d="M128 350l-34-26M128 344l30-30" stroke="#3b2a1c" stroke-width="5" stroke-linecap="round"/><ellipse cx="126" cy="312" rx="78" ry="16" fill="#1f4a33"/><ellipse cx="100" cy="300" rx="40" ry="11" fill="#2f6a48"/></g>
-<g fill="#cfe3c6" opacity=".8">{millet}</g>
-</g></svg>'''
-millet = "".join(f'<path d="M{x} 520c-3-10 0-18 3-24 3 6 6 14 3 24z"/>' for x in range(30, 520, 34)) + "".join(f'<path d="M{x} 546c-3-9 0-16 3-21 3 5 6 12 3 21z"/>' for x in range(14, 520, 34))
-LANDSCAPE = LANDSCAPE.replace("{millet}", millet)
-
-PATTERN = '''<svg class="pattern" viewBox="0 0 300 300" aria-hidden="true" focusable="false"><g fill="none" stroke="#f3e3c4" stroke-width="2">{rings}</g><g fill="none" stroke="#c8913a" stroke-width="2">{dots}</g></svg>'''
-PATTERN = PATTERN.replace("{rings}", "".join(f'<circle cx="150" cy="150" r="{r}"/>' for r in range(20, 150, 22)))
-PATTERN = PATTERN.replace("{dots}", "".join(f'<path d="M{x} {y}l6 6-6 6-6-6z"/>' for x in range(20, 300, 40) for y in range(20, 300, 40)))
-
-MARK = '''<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="none" stroke="#c8913a" stroke-width="2"/><path d="M32 50V26" stroke="#f4efe4" stroke-width="2.5" stroke-linecap="round"/><path d="M32 38c-7 0-11-4-12-10 7 0 11 4 12 10z" fill="#9cc49a"/><path d="M32 33c6 0 10-3.6 10.8-9.4C36.6 23.6 32.6 27.2 32 33z" fill="#cfe3c6"/><circle cx="32" cy="20" r="5" fill="#c8913a"/></svg>'''
-
 T = {
  "fr": dict(skip="Aller au contenu", menu="Menu", nav_label="Navigation principale", lang_label="Langue",
-            brand_sub="Développement durable · Mali",
-            foot_about="Groupe Action Recherche pour le Développement Durable au Mali, organisation de la société civile à but non lucratif.",
+            foot_about="Groupe Action Recherche pour le Développement Durable au Mali. Des communautés actrices de leur développement humain et environnemental durable.",
             foot_links="Pages", foot_contact="Contact", follow="Suivez-nous",
             credit='Site réalisé par <a href="https://goodpagesstudio.github.io/">Good Pages Studio</a>',
-            rights="© 2026 GARDD-MALI", location="Mali",
-            subj_partner="Partenariat%20avec%20GARDD-MALI", subj_contact="Contact%20GARDD-MALI"),
+            rights="© 2026 GARDD-MALI",
+            subj_partner="Partenariat%20avec%20GARDD-MALI", subj_contact="Contact%20GARDD-MALI",
+            subj_support="Soutenir%20GARDD-MALI"),
  "en": dict(skip="Skip to content", menu="Menu", nav_label="Main navigation", lang_label="Language",
-            brand_sub="Sustainable development · Mali",
-            foot_about="Groupe Action Recherche pour le Développement Durable au Mali, a non-profit civil society organization.",
+            foot_about="Action Research Group for Sustainable Development in Mali. Communities driving their own sustainable human and environmental development.",
             foot_links="Pages", foot_contact="Contact", follow="Follow us",
             credit='Site by <a href="https://goodpagesstudio.github.io/">Good Pages Studio</a>',
-            rights="© 2026 GARDD-MALI", location="Mali",
-            subj_partner="Partnership%20with%20GARDD-MALI", subj_contact="Contact%20GARDD-MALI"),
+            rights="© 2026 GARDD-MALI",
+            subj_partner="Partnership%20with%20GARDD-MALI", subj_contact="Contact%20GARDD-MALI",
+            subj_support="Supporting%20GARDD-MALI"),
 }
 
 def layout(lang, key, title, desc, body):
@@ -129,6 +112,10 @@ def layout(lang, key, title, desc, body):
     home = href("home", lang, lang)
     foot_links = "".join(f'<li><a href="{href(k, lang, lang)}">{label}</a></li>' for k, label in NAV[lang])
     og_locale = "fr_FR" if lang == "fr" else "en_US"
+    seat = L(lang, "Siège social : Sikasso, Quartier Kamalé Sirakoro, Route de Koutiala",
+             "Head office: Sikasso, Kamalé Sirakoro District, Koutiala Road")
+    coord = L(lang, "Bureau de coordination : Bamako, Faladiè, près de l’IJA",
+              "Coordination office: Bamako, Faladiè, near the IJA")
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -136,7 +123,7 @@ def layout(lang, key, title, desc, body):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#1f4a33">
+<meta name="theme-color" content="#2E7D3A">
 <link rel="canonical" href="{BASE}{cur_file}">
 <link rel="alternate" hreflang="fr" href="{BASE}{fr_file}">
 <link rel="alternate" hreflang="en" href="{BASE}{en_file}">
@@ -146,7 +133,10 @@ def layout(lang, key, title, desc, body):
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{og_locale}">
 <meta property="og:url" content="{BASE}{cur_file}">
-<link rel="icon" href="{asset("assets/favicon.svg", lang)}" type="image/svg+xml">
+<meta property="og:image" content="{BASE}assets/img/logo-gardd.jpg">
+<link rel="icon" href="{asset("assets/favicon-32.png", lang)}" type="image/png" sizes="32x32">
+<link rel="icon" href="{asset("assets/icon-192.png", lang)}" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{asset("assets/apple-touch-icon.png", lang)}">
 <link rel="preload" href="{asset("assets/fonts/fraunces.ttf", lang)}" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="{asset("assets/fonts/inter.ttf", lang)}" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="{asset("style.css", lang)}">
@@ -155,7 +145,7 @@ def layout(lang, key, title, desc, body):
 <a class="skip" href="#main">{t["skip"]}</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="{home}" aria-label="GARDD-MALI">{EMBLEM}<span class="brand-text"><span class="brand-name">GARDD-MALI</span><span class="brand-sub">{t["brand_sub"]}</span></span></a>
+    <a class="brand" href="{home}" aria-label="GARDD-MALI">{logo(lang)}</a>
     {switch}
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"><i></i></span><span>{t["menu"]}</span></button>
     <nav class="nav" id="site-nav" aria-label="{t["nav_label"]}"><ul>{nav}</ul></nav>
@@ -167,7 +157,7 @@ def layout(lang, key, title, desc, body):
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <a class="brand" href="{home}">{EMBLEM}<span class="brand-text"><span class="brand-name">GARDD-MALI</span><span class="brand-sub">{t["brand_sub"]}</span></span></a>
+      <a class="brand footer-brand" href="{home}" aria-label="GARDD-MALI">{logo(lang, "logo logo-footer")}</a>
       <p>{t["foot_about"]}</p>
       <p style="margin-bottom:.2rem;font-weight:600;color:#fbf7ee">{t["follow"]}</p>
       {socials_html()}
@@ -179,10 +169,11 @@ def layout(lang, key, title, desc, body):
     <div>
       <h2>{t["foot_contact"]}</h2>
       <ul>
+        <li>{seat}</li>
+        <li>{coord}</li>
         <li><a href="mailto:{EMAIL}">{EMAIL.replace("@", "@<wbr>")}</a></li>
         <li><a href="tel:+22375830310">+223 75 83 03 10</a></li>
-        <li><a href="tel:+22370583654">+223 70 58 36 54</a></li>
-        <li>{t["location"]}</li>
+        <li><a href="tel:+22396102042">+223 96 10 20 42</a></li>
       </ul>
     </div>
   </div>
@@ -196,226 +187,412 @@ def layout(lang, key, title, desc, body):
   btn.addEventListener('click', function(){{ set(btn.getAttribute('aria-expanded')!=='true'); }});
   document.addEventListener('keydown', function(e){{ if(e.key==='Escape' && btn.getAttribute('aria-expanded')==='true'){{ set(false); btn.focus(); }} }});
   document.addEventListener('click', function(e){{ if(!nav.contains(e.target) && !btn.contains(e.target)) set(false); }});
-  window.addEventListener('resize', function(){{ if(window.innerWidth>1080) set(false); }});
+  window.addEventListener('resize', function(){{ if(window.innerWidth>1180) set(false); }});
 }})();
 </script>
 </body>
 </html>
 '''
 
-FOCUS = [
- ("agro", "agroecologie", "Agroécologie", "Agroecology",
-  "Promouvoir des pratiques agricoles qui prennent soin des sols, de l’eau et des savoirs paysans, pour une production durable.",
-  "Promoting farming practices that care for soils, water and farmers’ knowledge, for sustainable production."),
- ("climate", "action-climatique", "Action climatique", "Climate action",
-  "Contribuer à l’atténuation des effets du changement climatique et à l’adaptation des communautés face à ses impacts.",
-  "Contributing to mitigating climate change and helping communities adapt to its impacts."),
- ("bio", "biodiversite", "Restauration de la biodiversité", "Biodiversity restoration",
-  "Œuvrer à la restauration des écosystèmes et à la protection de la diversité du vivant.",
-  "Working to restore ecosystems and protect the diversity of living things."),
- ("youth", "jeunesse", "Engagement des jeunes", "Youth engagement",
-  "Mobiliser et accompagner les jeunes comme acteurs du développement durable.",
-  "Mobilising and supporting young people as actors of sustainable development."),
- ("resilience", "resilience", "Résilience communautaire", "Community resilience",
-  "Renforcer la capacité des communautés à faire face aux chocs et à construire leur avenir.",
-  "Strengthening communities’ ability to withstand shocks and build their future."),
- ("sustain", "developpement-durable", "Développement durable", "Sustainable development",
-  "Relier recherche et action pour un développement qui répond aux besoins d’aujourd’hui sans compromettre ceux de demain.",
-  "Linking research and action for development that meets today’s needs without compromising those of tomorrow."),
+AREAS = [
+ ("agro", "agriculture-elevage",
+  "Développement agricole et élevage", "Agricultural and livestock development",
+  ["Amélioration des techniques agricoles pour renforcer la sécurité alimentaire.",
+   "Promotion de l’agriculture durable et de l’élevage comme leviers de développement économique local."],
+  ["Improving farming techniques to strengthen food security.",
+   "Promoting sustainable agriculture and livestock as levers of local economic development."]),
+ ("climate", "environnement-climat",
+  "Environnement et changement climatique", "Environment and climate change",
+  ["Lutte contre le changement climatique, protection des écosystèmes et gestion durable des ressources naturelles.",
+   "Reboisement, réduction des déchets plastiques et préservation de la biodiversité."],
+  ["Fighting climate change, protecting ecosystems and managing natural resources sustainably.",
+   "Reforestation, plastic waste reduction and biodiversity preservation."]),
+ ("social", "services-sociaux",
+  "Accès aux services sociaux de base", "Access to basic social services",
+  ["Amélioration de l’accès à l’eau potable, à l’assainissement et à l’hygiène.",
+   "Développement de l’éducation, de la santé et des services essentiels pour les populations rurales."],
+  ["Improving access to safe drinking water, sanitation and hygiene.",
+   "Developing education, health and essential services for rural populations."]),
+ ("rights", "droits-humains",
+  "Promotion des droits humains", "Promotion of human rights",
+  ["Sensibilisation à la protection des droits des enfants, des femmes et des jeunes.",
+   "Plaidoyer pour la justice sociale et l’égalité des genres."],
+  ["Awareness-raising on protecting the rights of children, women and young people.",
+   "Advocacy for social justice and gender equality."]),
+ ("youth", "fleaux-sociaux",
+  "Lutte contre les fléaux sociaux", "Fight against social scourges",
+  ["Lutte contre l’immigration irrégulière, la pauvreté et les autres défis socio-économiques.",
+   "Programmes d’autonomisation des jeunes et des femmes."],
+  ["Fighting irregular migration, poverty and other socio-economic challenges.",
+   "Youth and women empowerment programs."]),
+ ("gov", "gouvernance-democratique",
+  "Renforcement de la gouvernance démocratique", "Strengthening democratic governance",
+  ["Actions d’éducation civique et de sensibilisation à la bonne gouvernance.",
+   "Participation au renforcement des institutions démocratiques et de l’État de droit."],
+  ["Civic education and awareness-raising actions on good governance.",
+   "Contributing to strengthening democratic institutions and the rule of law."]),
 ]
 
-def L(lang, fr, en):
-    return fr if lang == "fr" else en
+OBJECTIVES = [
+ ("01", "Production agricole et élevage", "Agricultural and livestock production",
+  "Contribuer à l’amélioration des facteurs de production agricoles et d’élevage.",
+  "Contribute to improving agricultural and livestock production factors."),
+ ("02", "Climat et environnement", "Climate and environment",
+  "Lutter contre le changement climatique, protéger l’environnement et réduire la prolifération des déchets plastiques.",
+  "Fight climate change, protect the environment and reduce the spread of plastic waste."),
+ ("03", "Services sociaux de base", "Basic social services",
+  "Améliorer l’accès à la santé, à l’éducation, à l’eau, à l’hygiène et à l’assainissement.",
+  "Improve access to health, education, water, hygiene and sanitation."),
+ ("04", "Droits humains", "Human rights",
+  "Promouvoir les droits humains, en particulier ceux des enfants, des femmes et des jeunes.",
+  "Promote human rights, particularly those of children, women and young people."),
+ ("05", "Fléaux sociaux", "Social scourges",
+  "Lutter contre l’immigration irrégulière et les autres grands défis qui minent la société.",
+  "Fight irregular migration and the other major challenges undermining society."),
+ ("06", "Gouvernance démocratique", "Democratic governance",
+  "Renforcer la gouvernance démocratique à travers des actions éducatives et de sensibilisation.",
+  "Strengthen democratic governance through education and awareness-raising."),
+]
+
+DRIVERS = [
+ ("Transparence", "Transparency",
+  "Gestion claire, responsable et accessible des ressources, des projets et des décisions.",
+  "Clear, responsible and accessible management of resources, projects and decisions."),
+ ("Redevabilité", "Accountability",
+  "Des principes de responsabilité envers les communautés et les partenaires.",
+  "Principles of responsibility toward communities and partners."),
+ ("Innovation sociale", "Social innovation",
+  "Des approches adaptées aux réalités locales pour un impact durable.",
+  "Approaches adapted to local realities for lasting impact."),
+ ("Engagement communautaire", "Community engagement",
+  "Des communautés mobilisées et actrices de chaque étape des projets.",
+  "Mobilized communities taking part in every stage of the projects."),
+]
+
+VALUES = [
+ ("Durabilité", "Sustainability",
+  "Engager des actions à long terme qui préservent les ressources naturelles et favorisent un développement viable pour les générations futures.",
+  "Undertake long-term actions that preserve natural resources and foster viable development for future generations."),
+ ("Inclusion", "Inclusion",
+  "Promouvoir la participation active et l’autonomisation de toutes les populations, en particulier les plus vulnérables.",
+  "Promote the active participation and empowerment of all populations, especially the most vulnerable."),
+ ("Transparence", "Transparency",
+  "Assurer une gestion claire, responsable et accessible des ressources, des projets et des décisions.",
+  "Ensure clear, responsible and accessible management of resources, projects and decisions."),
+ ("Responsabilité", "Responsibility",
+  "Mettre en œuvre des initiatives concrètes améliorant les conditions de vie, dans le respect de l’environnement et de l’éthique.",
+  "Implement concrete initiatives that improve living conditions, with respect for the environment and ethics."),
+ ("Solidarité", "Solidarity",
+  "Renforcer la coopération et l’entraide entre les communautés face aux défis sociaux, environnementaux et économiques.",
+  "Strengthen cooperation and mutual support between communities facing social, environmental and economic challenges."),
+]
+
+WHY = [
+ ("Un ancrage local réel", "Genuine local roots",
+  "Siège à Sikasso et bureau de coordination à Bamako, au plus près des communautés.",
+  "Head office in Sikasso and coordination office in Bamako, close to communities."),
+ ("Une gouvernance participative", "Participatory governance",
+  "Les communautés sont actrices, non bénéficiaires passives, de chaque intervention.",
+  "Communities are active participants, not passive beneficiaries, in every intervention."),
+ ("Une approche multisectorielle", "A multisectoral approach",
+  "Agriculture, environnement, services sociaux, droits humains et gouvernance, articulés ensemble.",
+  "Agriculture, environment, social services, human rights and governance, working together."),
+ ("Une jeunesse et des femmes engagées", "Engaged youth and women",
+  "Inclusion, égalité des genres et participation citoyenne au centre de l’action.",
+  "Inclusion, gender equality and citizen participation at the center of our action."),
+ ("Transparence et redevabilité", "Transparency and accountability",
+  "Une gestion claire des ressources, des projets et des décisions.",
+  "Clear management of resources, projects and decisions."),
+ ("Un cadre légal reconnu", "A recognized legal framework",
+  "Une association apolitique, laïque et à but non lucratif.",
+  "A non-political, secular, non-profit association."),
+]
+
+def bullets(lang, fr, en):
+    items = fr if lang == "fr" else en
+    return "<ul class=\"bullets\">" + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
 
 def focus_cards(lang):
     out = []
-    for i, (ic, anchor, fr, en, dfr, den) in enumerate(FOCUS, 1):
-        out.append(f'''<article class="card"><span class="num" aria-hidden="true">0{i}</span><div class="icon">{icon(ic)}</div><h3><a href="{href("programmes", lang, lang)}#{anchor}">{L(lang, fr, en)}</a></h3><p>{L(lang, dfr, den)}</p></article>''')
+    for i, (ic, anchor, fr, en, bfr, ben) in enumerate(AREAS, 1):
+        first = L(lang, bfr[0], ben[0])
+        out.append(f'''<article class="card"><span class="num" aria-hidden="true">0{i}</span><div class="icon">{icon(ic)}</div><h3><a href="{href("programmes", lang, lang)}#{anchor}">{L(lang, fr, en)}</a></h3><p>{first}</p></article>''')
     return '<div class="cards">' + "".join(out) + "</div>"
+
+def page_hero(kicker, h1, p):
+    return f'''<section class="page-hero"><div class="wrap"><p class="kicker">{kicker}</p><h1>{h1}</h1><p>{p}</p></div></section>'''
 
 def cta_band(lang):
     t = T[lang]
-    h = L(lang, "Construisons ensemble des partenariats durables", "Let’s build lasting partnerships together")
-    p = L(lang, "Bailleurs, ONG et partenaires techniques : échangeons sur la manière de collaborer avec GARDD-MALI.",
-          "Funders, NGOs and technical partners: let’s talk about how we can work with GARDD-MALI.")
-    b = L(lang, "Devenir partenaire", "Become a partner")
-    e = L(lang, "Ou écrivez-nous directement :", "Or email us directly:")
-    more = L(lang, "Voir les partenariats", "See partnerships")
-    return f'''<section class="cta">{PATTERN}<div class="wrap"><div><h2>{h}</h2><p>{p}</p><p class="email-plain">{e} <a href="mailto:{EMAIL}">{EMAIL.replace("@", "@<wbr>")}</a></p></div><div class="actions" style="margin:0"><a class="btn btn-light" href="mailto:{EMAIL}?subject={t["subj_partner"]}">{b}</a><a class="btn btn-ghost" style="border-color:#e9c27e;color:#f6dca6" href="{href("partner", lang, lang)}">{more}</a></div></div></section>'''
+    h = L(lang, "Ensemble, pour un développement durable au Mali", "Together, for sustainable development in Mali")
+    p = L(lang, "Partenaires, entreprises et personnes engagées : construisons avec les communautés.",
+          "Partners, companies and committed individuals: let’s build with communities.")
+    return f'''<section class="cta"><div class="wrap"><div><h2>{h}</h2><p>{p}</p><p class="email-plain">{L(lang,"Écrivez-nous :","Email us:")} <a href="mailto:{EMAIL}">{EMAIL.replace("@", "@<wbr>")}</a></p></div><div class="actions" style="margin:0"><a class="btn btn-light" href="mailto:{EMAIL}?subject={t["subj_partner"]}">{L(lang,"Devenir partenaire","Become a partner")}</a><a class="btn btn-ghost-light" href="{href("support", lang, lang)}">{L(lang,"Nous soutenir","Support us")}</a></div></div></section>'''
 
-def page_hero(kicker, h1, p):
-    return f'''<section class="page-hero">{PATTERN}<div class="wrap"><p class="kicker">{kicker}</p><h1>{h1}</h1><p>{p}</p></div></section>'''
+def photo_figure(lang, src, w, h, alt, caption, portrait=False):
+    cls = "shot portrait" if portrait else "shot"
+    return f'''<figure class="{cls}"><img src="{asset(src, lang)}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async"><figcaption>{caption}</figcaption></figure>'''
 
 def home(lang):
-    alt = L(lang, "Illustration d’un paysage sahélien au coucher du soleil", "Illustration of a Sahel landscape at sunset")
+    tag = L(lang, "Des communautés actrices de leur développement humain et environnemental durable",
+            "Communities driving their own sustainable human and environmental development")
+    lead = L(lang,
+        "Le Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) est une organisation citoyenne malienne, apolitique, laïque et à but non lucratif, dont le siège est à Sikasso et le bureau de coordination à Bamako.",
+        "Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) is a Malian citizens’ organization: a non-political, secular, non-profit association with its head office in Sikasso and a coordination office in Bamako.")
+    embassy_alt = L(lang, "Délégation de GARDD-MALI reçue à l’Ambassade des Pays-Bas au Mali",
+                    "GARDD-MALI delegation received at the Embassy of the Netherlands in Mali")
+    embassy_cap = L(lang, "Reçu à l’Ambassade des Pays-Bas au Mali, 29 juillet 2026",
+                    "Received at the Embassy of the Netherlands in Mali, July 29, 2026")
     body = f'''<section class="hero"><div class="wrap hero-grid">
   <div>
-    <p class="eyebrow">{L(lang,"Organisation de la société civile · Mali","Civil society organization · Mali")}</p>
-    <h1>{L(lang,"Recherche et action pour un <em>développement durable</em> au Mali","Research and action for <em>sustainable development</em> in Mali")}</h1>
-    <p class="lead">{L(lang,"Le Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) est une organisation de la société civile à but non lucratif, engagée pour l’agroécologie, le climat, la biodiversité, la jeunesse et la résilience des communautés.",
-      "Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) is a non-profit civil society organization committed to agroecology, climate, biodiversity, youth and community resilience.")}</p>
-    <div class="actions"><a class="btn btn-primary" href="{href("partner", lang, lang)}">{L(lang,"Devenir partenaire","Partner with us")}</a><a class="btn btn-ghost" href="{href("programmes", lang, lang)}">{L(lang,"Découvrir nos programmes","Explore our programmes")}</a></div>
+    <p class="eyebrow">{L(lang,"Organisation citoyenne · Sikasso &amp; Bamako","Citizens’ organization · Sikasso &amp; Bamako")}</p>
+    <h1>{tag}</h1>
+    <p class="lead">{lead}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="{href("partner", lang, lang)}">{L(lang,"Devenir partenaire","Partner with us")}</a>
+      <a class="btn btn-accent" href="{href("support", lang, lang)}">{L(lang,"Nous soutenir","Support us")}</a>
+      <a class="btn btn-ghost" href="{href("programmes", lang, lang)}">{L(lang,"Découvrir nos programmes","Explore our programmes")}</a>
+    </div>
   </div>
-  <div class="hero-art">{LANDSCAPE.replace("{alt}", alt)}
-    <div class="badge"><strong>GARDD-MALI</strong>{L(lang,"Groupe Action Recherche pour le Développement Durable au Mali","Action Research Group for Sustainable Development in Mali")}</div>
+  <div class="hero-art">
+    <img class="hero-emblem" src="{asset("assets/img/emblem.png", lang)}" width="256" height="256" alt="">
+    <p class="hero-name">GARDD-MALI</p>
+    <p class="hero-full">{L(lang,"Groupe Action Recherche pour le Développement Durable au Mali","Action Research Group for Sustainable Development in Mali")}</p>
   </div>
 </div></section>
-<section class="mission-band"><div class="wrap">{MARK}<p>{L(lang,"Relier la recherche et l’action de terrain pour un développement durable, porté avec et pour les communautés du Mali.",
-  "Linking research and field action for sustainable development, carried out with and for the communities of Mali.")}</p></div></section>
+<section class="mission-band"><div class="wrap"><img class="band-emblem" src="{asset("assets/img/emblem.png", lang)}" width="256" height="256" alt=""><p>{L(lang,"Promouvoir le bien-être social et durable des communautés, en leur permettant de satisfaire leurs besoins fondamentaux et d’être pleinement autonomes dans leur développement.",
+  "To promote the social and lasting well-being of communities, enabling them to meet their basic needs and be fully self-reliant in their development.")}</p></div></section>
 <section class="section"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Nos domaines d’intervention","Our focus areas")}</p><h2>{L(lang,"Six axes pour un avenir durable","Six focus areas for a sustainable future")}</h2><p>{L(lang,"L’action de GARDD-MALI s’articule autour de six domaines complémentaires.","GARDD-MALI’s work is organised around six complementary areas.")}</p></div>
+  <div class="section-head"><p class="kicker">{L(lang,"Nos domaines d’intervention","Our areas of intervention")}</p><h2>{L(lang,"Six domaines pour agir durablement","Six areas for lasting action")}</h2><p>{L(lang,"L’action de GARDD-MALI s’articule autour de six domaines complémentaires.","GARDD-MALI’s work is organised around six complementary areas.")}</p></div>
   {focus_cards(lang)}
 </div></section>
-<section class="section section-alt"><div class="wrap split" style="align-items:center">
-  <div class="prose"><p class="kicker">{L(lang,"Temps fort institutionnel","Institutional highlight")}</p><h2>{L(lang,"Reçu à l’Ambassade des Pays-Bas au Mali","Received at the Embassy of the Netherlands in Mali")}</h2><p>{L(lang,"Le 29 juillet 2026, GARDD-MALI a été reçu à l’Ambassade des Pays-Bas au Mali.","On July 29, 2026, GARDD-MALI was received at the Embassy of the Netherlands in Mali.")}</p><a class="btn btn-ghost" href="{href("results", lang, lang)}">{L(lang,"Voir les résultats de terrain","See field results")}</a></div>
-  <div class="milestone"><div class="date"><span class="d">29</span><span class="m">{L(lang,"juillet 2026","July 2026")}</span></div><div class="body"><p class="kicker">{L(lang,"Rencontre institutionnelle","Institutional meeting")}</p><h2 style="font-size:1.45rem">{L(lang,"Reçu à l’Ambassade des Pays-Bas au Mali, 29 juillet 2026","Received at the Embassy of the Netherlands in Mali, July 29, 2026")}</h2><p style="margin:0;color:var(--muted)">{L(lang,"Photos et récit de cette rencontre : à venir.","Photos and story from this meeting: coming soon.")}</p></div></div>
+<section class="section section-alt"><div class="wrap split highlight">
+  <div class="prose"><p class="kicker">{L(lang,"Engagement international","International engagement")}</p><h2>{L(lang,"Reçu à l’Ambassade des Pays-Bas au Mali","Received at the Embassy of the Netherlands in Mali")}</h2><p>{L(lang,"Le 29 juillet 2026, GARDD-MALI a été reçu à l’Ambassade des Pays-Bas au Mali.","On July 29, 2026, GARDD-MALI was received at the Embassy of the Netherlands in Mali.")}</p><a class="btn btn-ghost" href="{href("results", lang, lang)}">{L(lang,"Voir les résultats","See the results")}</a></div>
+  {photo_figure(lang, "assets/img/ambassade-pays-bas-2026.jpg", 1200, 900, embassy_alt, embassy_cap)}
 </div></section>
 {cta_band(lang)}'''
     title = L(lang, "GARDD-MALI · Développement durable au Mali", "GARDD-MALI · Sustainable development in Mali")
-    desc = L(lang, "Groupe Action Recherche pour le Développement Durable au Mali : agroécologie, action climatique, biodiversité, jeunesse et résilience communautaire.",
-             "Groupe Action Recherche pour le Développement Durable au Mali: agroecology, climate action, biodiversity, youth and community resilience.")
+    desc = tag
     return title, desc, body
 
 def about(lang):
-    ph = L(lang, "Emplacement réservé", "Placeholder")
-    body = page_hero(L(lang,"À propos","About"), L(lang,"Qui sommes-nous ?","Who we are"),
-        L(lang,"Une organisation de la société civile à but non lucratif, basée au Mali, qui associe recherche et action pour le développement durable.",
-          "A non-profit civil society organization based in Mali that brings together research and action for sustainable development.")) + f'''
+    drivers = "".join(
+        f'<article class="mini"><h3>{L(lang, a, b)}</h3><p>{L(lang, c, d)}</p></article>'
+        for a, b, c, d in DRIVERS)
+    objectives = "".join(
+        f'<article class="obj"><span class="obj-n">{n}</span><div><h3>{L(lang, fr, en)}</h3><p>{L(lang, dfr, den)}</p></div></article>'
+        for n, fr, en, dfr, den in OBJECTIVES)
+    values = "".join(
+        f'<article class="mini"><h3>{L(lang, a, b)}</h3><p>{L(lang, c, d)}</p></article>'
+        for a, b, c, d in VALUES)
+    body = page_hero(L(lang, "À propos", "About"), L(lang, "Qui sommes-nous ?", "Who we are"),
+        L(lang, "Une organisation citoyenne malienne, apolitique, laïque et à but non lucratif.",
+          "A Malian citizens’ organization: a non-political, secular, non-profit association.")) + f'''
 <section class="section"><div class="wrap split">
-  <div class="prose"><p class="kicker">{L(lang,"L’organisation","The organization")}</p><h2>GARDD-MALI</h2>
-    <p>{L(lang,"Le Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) est une organisation de la société civile à but non lucratif basée au Mali.",
-      "Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) is a non-profit civil society organization based in Mali.")}</p>
-    <p>{L(lang,"Son nom dit sa vocation : mener une action et une recherche tournées vers le développement durable, au service des communautés.",
-      "Its name reflects its vocation: to carry out action and research focused on sustainable development, in the service of communities.")}</p>
-    <p class="note">{L(lang,"Présentation détaillée, historique et informations d’enregistrement : à compléter avec GARDD-MALI.",
-      "Detailed presentation, history and registration information: to be completed with GARDD-MALI.")}</p>
+  <div class="prose"><p class="kicker">{L(lang,"Notre identité","Our identity")}</p><h2>GARDD-MALI</h2>
+    <p>{L(lang,"Le Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) est une organisation citoyenne malienne. C’est une association apolitique, laïque et à but non lucratif.",
+      "Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) is a Malian citizens’ organization. It is a non-political, secular, non-profit association.")}</p>
+    <p>{L(lang,"Siège social : Sikasso. Bureau de coordination : Bamako.",
+      "Head office: Sikasso. Coordination office: Bamako.")}</p>
+    <p>{L(lang,"Les communautés sont placées au cœur de chaque intervention, en tant qu’actrices à part entière de leur propre développement.",
+      "Communities are at the heart of every intervention, as full-fledged actors in their own development.")}</p>
   </div>
-  <div class="prose"><p class="kicker">{L(lang,"Mission et approche","Mission and approach")}</p><h2>{L(lang,"Recherche et action","Research and action")}</h2>
-    <p>{L(lang,"GARDD-MALI intervient dans six domaines : l’agroécologie, l’action climatique, la restauration de la biodiversité, l’engagement des jeunes, la résilience communautaire et le développement durable.",
-      "GARDD-MALI works in six areas: agroecology, climate action, biodiversity restoration, youth engagement, community resilience and sustainable development.")}</p>
-    <p>{L(lang,"L’approche « action recherche » associe la réflexion et l’analyse aux initiatives menées sur le terrain.",
-      "The “action research” approach combines reflection and analysis with initiatives carried out in the field.")}</p>
-    <a class="btn btn-ghost" href="{href("programmes", lang, lang)}">{L(lang,"Voir les programmes","See the programmes")}</a>
+  <div class="prose"><p class="kicker">{L(lang,"Ce qui nous caractérise","What defines us")}</p><h2>{L(lang,"Ancrage et engagement","Roots and commitment")}</h2>
+    <ul class="bullets">
+      <li>{L(lang,"Un engagement multisectoriel : développement agricole et élevage, environnement et climat, services sociaux de base, droits humains, gouvernance démocratique et lutte contre les fléaux sociaux.",
+        "A multisectoral commitment: agricultural and livestock development, environment and climate, basic social services, human rights, democratic governance and the fight against social scourges.")}</li>
+      <li>{L(lang,"Une priorité aux jeunes et aux femmes : inclusion, justice sociale, égalité des genres et participation citoyenne guident les projets, plaidoyers et actions communautaires.",
+        "A priority on youth and women: inclusion, social justice, gender equality and citizen participation guide GARDD-MALI’s projects, advocacy and community actions.")}</li>
+      <li>{L(lang,"Des partenariats à trois niveaux : collaboration avec des partenaires techniques, financiers et institutionnels locaux, nationaux et internationaux.",
+        "Partnerships at three levels: collaboration with local, national and international technical, financial and institutional partners.")}</li>
+    </ul>
   </div>
 </div></section>
+<section class="section section-alt"><div class="wrap split">
+  <blockquote class="quote"><p class="kicker">{L(lang,"Notre vision","Our vision")}</p><p>{L(lang,"« Promouvoir le bien-être social et durable des communautés, en leur permettant de satisfaire leurs besoins fondamentaux et d’être pleinement autonomes dans leur développement. »",
+    "“To promote the social and lasting well-being of communities, enabling them to meet their basic needs and be fully self-reliant in their development.”")}</p></blockquote>
+  <div class="prose"><p class="kicker">{L(lang,"Notre raison d’être","Our purpose")}</p><h2>{L(lang,"Notre mission","Our mission")}</h2>
+    <p>{L(lang,"Provoquer un changement significatif et durable au sein des populations défavorisées, à travers des actions concrètes et soutenables, afin d’améliorer durablement leurs conditions de vie.",
+      "To bring about meaningful and lasting change among disadvantaged populations, through concrete and sustainable actions, in order to durably improve their living conditions.")}</p>
+    <p class="kicker" style="margin-top:1.4rem">{L(lang,"Portée par","Driven by")}</p>
+    <div class="mini-grid two">{drivers}</div>
+  </div>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="section-head"><p class="kicker">{L(lang,"Ce que nous visons","What we aim for")}</p><h2>{L(lang,"Nos objectifs","Our objectives")}</h2></div>
+  <div class="obj-grid">{objectives}</div>
+</div></section>
 <section class="section section-alt"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Gouvernance","Governance")}</p><h2>{L(lang,"Notre équipe","Our team")}</h2></div>
+  <div class="section-head"><p class="kicker">{L(lang,"Notre méthode","Our approach")}</p><h2>{L(lang,"Une approche communautaire et participative","A community-based, participatory approach")}</h2>
+  <p>{L(lang,"GARDD-MALI place les communautés au cœur de ses interventions en renforçant leurs capacités, pour qu’elles deviennent pleinement actrices de leur propre développement — à travers des projets multisectoriels, des plaidoyers et des actions communautaires.",
+    "GARDD-MALI places communities at the heart of its interventions by building their capacities, so they become full actors in their own development — through multisectoral projects, advocacy and community actions.")}</p>
+  <p>{L(lang,"Collaboration avec des partenaires techniques, financiers et institutionnels — aux niveaux local, national et international — pour amplifier l’impact et assurer la durabilité des actions.",
+    "Collaboration with technical, financial and institutional partners — at local, national and international levels — to amplify impact and ensure the sustainability of our actions.")}</p></div>
+</div></section>
+<section class="section"><div class="wrap">
+  <div class="section-head"><p class="kicker">{L(lang,"Ce qui nous guide","What guides us")}</p><h2>{L(lang,"Nos valeurs","Our values")}</h2></div>
+  <div class="mini-grid values">{values}</div>
+</div></section>
+<section class="section section-alt"><div class="wrap">
+  <div class="section-head"><p class="kicker">{L(lang,"L’équipe","The team")}</p><h2>{L(lang,"Gouvernance et équipe","Team")}</h2></div>
   <div class="team">
-    <div class="person"><div class="avatar" aria-hidden="true">SK</div><h3>Salif KONE</h3><p class="role">{L(lang,"Président","President")}</p></div>
-    <div class="person placeholder"><div class="avatar" aria-hidden="true">+</div><h3>{L(lang,"Membre de l’équipe","Team member")}</h3><p class="role">{L(lang,"À compléter","To be completed")}</p><p style="margin:.6rem 0 0"><span class="pill">{ph}</span></p></div>
-    <div class="person placeholder"><div class="avatar" aria-hidden="true">+</div><h3>{L(lang,"Membre de l’équipe","Team member")}</h3><p class="role">{L(lang,"À compléter","To be completed")}</p><p style="margin:.6rem 0 0"><span class="pill">{ph}</span></p></div>
+    <article class="person"><div class="avatar" aria-hidden="true">SK</div><h3>Salif KONE</h3><p class="role">{L(lang,"Président","President")}</p></article>
+    <article class="person placeholder"><div class="avatar" aria-hidden="true">+</div><h3>{L(lang,"Autres membres de l’équipe","Additional team members")}</h3><p class="role">{L(lang,"Emplacement réservé","Placeholder")}</p></article>
   </div>
 </div></section>
 {cta_band(lang)}'''
-    return (L(lang,"À propos · GARDD-MALI","About · GARDD-MALI"),
-            L(lang,"Présentation de GARDD-MALI, organisation de la société civile à but non lucratif basée au Mali, présidée par Salif KONE.",
-              "About GARDD-MALI, a non-profit civil society organization based in Mali, led by its President Salif KONE."), body)
+    return (L(lang, "À propos · GARDD-MALI", "About · GARDD-MALI"),
+            L(lang, "Vision, mission, objectifs et valeurs de GARDD-MALI.",
+              "Vision, mission, objectives and values of GARDD-MALI."), body)
 
 def programmes(lang):
     items = []
-    for i,(ic, anchor, fr, en, dfr, den) in enumerate(FOCUS,1):
-        items.append(f'''<article class="prog" id="{anchor}"><div class="icon">{icon(ic)}</div><div><p class="kicker">{L(lang,"Axe","Focus area")} 0{i}</p><h2>{L(lang,fr,en)}</h2><p>{L(lang,dfr,den)}</p><p class="todo"><span class="pill">{L(lang,"À compléter","To be completed")}</span> {L(lang,"Activités, projets et photos de ce programme : à fournir par GARDD-MALI.","Activities, projects and photos for this programme: to be provided by GARDD-MALI.")}</p></div></article>''')
-    body = page_hero("Programmes", L(lang,"Nos programmes","Our programmes"),
-        L(lang,"Six domaines d’intervention complémentaires au service du développement durable au Mali.",
-          "Six complementary focus areas serving sustainable development in Mali.")) + f'''
+    for i, (ic, anchor, fr, en, bfr, ben) in enumerate(AREAS, 1):
+        items.append(f'''<article class="prog" id="{anchor}"><div class="icon">{icon(ic)}</div><div><p class="kicker">{L(lang,"Domaine","Area")} 0{i}</p><h2>{L(lang, fr, en)}</h2>{bullets(lang, bfr, ben)}</div></article>''')
+    body = page_hero("Programmes", L(lang, "Nos domaines d’intervention", "Our areas of intervention"),
+        L(lang, "Agir sur le terrain, durablement : six domaines complémentaires au service des communautés.",
+          "Acting on the ground, sustainably: six complementary areas serving communities.")) + f'''
 <section class="section"><div class="wrap">{"".join(items)}</div></section>
 {cta_band(lang)}'''
-    return (L(lang,"Programmes · GARDD-MALI","Programmes · GARDD-MALI"),
-            L(lang,"Les six programmes de GARDD-MALI : agroécologie, action climatique, restauration de la biodiversité, engagement des jeunes, résilience communautaire et développement durable.",
-              "GARDD-MALI’s six programmes: agroecology, climate action, biodiversity restoration, youth engagement, community resilience and sustainable development."), body)
+    return ("Programmes · GARDD-MALI",
+            L(lang, "Les six domaines d’intervention de GARDD-MALI.",
+              "GARDD-MALI’s six areas of intervention."), body)
 
 def results(lang):
-    photos = "".join(f'''<div class="photo-ph">{icon("photo")}<span>{L(lang,"Photo de terrain","Field photo")}</span><span class="pill">{L(lang,"Emplacement réservé","Placeholder")}</span></div>''' for _ in range(3))
-    stories = "".join(f'''<article class="story"><p style="margin:0 0 .6rem"><span class="pill">{L(lang,"Emplacement réservé","Placeholder")}</span></p><h3>{L(lang,"Récit de terrain","Field story")} {i}</h3><p>{L(lang,"Cet espace accueillera un récit d’activité ou de projet fourni par GARDD-MALI.","This space will hold an activity or project story provided by GARDD-MALI.")}</p></article>''' for i in range(1,4))
-    body = page_hero(L(lang,"Résultats","Field Results"), L(lang,"Résultats de terrain","Field results"),
-        L(lang,"Temps forts institutionnels, photos et récits des activités menées sur le terrain.",
-          "Institutional highlights, photos and stories from activities carried out in the field.")) + f'''
+    embassy_cap = L(lang, "Reçu à l’Ambassade des Pays-Bas au Mali, 29 juillet 2026",
+                    "Received at the Embassy of the Netherlands in Mali, July 29, 2026")
+    au_cap = L(lang, "GARDD-MALI à l’Union africaine", "GARDD-MALI at the African Union")
+    cdc_cap = L(lang, "GARDD-MALI à Africa CDC", "GARDD-MALI at Africa CDC")
+    placeholders = "".join(
+        f'''<div class="photo-ph">{icon("photo")}<span>{L(lang,"Photo de projet ou de communauté","Project or community photo")}</span><span class="pill">{L(lang,"Emplacement réservé","Placeholder")}</span></div>'''
+        for _ in range(3))
+    body = page_hero(L(lang, "Résultats", "Results"), L(lang, "Résultats de terrain", "Field results"),
+        L(lang, "Temps forts de l’engagement de GARDD-MALI, et espaces réservés aux projets et photos de terrain.",
+          "Highlights of GARDD-MALI’s engagement, and spaces reserved for future field projects and photos.")) + f'''
 <section class="section"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Temps fort","Highlight")}</p><h2>{L(lang,"Une rencontre institutionnelle","An institutional meeting")}</h2></div>
-  <div class="milestone"><div class="date"><span class="d">29</span><span class="m">{L(lang,"juillet 2026","July 2026")}</span></div><div class="body"><h2>{L(lang,"Reçu à l’Ambassade des Pays-Bas au Mali, 29 juillet 2026","Received at the Embassy of the Netherlands in Mali, July 29, 2026")}</h2><p style="margin:0;color:var(--muted)">{L(lang,"Photos et récit de cette rencontre : à venir.","Photos and story from this meeting: coming soon.")}</p></div></div>
+  <div class="section-head"><p class="kicker">{L(lang,"Engagement international","International engagement")}</p><h2>{L(lang,"Rencontres et représentations","Meetings and representation")}</h2></div>
+  <div class="gallery-feature">
+    {photo_figure(lang, "assets/img/ambassade-pays-bas-2026.jpg", 1200, 900, embassy_cap, embassy_cap)}
+  </div>
+  <div class="gallery-portraits">
+    {photo_figure(lang, "assets/img/union-africaine.jpg", 1200, 1600, au_cap, au_cap, True)}
+    {photo_figure(lang, "assets/img/africa-cdc.jpg", 1200, 1600, cdc_cap, cdc_cap, True)}
+  </div>
 </div></section>
 <section class="section section-alt"><div class="wrap">
-  <div class="section-head"><p class="kicker">Photos</p><h2>{L(lang,"Galerie de terrain","Field gallery")}</h2><p>{L(lang,"Les photos des activités de GARDD-MALI seront publiées ici.","Photos of GARDD-MALI’s activities will be published here.")}</p></div>
-  <div class="photo-grid">{photos}</div>
-</div></section>
-<section class="section"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Récits","Stories")}</p><h2>{L(lang,"Récits de terrain","Field stories")}</h2></div>
-  <div class="photo-grid">{stories}</div>
+  <div class="section-head"><p class="kicker">{L(lang,"À venir","Coming soon")}</p><h2>{L(lang,"Projets et photos de terrain","Field projects and photos")}</h2><p>{L(lang,"Ces emplacements sont réservés aux projets de terrain et aux photos de communauté, une fois que GARDD-MALI aura confirmé ce qui peut être publié.",
+    "These spaces are reserved for field projects and community photos, once GARDD-MALI confirms what can be published.")}</p></div>
+  <div class="photo-grid">{placeholders}</div>
 </div></section>
 {cta_band(lang)}'''
-    return (L(lang,"Résultats de terrain · GARDD-MALI","Field Results · GARDD-MALI"),
-            L(lang,"Résultats de terrain de GARDD-MALI, dont la réception à l’Ambassade des Pays-Bas au Mali le 29 juillet 2026.",
-              "GARDD-MALI field results, including the reception at the Embassy of the Netherlands in Mali on July 29, 2026."), body)
+    return (L(lang, "Résultats · GARDD-MALI", "Results · GARDD-MALI"),
+            L(lang, "Résultats et temps forts de GARDD-MALI, dont la réception à l’Ambassade des Pays-Bas au Mali le 29 juillet 2026.",
+              "GARDD-MALI results and highlights, including the reception at the Embassy of the Netherlands in Mali on July 29, 2026."), body)
 
 def publications(lang):
     cats = [
-      (L(lang,"Rapports annuels","Annual reports"), L(lang,"Bilans annuels des activités de l’organisation.","Yearly reviews of the organization’s activities.")),
-      (L(lang,"Notes de politique","Policy briefs"), L(lang,"Analyses et recommandations issues des travaux de recherche-action.","Analyses and recommendations from action-research work.")),
-      (L(lang,"Documents de terrain (PDF)","Field documents (PDF)"), L(lang,"Rapports de projets, fiches et supports produits sur le terrain.","Project reports, briefs and materials produced in the field.")),
+      (L(lang, "Rapports publics", "Public reports"),
+       L(lang, "Emplacement réservé aux rapports que GARDD-MALI choisira de publier.",
+         "Placeholder for the reports GARDD-MALI chooses to publish.")),
+      (L(lang, "Documents de présentation", "Presentation documents"),
+       L(lang, "Emplacement réservé aux documents publics de présentation de l’organisation.",
+         "Placeholder for public documents presenting the organization.")),
+      (L(lang, "Autres publications", "Other publications"),
+       L(lang, "Emplacement réservé à d’autres publications approuvées par GARDD-MALI.",
+         "Placeholder for other publications approved by GARDD-MALI.")),
     ]
-    rows = "".join(f'''<div class="pub"><div class="doc-icon" aria-hidden="true">PDF</div><div><h3>{c}</h3><p>{d}</p></div><div class="status"><span class="pill">{L(lang,"À venir","Coming soon")}</span></div></div>''' for c,d in cats)
+    rows = "".join(f'''<div class="pub"><div class="doc-icon" aria-hidden="true">PDF</div><div><h3>{c}</h3><p>{d}</p></div><div class="status"><span class="pill">{L(lang,"À venir","Coming soon")}</span></div></div>''' for c, d in cats)
     body = page_hero("Publications", "Publications",
-        L(lang,"Rapports, notes de politique et documents de terrain de GARDD-MALI.",
-          "GARDD-MALI reports, policy briefs and field documents.")) + f'''
+        L(lang, "Cette page accueillera les publications publiques de GARDD-MALI.",
+          "This page will host GARDD-MALI’s public publications.")) + f'''
 <section class="section"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Bibliothèque","Library")}</p><h2>{L(lang,"Documents à télécharger","Documents to download")}</h2><p>{L(lang,"Cette page est prête à accueillir les publications de GARDD-MALI. Les rubriques ci-dessous sont des emplacements réservés en attendant les documents officiels.","This page is ready to host GARDD-MALI’s publications. The sections below are placeholders until the official documents are provided.")}</p></div>
+  <div class="section-head"><p class="kicker">{L(lang,"Bibliothèque","Library")}</p><h2>{L(lang,"Documents à venir","Documents coming soon")}</h2><p>{L(lang,"Les rubriques ci-dessous sont des emplacements réservés, prêts à accueillir les rapports publics que GARDD-MALI approuvera.",
+    "The sections below are clearly labeled placeholders, ready for the public reports GARDD-MALI approves.")}</p></div>
   <div class="pub-list">{rows}</div>
 </div></section>
 {cta_band(lang)}'''
     return ("Publications · GARDD-MALI",
-            L(lang,"Publications de GARDD-MALI : rapports annuels, notes de politique et documents de terrain.",
-              "GARDD-MALI publications: annual reports, policy briefs and field documents."), body)
+            L(lang, "Publications de GARDD-MALI : emplacements réservés aux documents publics à venir.",
+              "GARDD-MALI publications: placeholders for upcoming public documents."), body)
 
 def partner(lang):
     t = T[lang]
-    types = [
-      (L(lang,"Bailleurs et partenaires financiers","Funders and financial partners"), L(lang,"Soutenir des initiatives de développement durable portées par une organisation de la société civile malienne.","Support sustainable development initiatives led by a Malian civil society organization.")),
-      (L(lang,"ONG et organisations de la société civile","NGOs and civil society organizations"), L(lang,"Mutualiser les expériences et mener des actions conjointes sur le terrain.","Share experience and carry out joint action in the field.")),
-      (L(lang,"Partenaires techniques et de recherche","Technical and research partners"), L(lang,"Apporter une expertise technique ou scientifique aux travaux d’action recherche.","Contribute technical or scientific expertise to action-research work.")),
-    ]
-    cards = "".join(f'<div class="ptype"><h3>{a}</h3><p>{b}</p></div>' for a,b in types)
-    steps = [
-      L(lang,"Écrivez-nous par e-mail en présentant votre organisation.","Email us with a short introduction to your organization."),
-      L(lang,"Nous échangeons sur vos priorités et les domaines de collaboration possibles.","We discuss your priorities and possible areas of collaboration."),
-      L(lang,"Nous définissons ensemble les modalités d’un partenariat.","Together we define how a partnership could work."),
-    ]
-    links = "".join(f'<li><a href="{href("programmes", lang, lang)}#{a}">{L(lang,fr,en)}</a></li>' for _,a,fr,en,_,_ in FOCUS)
-    body = page_hero(L(lang,"Partenariats","Partner With Us"), L(lang,"Devenir partenaire de GARDD-MALI","Partner with GARDD-MALI"),
-        L(lang,"GARDD-MALI souhaite collaborer avec les bailleurs, les ONG et les partenaires techniques qui partagent son engagement pour le développement durable.",
-          "GARDD-MALI welcomes collaboration with funders, NGOs and technical partners who share its commitment to sustainable development.")) + f'''
+    cards = "".join(
+        f'<article class="ptype"><h3>{L(lang, a, b)}</h3><p>{L(lang, c, d)}</p></article>'
+        for a, b, c, d in WHY)
+    body = page_hero(L(lang, "Partenariats", "Partner"), L(lang, "Pourquoi collaborer avec GARDD-MALI ?", "Why partner with GARDD-MALI?"),
+        L(lang, "Un partenaire fiable, ancré auprès des communautés de Sikasso et de Bamako.",
+          "A reliable partner, rooted with communities in Sikasso and Bamako.")) + f'''
 <section class="section"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Collaborer","Collaborate")}</p><h2>{L(lang,"Avec qui souhaitons-nous travailler ?","Who we hope to work with")}</h2></div>
+  <div class="section-head"><p class="kicker">{L(lang,"Un partenaire fiable","A reliable partner")}</p><h2>{L(lang,"Six raisons de collaborer","Six reasons to work together")}</h2></div>
   <div class="partner-types">{cards}</div>
+  <div class="actions"><a class="btn btn-primary" href="mailto:{EMAIL}?subject={t["subj_partner"]}">{L(lang,"Proposer un partenariat","Propose a partnership")}</a><a class="btn btn-ghost" href="{href("support", lang, lang)}">{L(lang,"Nous soutenir","Support us")}</a></div>
+  <p style="margin-top:1rem;color:var(--muted)">{L(lang,"Adresse e-mail :","Email address:")} <a href="mailto:{EMAIL}">{EMAIL.replace("@", "@<wbr>")}</a></p>
+</div></section>
+{cta_band(lang)}'''
+    return (L(lang, "Partenariats · GARDD-MALI", "Partner · GARDD-MALI"),
+            L(lang, "Pourquoi collaborer avec GARDD-MALI.",
+              "Why partner with GARDD-MALI."), body)
+
+def support(lang):
+    t = T[lang]
+    ways = [
+      (L(lang, "Particuliers", "Individuals"),
+       L(lang, "Soutenir, à titre personnel, les actions menées avec les communautés.",
+         "Support, as an individual, the actions carried out with communities.")),
+      (L(lang, "Entreprises", "Companies"),
+       L(lang, "Associer votre entreprise à des initiatives de développement durable au Mali.",
+         "Involve your company in sustainable development initiatives in Mali.")),
+      (L(lang, "Partenaires de développement", "Development partners"),
+       L(lang, "Accompagner des programmes portés avec et pour les communautés.",
+         "Support programmes carried out with and for communities.")),
+    ]
+    way_cards = "".join(f'<article class="ptype"><h3>{a}</h3><p>{b}</p></article>' for a, b in ways)
+    enables = "".join(
+        f'<li><strong>{L(lang, fr, en)}</strong> — {L(lang, bfr[0], ben[0])}</li>'
+        for _, _, fr, en, bfr, ben in AREAS)
+    body = page_hero(L(lang, "Nous soutenir", "Support us"),
+        L(lang, "Soutenir GARDD-MALI", "Support GARDD-MALI"),
+        L(lang, "Votre soutien aide les communautés à être actrices de leur développement humain et environnemental durable.",
+          "Your support helps communities drive their own sustainable human and environmental development.")) + f'''
+<section class="section"><div class="wrap">
+  <div class="section-head"><p class="kicker">{L(lang,"Contribuer","Contribute")}</p><h2>{L(lang,"Comment contribuer","Ways to contribute")}</h2></div>
+  <div class="partner-types">{way_cards}</div>
 </div></section>
 <section class="section section-alt"><div class="wrap split">
-  <div class="prose"><p class="kicker">{L(lang,"Domaines de collaboration","Areas of collaboration")}</p><h2>{L(lang,"Six domaines pour agir ensemble","Six areas for working together")}</h2>
-    <ul style="padding-left:1.2rem;color:var(--muted);line-height:2">{links}</ul></div>
-  <div class="prose"><p class="kicker">{L(lang,"Comment faire","How it works")}</p><h2>{L(lang,"Proposer un partenariat","Propose a partnership")}</h2>
-    <ol class="steps">{"".join(f"<li><span>{s}</span></li>" for s in steps)}</ol>
-    <div class="actions"><a class="btn btn-primary" href="mailto:{EMAIL}?subject={t["subj_partner"]}">{L(lang,"Écrire à GARDD-MALI","Email GARDD-MALI")}</a></div>
-    <p style="margin-top:1rem;color:var(--muted)">{L(lang,"Adresse e-mail :","Email address:")} <a href="mailto:{EMAIL}">{EMAIL.replace("@", "@<wbr>")}</a></p>
+  <div class="prose"><p class="kicker">{L(lang,"Impact","Impact")}</p><h2>{L(lang,"Ce que votre soutien rend possible","What support makes possible")}</h2>
+    <ul class="bullets">{enables}</ul>
   </div>
-</div></section>'''
-    return (L(lang,"Partenariats · GARDD-MALI","Partner With Us · GARDD-MALI"),
-            L(lang,"Partenariats avec GARDD-MALI pour les bailleurs, ONG et partenaires techniques.",
-              "Partnerships with GARDD-MALI for funders, NGOs and technical partners."), body)
+  <div class="bank-card">
+    <div class="icon">{icon("bank")}</div>
+    <h2>{L(lang,"Virement bancaire","Bank transfer")}</h2>
+    <p class="bank-soon">{L(lang,"Coordonnées bancaires bientôt disponibles","Bank details coming soon")}</p>
+    <p>{L(lang,"Aucun paiement en ligne n’est proposé pour le moment. Pour toute question, écrivez-nous.",
+      "No online payment is offered at this time. For any question, please write to us.")}</p>
+    <a class="btn btn-primary" href="mailto:{EMAIL}?subject={t["subj_support"]}">{L(lang,"Écrire à GARDD-MALI","Email GARDD-MALI")}</a>
+  </div>
+</div></section>
+{cta_band(lang)}'''
+    return (L(lang, "Nous soutenir · GARDD-MALI", "Support Us · GARDD-MALI"),
+            L(lang, "Soutenir GARDD-MALI : particuliers, entreprises et partenaires de développement.",
+              "Support GARDD-MALI: individuals, companies and development partners."), body)
 
 def contact(lang):
     t = T[lang]
-    body = page_hero("Contact", L(lang,"Nous contacter","Contact us"),
-        L(lang,"Une question, une proposition de partenariat ? Écrivez-nous ou appelez-nous.",
-          "A question or a partnership proposal? Write to us or call us.")) + f'''
+    body = page_hero("Contact", L(lang, "Nous contacter", "Contact us"),
+        L(lang, "Une question, une proposition de partenariat ou de soutien ? Écrivez-nous ou appelez-nous.",
+          "A question, or a partnership or support proposal? Write to us or call us.")) + f'''
 <section class="section"><div class="wrap contact-grid">
   <div class="contact-card">
     <h2>{L(lang,"Coordonnées","Contact details")}</h2>
     <ul class="contact-list">
+      <li><span class="ci">{icon("pin")}</span><span><span class="lbl">{L(lang,"Siège social","Head office")}</span><span>Sikasso, {L(lang,"Quartier Kamalé Sirakoro, Route de Koutiala","Kamalé Sirakoro District, Koutiala Road")}</span></span></li>
+      <li><span class="ci">{icon("pin")}</span><span><span class="lbl">{L(lang,"Bureau de coordination","Coordination office")}</span><span>Bamako, {L(lang,"Faladiè, près de l’IJA","Faladiè, near the IJA")}</span></span></li>
       <li><span class="ci">{icon("mail")}</span><span><span class="lbl">E-mail</span><a href="mailto:{EMAIL}">{EMAIL.replace("@", "@<wbr>")}</a></span></li>
       <li><span class="ci">{icon("phone")}</span><span><span class="lbl">{L(lang,"Téléphone","Phone")}</span><a href="tel:+22375830310">+223 75 83 03 10</a></span></li>
-      <li><span class="ci">{icon("phone")}</span><span><span class="lbl">{L(lang,"Téléphone","Phone")}</span><a href="tel:+22370583654">+223 70 58 36 54</a></span></li>
-      <li><span class="ci">{icon("pin")}</span><span><span class="lbl">{L(lang,"Localisation","Location")}</span><span>Mali</span></span></li>
+      <li><span class="ci">{icon("phone")}</span><span><span class="lbl">{L(lang,"Téléphone","Phone")}</span><a href="tel:+22396102042">+223 96 10 20 42</a></span></li>
     </ul>
     <div class="actions"><a class="btn btn-primary" href="mailto:{EMAIL}?subject={t["subj_contact"]}">{L(lang,"Envoyer un e-mail","Send an email")}</a></div>
-    <p class="note" style="margin-top:1.4rem">{L(lang,"L’adresse du bureau et les horaires d’ouverture pourront être ajoutés ici.","The office address and opening hours can be added here.")}</p>
   </div>
   <div class="contact-card">
     <h2>{L(lang,"Suivez-nous","Follow us")}</h2>
@@ -424,13 +601,11 @@ def contact(lang):
   </div>
 </div></section>'''
     return ("Contact · GARDD-MALI",
-            L(lang,"Contacter GARDD-MALI par e-mail ou par téléphone.", "Contact GARDD-MALI by email or phone."), body)
+            L(lang, "Contacter GARDD-MALI à Sikasso ou à Bamako, par e-mail ou par téléphone.",
+              "Contact GARDD-MALI in Sikasso or Bamako, by email or phone."), body)
 
 BUILDERS = {"home": home, "about": about, "programmes": programmes, "results": results,
-            "publications": publications, "partner": partner, "contact": contact}
-
-FAVICON = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#1f4a33"/><circle cx="24" cy="17" r="7" fill="#c8913a"/><path d="M24 40V25" stroke="#f4efe4" stroke-width="2.4" stroke-linecap="round"/><path d="M24 31c-5 0-8-3-8.5-7.5 5 0 8 3 8.5 7.5z" fill="#9cc49a"/><path d="M24 27.5c4.5 0 7.5-2.8 8-7-4.5 0-7.5 2.8-8 7z" fill="#cfe3c6"/><path d="M9 40c5-2.5 10-2.5 15 0s10 2.5 15 0" stroke="#c8913a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
-'''
+            "publications": publications, "partner": partner, "support": support, "contact": contact}
 
 def main():
     root = os.path.dirname(os.path.abspath(__file__))
@@ -441,10 +616,8 @@ def main():
             title, desc, body = BUILDERS[key](lang)
             with open(os.path.join(root, path), "w", encoding="utf-8") as f:
                 f.write(layout(lang, key, title, desc, body))
-    with open(os.path.join(root, "assets", "favicon.svg"), "w", encoding="utf-8") as f:
-        f.write(FAVICON)
     open(os.path.join(root, ".nojekyll"), "w").close()
-    print("built 14 pages")
+    print("built 16 pages")
 
 if __name__ == "__main__":
     main()
