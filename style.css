@@ -484,3 +484,23 @@ p{margin:0 0 1.1em}
 
 /* National scope note (About) */
 .scope-note{display:inline-block;background:var(--green-soft);color:var(--green-deep);border-radius:12px;padding:.6rem .95rem;font-weight:600}
+
+/* Logo update: official circular emblem in the navbar, official horizontal lockup in footer + About */
+.brand .emblem{width:46px;height:46px;flex:none;display:block}
+.brand-sub{white-space:nowrap}
+.logo-lockup{display:block;width:100%;height:auto}
+.footer-brand{display:inline-flex;background:#fff;border-radius:14px;padding:.6rem .85rem;margin-bottom:1rem;max-width:100%;box-shadow:0 10px 24px -18px rgba(0,0,0,.6)}
+.logo-footer{width:280px;max-width:100%;height:auto}
+.identity-logo{background:#fff;border-bottom:1px solid var(--line)}
+.identity-logo .wrap{padding:2.2rem 0 1.8rem}
+.identity-lockup{margin:0 auto;max-width:640px;text-align:center}
+.identity-lockup .logo-lockup{width:100%;height:auto}
+.identity-lockup figcaption{margin-top:.7rem;font-size:.9rem;color:var(--muted)}
+@media (max-width:1180px){.brand .emblem{width:42px;height:42px}}
+@media (max-width:600px){
+  .brand .emblem{width:38px;height:38px}
+  .logo-footer{width:min(300px,100%)}
+  .identity-logo .wrap{padding:1.6rem 0 1.3rem}
+  .identity-lockup{max-width:440px}
+}
+@media (max-width:380px){.brand .emblem{width:34px;height:34px}}

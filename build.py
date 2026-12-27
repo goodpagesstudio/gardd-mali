@@ -40,9 +40,17 @@ def asset(path, lang):
 def L(lang, fr, en):
     return fr if lang == "fr" else en
 
-def logo(lang, cls="logo"):
-    alt = "GARDD-MALI — Groupe Action Recherche pour le Développement Durable au Mali"
-    return f'<img class="{cls}" src="{asset("assets/img/logo-gardd.jpg", lang)}" width="560" height="217" alt="{alt}">'
+LOGO_ALT = "GARDD-MALI — Groupe Action Recherche pour le Développement Durable au Mali"
+
+def nav_brand(lang):
+    """Navbar brand: official circular emblem + GARDD-MALI wordmark."""
+    return (f'<img class="emblem" src="{asset("assets/img/emblem.png", lang)}" width="512" height="512" alt="">'
+            '<span class="brand-text"><span class="brand-name">GARDD-MALI</span>'
+            f'<span class="brand-sub">{L(lang, "Développement durable au Mali", "Sustainable development in Mali")}</span></span>')
+
+def lockup(lang, cls="logo-lockup"):
+    """Official horizontal lockup (emblem + full name)."""
+    return f'<img class="{cls}" src="{asset("assets/img/logo-horizontal.png", lang)}" width="1200" height="413" alt="{LOGO_ALT}" decoding="async">'
 
 def icon(name):
     s = 'fill="none" stroke="#1e5c2c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"'
@@ -108,8 +116,8 @@ def jsonld(lang):
         "name": "GARDD-MALI",
         "alternateName": "Groupe Action Recherche pour le Développement Durable au Mali",
         "url": public_url(FILE["home"][lang]),
-        "logo": BASE + "assets/img/logo-gardd.jpg",
-        "image": BASE + "assets/img/logo-gardd.jpg",
+        "logo": BASE + "assets/img/emblem.png",
+        "image": BASE + "assets/img/og-gardd-mali.png",
         "email": EMAIL,
         "telephone": "+223 75 83 03 10",
         "areaServed": {"@type": "Country", "name": "Mali"},
@@ -188,14 +196,18 @@ def layout(lang, key, title, desc, body):
 <meta property="og:locale" content="{og_locale}">
 <meta property="og:url" content="{cur_url}">
 <meta property="og:site_name" content="GARDD-MALI">
-<meta property="og:image" content="{BASE}assets/img/logo-gardd.jpg">
+<meta property="og:image" content="{BASE}assets/img/og-gardd-mali.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="{FULL_NAME}">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{BASE}assets/img/logo-gardd.jpg">
+<meta name="twitter:image" content="{BASE}assets/img/og-gardd-mali.png">
 <meta name="twitter:image:alt" content="{FULL_NAME}">
 {jsonld(lang) if key == "home" else ""}<link rel="icon" href="{asset("assets/favicon-32.png", lang)}" type="image/png" sizes="32x32">
+<link rel="icon" href="{asset("assets/favicon-64.png", lang)}" type="image/png" sizes="64x64">
 <link rel="icon" href="{asset("assets/icon-192.png", lang)}" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{asset("assets/apple-touch-icon.png", lang)}">
 <link rel="preload" href="{asset("assets/fonts/fraunces.ttf", lang)}" as="font" type="font/ttf" crossorigin>
@@ -206,7 +218,7 @@ def layout(lang, key, title, desc, body):
 <a class="skip" href="#main">{t["skip"]}</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="{home}" aria-label="GARDD-MALI">{logo(lang)}</a>
+    <a class="brand" href="{home}" aria-label="GARDD-MALI">{nav_brand(lang)}</a>
     {switch}
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"><i></i></span><span>{t["menu"]}</span></button>
     <nav class="nav" id="site-nav" aria-label="{t["nav_label"]}"><ul>{nav}</ul></nav>
@@ -218,7 +230,7 @@ def layout(lang, key, title, desc, body):
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div>
-      <a class="brand footer-brand" href="{home}" aria-label="GARDD-MALI">{logo(lang, "logo logo-footer")}</a>
+      <a class="brand footer-brand" href="{home}" aria-label="GARDD-MALI">{lockup(lang, "logo-lockup logo-footer")}</a>
       <p>{t["foot_about"]}</p>
       <p style="margin-bottom:.2rem;font-weight:600;color:#fbf7ee">{t["follow"]}</p>
       {socials_html()}
@@ -493,6 +505,7 @@ def about(lang):
     body = page_hero(L(lang, "À propos", "About"), L(lang, "Qui sommes-nous ?", "Who we are"),
         L(lang, "Une organisation malienne à but non lucratif, apolitique et laïque.",
           "A Malian non-profit organisation: a non-political, secular association.")) + f'''
+<section class="identity-logo"><div class="wrap"><figure class="identity-lockup">{lockup(lang)}<figcaption>{LOGO_ALT}</figcaption></figure></div></section>
 <section class="section"><div class="wrap split">
   <div class="prose"><p class="kicker">{L(lang,"Notre identité","Our identity")}</p><h2>GARDD-MALI</h2>
     <p>{L(lang,"Le Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) est une organisation malienne à but non lucratif. C’est une association apolitique et laïque.",
