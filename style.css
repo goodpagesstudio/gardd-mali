@@ -472,3 +472,12 @@ p{margin:0 0 1.1em}
 .article-body{max-width:46rem}
 .article-body .lead{font-size:1.2rem;color:var(--green-deep)}
 .article-back{margin-top:2.2rem;font-weight:600}
+
+/* Round 4: WhatsApp contact */
+.btn-whatsapp{background:#1f8f4e;color:#fff}
+.btn-whatsapp:hover{background:#176e3c;color:#fff}
+.btn .wa-ico{width:1.2em;height:1.2em;flex:none}
+.support-actions{margin-top:1.1rem;gap:.7rem}
+.wa-line{margin:.9rem 0 0;font-weight:600}
+.wa-line a{color:var(--green-deep);text-decoration:none}
+.wa-line a:hover{text-decoration:underline}

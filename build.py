@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Generates the GARDD-MALI static bilingual site. Run from repo root."""
 import os
+import json
 
 BASE = "https://goodpagesstudio.github.io/gardd-mali/"
 EMAIL = "registrygarddmali.youth@gmail.com"
+WHATSAPP_URL = "https://wa.me/22370583654"
+WHATSAPP_NUM = "+223 70 58 36 54"
+FULL_NAME = "GARDD-MALI — Groupe Action Recherche pour le Développement Durable au Mali"
 
 PAIRS = [
     ("home", "index.html", "en/index.html"),
@@ -54,6 +58,7 @@ def icon(name):
       "pin": f'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z" {s}/><circle cx="12" cy="10" r="2.4" {s}/>',
       "photo": f'<rect x="3" y="5" width="18" height="14" rx="2.5" {s}/><circle cx="9" cy="10" r="1.8" {s}/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5" {s}/>',
       "people": f'<circle cx="12" cy="8" r="3.2" {s}/><path d="M5 20c.6-3.6 3.2-5.6 7-5.6s6.4 2 7 5.6" {s}/>',
+      "whatsapp": '<path fill="#1e5c2c" d="M12 2.5a9.3 9.3 0 0 0-8 14.1L2.6 21.4l4.9-1.3A9.3 9.3 0 1 0 12 2.5zm0 1.8a7.5 7.5 0 1 1-3.9 13.9l-.4-.2-2.6.7.7-2.5-.3-.4A7.5 7.5 0 0 1 12 4.3zm-3.1 3.6c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.9 4.5 3.9 2.2.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3l-1.8-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.5-1.8-.1-.3 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4z"/>',
       "bank": f'<path d="M4 10h16M6 10v7M10 10v7M14 10v7M18 10v7M3 17h18M12 4l8 4H4z" {s}/>',
     }
     return f'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">{P[name]}</svg>'
@@ -75,6 +80,52 @@ SOCIALS = [
  ("YouTube", "https://youtube.com/@garddmali2021"),
 ]
 
+
+def wa_link(lang):
+    label = f"WhatsApp : {WHATSAPP_NUM}" if lang == "fr" else f"WhatsApp: {WHATSAPP_NUM}"
+    return f'<a href="{WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">{label}</a>'
+
+def wa_button(lang, cls="btn-whatsapp"):
+    label = L(lang, "Écrire sur WhatsApp", "Message us on WhatsApp")
+    ico = '<svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5a9.3 9.3 0 0 0-8 14.1L2.6 21.4l4.9-1.3A9.3 9.3 0 1 0 12 2.5zm0 1.8a7.5 7.5 0 1 1-3.9 13.9l-.4-.2-2.6.7.7-2.5-.3-.4A7.5 7.5 0 0 1 12 4.3zm-3.1 3.6c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.9 4.5 3.9 2.2.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3l-1.8-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.5-1.8-.1-.3 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4z"/></svg>'
+    return f'<a class="btn {cls}" href="{WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">{ico}{label}</a>'
+
+def public_url(path):
+    if path == "index.html":
+        return BASE
+    if path == "en/index.html":
+        return BASE + "en/"
+    return BASE + path
+
+def jsonld(lang):
+    sikasso = {"@type": "PostalAddress", "streetAddress": "Quartier Kamalé Sirakoro, Route de Koutiala",
+               "addressLocality": "Sikasso", "addressCountry": "ML"}
+    bamako = {"@type": "PostalAddress", "streetAddress": "Faladiè, près de l’IJA",
+              "addressLocality": "Bamako", "addressCountry": "ML"}
+    data = {
+        "@context": "https://schema.org",
+        "@type": "NGO",
+        "name": "GARDD-MALI",
+        "alternateName": "Groupe Action Recherche pour le Développement Durable au Mali",
+        "url": public_url(FILE["home"][lang]),
+        "logo": BASE + "assets/img/logo-gardd.jpg",
+        "image": BASE + "assets/img/logo-gardd.jpg",
+        "email": EMAIL,
+        "telephone": "+223 75 83 03 10",
+        "contactPoint": [
+            {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+223 75 83 03 10",
+             "email": EMAIL, "areaServed": "ML", "availableLanguage": ["fr", "en"]},
+            {"@type": "ContactPoint", "contactType": "WhatsApp", "telephone": WHATSAPP_NUM,
+             "url": WHATSAPP_URL, "areaServed": "ML", "availableLanguage": ["fr", "en"]},
+        ],
+        "address": [sikasso, bamako],
+        "location": [
+            {"@type": "Place", "name": L(lang, "Siège social — Sikasso", "Head office — Sikasso"), "address": sikasso},
+            {"@type": "Place", "name": L(lang, "Bureau de coordination — Bamako", "Coordination office — Bamako"), "address": bamako},
+        ],
+        "sameAs": [u for _, u in SOCIALS],
+    }
+    return '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=2) + '\n</script>\n'
 
 def socials_html():
     items = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{SOCIAL_ICONS[n]}<span>{n}</span></a></li>' for n, u in SOCIALS)
@@ -101,6 +152,7 @@ def layout(lang, key, title, desc, body):
     t = T[lang]
     fr_file, en_file = FILE[key]["fr"], FILE[key]["en"]
     cur_file = FILE[key][lang]
+    cur_url, fr_url, en_url = public_url(cur_file), public_url(fr_file), public_url(en_file)
     nav = "".join(
         f'<li><a href="{href(k, lang, lang)}"{" aria-current=\"page\"" if k == key else ""}>{label}</a></li>'
         for k, label in NAV[lang])
@@ -125,17 +177,24 @@ def layout(lang, key, title, desc, body):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#2E7D3A">
-<link rel="canonical" href="{BASE}{cur_file}">
-<link rel="alternate" hreflang="fr" href="{BASE}{fr_file}">
-<link rel="alternate" hreflang="en" href="{BASE}{en_file}">
-<link rel="alternate" hreflang="x-default" href="{BASE}{fr_file}">
+<link rel="canonical" href="{cur_url}">
+<link rel="alternate" hreflang="fr" href="{fr_url}">
+<link rel="alternate" hreflang="en" href="{en_url}">
+<link rel="alternate" hreflang="x-default" href="{fr_url}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{og_locale}">
-<meta property="og:url" content="{BASE}{cur_file}">
+<meta property="og:url" content="{cur_url}">
+<meta property="og:site_name" content="GARDD-MALI">
 <meta property="og:image" content="{BASE}assets/img/logo-gardd.jpg">
-<link rel="icon" href="{asset("assets/favicon-32.png", lang)}" type="image/png" sizes="32x32">
+<meta property="og:image:alt" content="{FULL_NAME}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{BASE}assets/img/logo-gardd.jpg">
+<meta name="twitter:image:alt" content="{FULL_NAME}">
+{jsonld(lang) if key == "home" else ""}<link rel="icon" href="{asset("assets/favicon-32.png", lang)}" type="image/png" sizes="32x32">
 <link rel="icon" href="{asset("assets/icon-192.png", lang)}" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{asset("assets/apple-touch-icon.png", lang)}">
 <link rel="preload" href="{asset("assets/fonts/fraunces.ttf", lang)}" as="font" type="font/ttf" crossorigin>
@@ -175,6 +234,7 @@ def layout(lang, key, title, desc, body):
         <li><a href="mailto:{EMAIL}">{EMAIL.replace("@", "@<wbr>")}</a></li>
         <li><a href="tel:+22375830310">+223 75 83 03 10</a></li>
         <li><a href="tel:+22396102042">+223 96 10 20 42</a></li>
+        <li>{wa_link(lang)}</li>
       </ul>
     </div>
   </div>
@@ -413,8 +473,10 @@ def home(lang):
   {field_grid(lang, ["jardin-maraicher", "arrosage-jardin-communautaire", "jeunes-arbres", "preparation-plants"])}
 </div></section>
 {cta_band(lang)}'''
-    title = L(lang, "GARDD-MALI · Développement durable au Mali", "GARDD-MALI · Sustainable development in Mali")
-    desc = tag
+    title = L(lang, FULL_NAME, FULL_NAME + " · Sustainable development in Mali")
+    desc = L(lang,
+        "GARDD-MALI, Groupe Action Recherche pour le Développement Durable au Mali : organisation citoyenne basée à Sikasso et Bamako, au service des communautés.",
+        "GARDD-MALI — Groupe Action Recherche pour le Développement Durable au Mali: a Malian citizen organisation in Sikasso and Bamako working with communities for sustainable development.")
     return title, desc, body
 
 def about(lang):
@@ -484,8 +546,8 @@ def about(lang):
 </div></section>
 {cta_band(lang)}'''
     return (L(lang, "À propos · GARDD-MALI", "About · GARDD-MALI"),
-            L(lang, "Vision, mission, objectifs et valeurs de GARDD-MALI.",
-              "Vision, mission, objectives and values of GARDD-MALI."), body)
+            L(lang, "À propos de GARDD-MALI : vision, mission, objectifs, approche communautaire et participative, valeurs et équipe du Groupe Action Recherche pour le Développement Durable au Mali.",
+              "About GARDD-MALI: vision, mission, objectives, community-based participatory approach, values and team of the Action Research Group for Sustainable Development in Mali."), body)
 
 def programmes(lang):
     items = []
@@ -497,8 +559,8 @@ def programmes(lang):
 <section class="section"><div class="wrap">{"".join(items)}</div></section>
 {cta_band(lang)}'''
     return ("Programmes · GARDD-MALI",
-            L(lang, "Les six domaines d’intervention de GARDD-MALI.",
-              "GARDD-MALI’s six areas of intervention."), body)
+            L(lang, "Les six domaines d’intervention de GARDD-MALI : agriculture et élevage, environnement et climat, services sociaux de base, droits humains, fléaux sociaux et gouvernance démocratique.",
+              "GARDD-MALI’s six areas of intervention: agriculture and livestock, environment and climate, basic social services, human rights, social challenges and democratic governance."), body)
 
 def results(lang):
     embassy_cap = L(lang, "Reçu à l’Ambassade des Pays-Bas au Mali, 29 juillet 2026",
@@ -698,8 +760,8 @@ def partner(lang):
 </div></section>
 {cta_band(lang)}'''
     return (L(lang, "Partenariats · GARDD-MALI", "Partner · GARDD-MALI"),
-            L(lang, "Pourquoi collaborer avec GARDD-MALI.",
-              "Why partner with GARDD-MALI."), body)
+            L(lang, "Devenir partenaire de GARDD-MALI : ancrage local à Sikasso et Bamako, gouvernance participative, approche multisectorielle et engagement des jeunes et des femmes.",
+              "Partner with GARDD-MALI: local roots in Sikasso and Bamako, participatory governance, a multisectoral approach and engaged youth and women."), body)
 
 def support(lang):
     t = T[lang]
@@ -736,13 +798,14 @@ def support(lang):
     <p class="bank-soon">{L(lang,"Coordonnées bancaires bientôt disponibles","Bank details coming soon")}</p>
     <p>{L(lang,"Aucun paiement en ligne n’est proposé pour le moment. Pour toute question, écrivez-nous.",
       "No online payment is offered at this time. For any question, please write to us.")}</p>
-    <a class="btn btn-primary" href="mailto:{EMAIL}?subject={t["subj_support"]}">{L(lang,"Écrire à GARDD-MALI","Email GARDD-MALI")}</a>
+    <div class="actions support-actions"><a class="btn btn-primary" href="mailto:{EMAIL}?subject={t["subj_support"]}">{L(lang,"Écrire à GARDD-MALI","Email GARDD-MALI")}</a>{wa_button(lang)}</div>
+    <p class="wa-line">{wa_link(lang)}</p>
   </div>
 </div></section>
 {cta_band(lang)}'''
     return (L(lang, "Nous soutenir · GARDD-MALI", "Support Us · GARDD-MALI"),
-            L(lang, "Soutenir GARDD-MALI : particuliers, entreprises et partenaires de développement.",
-              "Support GARDD-MALI: individuals, companies and development partners."), body)
+            L(lang, "Soutenir GARDD-MALI : comment les particuliers, les entreprises et les partenaires de développement peuvent contribuer aux actions menées avec les communautés au Mali.",
+              "Support GARDD-MALI: how individuals, companies and development partners can contribute to actions carried out with communities in Mali."), body)
 
 def contact(lang):
     t = T[lang]
@@ -758,8 +821,9 @@ def contact(lang):
       <li><span class="ci">{icon("mail")}</span><span><span class="lbl">E-mail</span><a href="mailto:{EMAIL}">{EMAIL.replace("@", "@<wbr>")}</a></span></li>
       <li><span class="ci">{icon("phone")}</span><span><span class="lbl">{L(lang,"Téléphone","Phone")}</span><a href="tel:+22375830310">+223 75 83 03 10</a></span></li>
       <li><span class="ci">{icon("phone")}</span><span><span class="lbl">{L(lang,"Téléphone","Phone")}</span><a href="tel:+22396102042">+223 96 10 20 42</a></span></li>
+      <li><span class="ci">{icon("whatsapp")}</span><span><span class="lbl">WhatsApp</span><a href="{WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">{WHATSAPP_NUM}</a></span></li>
     </ul>
-    <div class="actions"><a class="btn btn-primary" href="mailto:{EMAIL}?subject={t["subj_contact"]}">{L(lang,"Envoyer un e-mail","Send an email")}</a></div>
+    <div class="actions"><a class="btn btn-primary" href="mailto:{EMAIL}?subject={t["subj_contact"]}">{L(lang,"Envoyer un e-mail","Send an email")}</a>{wa_button(lang)}</div>
   </div>
   <div class="contact-card">
     <h2>{L(lang,"Suivez-nous","Follow us")}</h2>
@@ -768,11 +832,31 @@ def contact(lang):
   </div>
 </div></section>'''
     return ("Contact · GARDD-MALI",
-            L(lang, "Contacter GARDD-MALI à Sikasso ou à Bamako, par e-mail ou par téléphone.",
-              "Contact GARDD-MALI in Sikasso or Bamako, by email or phone."), body)
+            L(lang, "Contacter GARDD-MALI à Sikasso ou à Bamako par e-mail, par téléphone ou sur WhatsApp, et retrouver l’organisation sur les réseaux sociaux.",
+              "Contact GARDD-MALI in Sikasso or Bamako by email, phone or WhatsApp, and find the organisation on social media."), body)
 
 BUILDERS = {"home": home, "about": about, "programmes": programmes, "results": results,
             "publications": publications, "events": events, "partner": partner, "support": support, "contact": contact}
+
+def write_sitemap(root):
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for key, fr, en in PAIRS:
+        fr_url, en_url = public_url(fr), public_url(en)
+        for url in (fr_url, en_url):
+            lines.append("  <url>")
+            lines.append(f"    <loc>{url}</loc>")
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="fr" href="{fr_url}"/>')
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="en" href="{en_url}"/>')
+            lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{fr_url}"/>')
+            lines.append("  </url>")
+    lines.append("</urlset>")
+    with open(os.path.join(root, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+def write_robots(root):
+    with open(os.path.join(root, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write("User-agent: *\nAllow: /\n\nSitemap: " + BASE + "sitemap.xml\n")
 
 def main():
     root = os.path.dirname(os.path.abspath(__file__))
@@ -784,6 +868,8 @@ def main():
             with open(os.path.join(root, path), "w", encoding="utf-8") as f:
                 f.write(layout(lang, key, title, desc, body))
     open(os.path.join(root, ".nojekyll"), "w").close()
+    write_sitemap(root)
+    write_robots(root)
     print("built", len(PAIRS) * 2, "pages")
 
 if __name__ == "__main__":
