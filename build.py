@@ -112,6 +112,7 @@ def jsonld(lang):
         "image": BASE + "assets/img/logo-gardd.jpg",
         "email": EMAIL,
         "telephone": "+223 75 83 03 10",
+        "areaServed": {"@type": "Country", "name": "Mali"},
         "contactPoint": [
             {"@type": "ContactPoint", "contactType": "customer service", "telephone": "+223 75 83 03 10",
              "email": EMAIL, "areaServed": "ML", "availableLanguage": ["fr", "en"]},
@@ -350,8 +351,8 @@ VALUES = [
 
 WHY = [
  ("Un ancrage local réel", "Genuine local roots",
-  "Siège à Sikasso et bureau de coordination à Bamako, au plus près des communautés.",
-  "Head office in Sikasso and coordination office in Bamako, close to communities."),
+  "Une présence dans les localités et les régions à travers le Mali, au plus près des communautés.",
+  "A presence in localities and regions across Mali, close to communities."),
  ("Une gouvernance participative", "Participatory governance",
   "Les communautés sont actrices, non bénéficiaires passives, de chaque intervention.",
   "Communities are active participants, not passive beneficiaries, in every intervention."),
@@ -435,15 +436,15 @@ def home(lang):
     tag = L(lang, "Des communautés actrices de leur développement humain et environnemental durable",
             "Communities driving their own sustainable human and environmental development")
     lead = L(lang,
-        "Le Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) est une organisation citoyenne malienne, apolitique, laïque et à but non lucratif, dont le siège est à Sikasso et le bureau de coordination à Bamako.",
-        "Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) is a Malian citizens’ organization: a non-political, secular, non-profit association with its head office in Sikasso and a coordination office in Bamako.")
+        "Le Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) est une organisation citoyenne malienne, apolitique, laïque et à but non lucratif, qui travaille avec les communautés dans les localités et les régions à travers le Mali.",
+        "Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) is a Malian citizens’ organization: a non-political, secular, non-profit association working with communities in localities and regions across Mali.")
     embassy_alt = L(lang, "Délégation de GARDD-MALI reçue à l’Ambassade des Pays-Bas au Mali",
                     "GARDD-MALI delegation received at the Embassy of the Netherlands in Mali")
     embassy_cap = L(lang, "Reçu à l’Ambassade des Pays-Bas au Mali, 29 juillet 2026",
                     "Received at the Embassy of the Netherlands in Mali, July 29, 2026")
     body = f'''<section class="hero"><div class="wrap hero-grid">
   <div>
-    <p class="eyebrow">{L(lang,"Organisation citoyenne · Sikasso &amp; Bamako","Citizens’ organization · Sikasso &amp; Bamako")}</p>
+    <p class="eyebrow">{L(lang,"Organisation citoyenne · Mali","Citizens’ organization · Mali")}</p>
     <h1>{tag}</h1>
     <p class="lead">{lead}</p>
     <div class="actions">
@@ -475,8 +476,8 @@ def home(lang):
 {cta_band(lang)}'''
     title = L(lang, FULL_NAME, FULL_NAME + " · Sustainable development in Mali")
     desc = L(lang,
-        "GARDD-MALI, Groupe Action Recherche pour le Développement Durable au Mali : organisation citoyenne basée à Sikasso et Bamako, au service des communautés.",
-        "GARDD-MALI — Groupe Action Recherche pour le Développement Durable au Mali: a Malian citizen organisation in Sikasso and Bamako working with communities for sustainable development.")
+        "GARDD-MALI, Groupe Action Recherche pour le Développement Durable au Mali : organisation citoyenne qui travaille avec les communautés dans les localités et les régions à travers le Mali.",
+        "GARDD-MALI — Groupe Action Recherche pour le Développement Durable au Mali: a Malian citizen organisation working with communities in localities and regions across Mali for sustainable development.")
     return title, desc, body
 
 def about(lang):
@@ -496,8 +497,10 @@ def about(lang):
   <div class="prose"><p class="kicker">{L(lang,"Notre identité","Our identity")}</p><h2>GARDD-MALI</h2>
     <p>{L(lang,"Le Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) est une organisation citoyenne malienne. C’est une association apolitique, laïque et à but non lucratif.",
       "Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) is a Malian citizens’ organization. It is a non-political, secular, non-profit association.")}</p>
-    <p>{L(lang,"Siège social : Sikasso. Bureau de coordination : Bamako.",
-      "Head office: Sikasso. Coordination office: Bamako.")}</p>
+    <p>{L(lang,"GARDD-MALI travaille avec les communautés dans les localités et les régions à travers le Mali.",
+      "GARDD-MALI works with communities in localities and regions across Mali.")}</p>
+    <p class="scope-note">{L(lang,"Zones d’intervention : à travers le Mali (carte détaillée à venir).",
+      "Where we work: across Mali (detailed map coming soon).")}</p>
     <p>{L(lang,"Les communautés sont placées au cœur de chaque intervention, en tant qu’actrices à part entière de leur propre développement.",
       "Communities are at the heart of every intervention, as full-fledged actors in their own development.")}</p>
   </div>
@@ -750,8 +753,8 @@ def partner(lang):
         f'<article class="ptype"><h3>{L(lang, a, b)}</h3><p>{L(lang, c, d)}</p></article>'
         for a, b, c, d in WHY)
     body = page_hero(L(lang, "Partenariats", "Partner"), L(lang, "Pourquoi collaborer avec GARDD-MALI ?", "Why partner with GARDD-MALI?"),
-        L(lang, "Un partenaire fiable, ancré auprès des communautés de Sikasso et de Bamako.",
-          "A reliable partner, rooted with communities in Sikasso and Bamako.")) + f'''
+        L(lang, "Un partenaire fiable, ancré auprès des communautés à travers le Mali.",
+          "A reliable partner, rooted with communities across Mali.")) + f'''
 <section class="section"><div class="wrap">
   <div class="section-head"><p class="kicker">{L(lang,"Un partenaire fiable","A reliable partner")}</p><h2>{L(lang,"Six raisons de collaborer","Six reasons to work together")}</h2></div>
   <div class="partner-types">{cards}</div>
@@ -760,8 +763,8 @@ def partner(lang):
 </div></section>
 {cta_band(lang)}'''
     return (L(lang, "Partenariats · GARDD-MALI", "Partner · GARDD-MALI"),
-            L(lang, "Devenir partenaire de GARDD-MALI : ancrage local à Sikasso et Bamako, gouvernance participative, approche multisectorielle et engagement des jeunes et des femmes.",
-              "Partner with GARDD-MALI: local roots in Sikasso and Bamako, participatory governance, a multisectoral approach and engaged youth and women."), body)
+            L(lang, "Devenir partenaire de GARDD-MALI : une présence auprès des communautés à travers le Mali, gouvernance participative, approche multisectorielle et engagement des jeunes et des femmes.",
+              "Partner with GARDD-MALI: a presence alongside communities across Mali, participatory governance, a multisectoral approach and engaged youth and women."), body)
 
 def support(lang):
     t = T[lang]
@@ -832,8 +835,8 @@ def contact(lang):
   </div>
 </div></section>'''
     return ("Contact · GARDD-MALI",
-            L(lang, "Contacter GARDD-MALI à Sikasso ou à Bamako par e-mail, par téléphone ou sur WhatsApp, et retrouver l’organisation sur les réseaux sociaux.",
-              "Contact GARDD-MALI in Sikasso or Bamako by email, phone or WhatsApp, and find the organisation on social media."), body)
+            L(lang, "Contacter GARDD-MALI au Mali, par e-mail, téléphone ou WhatsApp.",
+              "Contact GARDD-MALI in Mali, by email, phone, or WhatsApp."), body)
 
 BUILDERS = {"home": home, "about": about, "programmes": programmes, "results": results,
             "publications": publications, "events": events, "partner": partner, "support": support, "contact": contact}
