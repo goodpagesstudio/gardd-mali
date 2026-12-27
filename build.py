@@ -436,15 +436,15 @@ def home(lang):
     tag = L(lang, "Des communautés actrices de leur développement humain et environnemental durable",
             "Communities driving their own sustainable human and environmental development")
     lead = L(lang,
-        "Le Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) est une organisation citoyenne malienne, apolitique, laïque et à but non lucratif, qui travaille avec les communautés dans les localités et les régions à travers le Mali.",
-        "Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) is a Malian citizens’ organization: a non-political, secular, non-profit association working with communities in localities and regions across Mali.")
+        "Le Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) est une organisation malienne à but non lucratif, apolitique et laïque, qui travaille avec les communautés dans les localités et les régions à travers le Mali.",
+        "Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) is a Malian non-profit organisation: a non-political, secular association working with communities in localities and regions across Mali.")
     embassy_alt = L(lang, "Délégation de GARDD-MALI reçue à l’Ambassade des Pays-Bas au Mali",
                     "GARDD-MALI delegation received at the Embassy of the Netherlands in Mali")
     embassy_cap = L(lang, "Reçu à l’Ambassade des Pays-Bas au Mali, 29 juillet 2026",
                     "Received at the Embassy of the Netherlands in Mali, July 29, 2026")
     body = f'''<section class="hero"><div class="wrap hero-grid">
   <div>
-    <p class="eyebrow">{L(lang,"Organisation citoyenne · Mali","Citizens’ organization · Mali")}</p>
+    <p class="eyebrow">{L(lang,"Organisation à but non lucratif · Mali","Non-profit organisation · Mali")}</p>
     <h1>{tag}</h1>
     <p class="lead">{lead}</p>
     <div class="actions">
@@ -476,8 +476,8 @@ def home(lang):
 {cta_band(lang)}'''
     title = L(lang, FULL_NAME, FULL_NAME + " · Sustainable development in Mali")
     desc = L(lang,
-        "GARDD-MALI, Groupe Action Recherche pour le Développement Durable au Mali : organisation citoyenne qui travaille avec les communautés dans les localités et les régions à travers le Mali.",
-        "GARDD-MALI — Groupe Action Recherche pour le Développement Durable au Mali: a Malian citizen organisation working with communities in localities and regions across Mali for sustainable development.")
+        "GARDD-MALI, Groupe Action Recherche pour le Développement Durable au Mali : organisation à but non lucratif qui travaille avec les communautés dans les localités et les régions à travers le Mali.",
+        "GARDD-MALI — Groupe Action Recherche pour le Développement Durable au Mali: a Malian non-profit organisation working with communities in localities and regions across Mali for sustainable development.")
     return title, desc, body
 
 def about(lang):
@@ -491,12 +491,12 @@ def about(lang):
         f'<article class="mini"><h3>{L(lang, a, b)}</h3><p>{L(lang, c, d)}</p></article>'
         for a, b, c, d in VALUES)
     body = page_hero(L(lang, "À propos", "About"), L(lang, "Qui sommes-nous ?", "Who we are"),
-        L(lang, "Une organisation citoyenne malienne, apolitique, laïque et à but non lucratif.",
-          "A Malian citizens’ organization: a non-political, secular, non-profit association.")) + f'''
+        L(lang, "Une organisation malienne à but non lucratif, apolitique et laïque.",
+          "A Malian non-profit organisation: a non-political, secular association.")) + f'''
 <section class="section"><div class="wrap split">
   <div class="prose"><p class="kicker">{L(lang,"Notre identité","Our identity")}</p><h2>GARDD-MALI</h2>
-    <p>{L(lang,"Le Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) est une organisation citoyenne malienne. C’est une association apolitique, laïque et à but non lucratif.",
-      "Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) is a Malian citizens’ organization. It is a non-political, secular, non-profit association.")}</p>
+    <p>{L(lang,"Le Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) est une organisation malienne à but non lucratif. C’est une association apolitique et laïque.",
+      "Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) is a Malian non-profit organisation. It is a non-political, secular association.")}</p>
     <p>{L(lang,"GARDD-MALI travaille avec les communautés dans les localités et les régions à travers le Mali.",
       "GARDD-MALI works with communities in localities and regions across Mali.")}</p>
     <p class="scope-note">{L(lang,"Zones d’intervention : à travers le Mali (carte détaillée à venir).",
