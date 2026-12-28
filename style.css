@@ -630,3 +630,74 @@ p{margin:0 0 1.1em}
   .pub-card.pub-published.pub-with-photo,.pub-teaser.pub-with-photo{grid-template-columns:minmax(0,1fr);gap:1.1rem}
   .pub-photo{width:100%;max-width:320px}
 }
+
+/* Round 10: six key figures (3×2) and split Gomitradougou groups A (physical) / B (training) */
+@media (min-width:721px){
+  .kpi-strip-grid,.kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.kpi-grid{gap:1.1rem}
+
+.impact-group{background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1.65rem 1.7rem;box-shadow:0 4px 16px rgba(20,40,25,.04);margin-top:1.4rem}
+.impact-group-physical{border-top:5px solid var(--green)}
+.impact-group-training{border-top:5px solid var(--ochre)}
+.impact-group-head{display:flex;align-items:center;gap:.95rem;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.impact-group-head .project-kicker{margin:0 0 .2rem}
+.impact-group-head h4{font-family:var(--serif);font-size:clamp(1.3rem,2.2vw,1.6rem);margin:0;color:var(--green-deep);font-weight:560;line-height:1.15}
+.impact-group-letter{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:1.35rem;color:#fff;background:var(--green)}
+.impact-group-training .impact-group-letter{background:var(--ochre)}
+.impact-group-body{display:grid;gap:1.4rem;align-items:stretch}
+.impact-group-body-physical{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.impact-group-body-training{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+.chart-card-nested{background:var(--sand);box-shadow:none}
+.phys-stats{display:flex;flex-direction:column;gap:.9rem;height:100%}
+.phys-stat{background:var(--sand);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
+.phys-tag{font-size:.76rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--terra-deep);margin:0 0 .35rem}
+.phys-num{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.35rem);font-weight:600;line-height:1.05;color:var(--green-deep);margin:0 0 .3rem}
+.phys-text{margin:0;font-size:.98rem;line-height:1.5;color:var(--ink)}
+.phys-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+.phys-stat-water{border-left:4px solid var(--terra)}
+.phys-note{margin:.1rem 0 0;font-size:.9rem;color:var(--muted)}
+.split-bar{display:flex;gap:3px;height:14px;border-radius:999px;overflow:hidden;margin:.85rem 0 .6rem;background:var(--sand-2)}
+.split-seg{display:block;height:100%}
+.split-forest{background:var(--green)}
+.split-garden{background:var(--ochre)}
+.split-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;font-size:.88rem;color:var(--ink)}
+.split-legend li{display:flex;align-items:center;gap:.45rem}
+
+.train-col{display:flex;flex-direction:column;gap:.9rem}
+.train-total{display:flex;align-items:baseline;gap:.7rem;margin:0;font-size:1.05rem;line-height:1.45}
+.train-total .phys-num{margin:0;font-size:clamp(2.1rem,3.4vw,2.7rem)}
+.train-date{margin:-.4rem 0 .1rem;font-size:.9rem;color:var(--muted)}
+.benef-tiles{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:.8rem}
+.benef-tile{border:1px solid var(--line);border-radius:14px;padding:.9rem .95rem;background:var(--sand);border-top:4px solid var(--line-strong)}
+.benef-tile.benef-women{background:var(--green-soft);border-color:#c5dfc9;border-top-color:var(--green)}
+.benef-tile.benef-men{border-top-color:var(--ochre)}
+.benef-tile.benef-inst{border-top-color:var(--terra)}
+.benef-num{font-family:var(--serif);font-size:clamp(1.7rem,2.8vw,2.2rem);font-weight:600;line-height:1;margin:0 0 .3rem;color:var(--green-deep)}
+.benef-label{margin:0;font-weight:600;font-size:.92rem;line-height:1.3}
+.benef-pct{margin:.15rem 0 0;font-size:.86rem;color:var(--muted)}
+.split-bar-benef{margin:.2rem 0 .1rem;height:18px}
+.split-seg.benef-women{background:var(--green)}
+.split-seg.benef-men{background:var(--ochre)}
+.split-seg.benef-inst{background:var(--terra)}
+.women-highlight{margin:0;padding:.7rem .9rem;border-left:4px solid var(--green);background:var(--green-soft);border-radius:0 10px 10px 0;font-size:.95rem;line-height:1.5}
+.fund-stat{display:flex;align-items:center;gap:1rem;background:var(--sand);border:1px solid var(--line);border-left:4px solid var(--ochre);border-radius:14px;padding:.9rem 1.1rem;margin-top:auto}
+.fund-stat .phys-num{margin:0;flex:none}
+
+@media (max-width:1020px){
+  .impact-group-body-physical,.impact-group-body-training{grid-template-columns:minmax(0,1fr)}
+  .chart-card-nested .bar-svg{max-width:560px}
+}
+@media (max-width:720px){
+  .kpi-strip-grid .kpi-tile:last-child,.kpi-grid .kpi-card:last-child{grid-column:auto}
+  .impact-group{padding:1.15rem 1.05rem 1.25rem}
+  .phys-pair{grid-template-columns:minmax(0,1fr)}
+  .benef-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+  .benef-tile{padding:.7rem .6rem}
+  .benef-label{font-size:.8rem;overflow-wrap:anywhere}
+}
+@media (max-width:420px){
+  .benef-tiles{grid-template-columns:minmax(0,1fr)}
+  .benef-tile{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:.6rem}
+  .benef-num,.benef-pct{margin:0}
+}

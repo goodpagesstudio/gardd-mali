@@ -464,14 +464,17 @@ IMPACT_KPIS = [
      "Organisations membres", "Member organizations",
      "Observatoire de la biodiversité", "Biodiversity Observatory"),
     ("20 ha", "20 ha",
-     "Terres restaurées", "Land restored",
-     "Diéma (Gomitradougou)", "Diéma (Gomitradougou)"),
+     "Hectares aménagés", "Hectares developed",
+     "19 ha reboisement · 1 ha maraîchage (Diéma)", "19 ha reforestation · 1 ha market gardening (Diéma)"),
     ("7 000", "7,000",
-     "Plants mis en terre", "Seedlings planted",
+     "Arbres plantés", "Trees planted",
      "11 espèces locales, Diéma", "11 local species, Diéma"),
+    ("2", "2",
+     "Forages équipés de bornes-fontaines", "Boreholes with water standpipes",
+     "Accès à l’eau, Diéma (Gomitradougou)", "Access to water, Diéma (Gomitradougou)"),
     ("59", "59",
      "Personnes formées", "People trained",
-     "Dont 41 femmes (69,5 %)", "Including 41 women (69.5%)"),
+     "41 femmes · 16 hommes · 2 inst.", "41 women · 16 men · 2 inst."),
 ]
 
 DIEMA_SPECIES = [
@@ -506,8 +509,8 @@ def impact_kpi_cards(lang, compact=False):
 
 def species_bar_svg(lang):
     title_id = "species-chart-title"
-    title_txt = L(lang, "Répartition des 7 000 plants par espèce à Diéma (Gomitradougou)",
-                  "Distribution of 7,000 seedlings by species in Diéma (Gomitradougou)")
+    title_txt = L(lang, "Répartition des 7 000 arbres plantés par espèce à Diéma (Gomitradougou)",
+                  "Distribution of 7,000 trees planted by species in Diéma (Gomitradougou)")
     rows = []
     row_h = 33
     top_pad = 14
@@ -645,7 +648,7 @@ def mali_map_svg(lang):
   <div class="map-leg-group">
     <p class="map-leg-head"><span class="map-sym map-sym-site" aria-hidden="true"></span>{L(lang, "Site de restauration documenté", "Documented restoration site")}</p>
     <ul>
-      <li><strong>Diéma (Gomitradougou)</strong> — {L(lang, "20 ha · 7 000 plants · 59 personnes formées", "20 ha · 7,000 seedlings · 59 people trained")}</li>
+      <li><strong>Diéma (Gomitradougou)</strong> — {L(lang, "20 ha aménagés (19 ha de reboisement, 1 ha de maraîchage) · 7 000 arbres plantés · 2 forages équipés de bornes-fontaines · 59 personnes formées", "20 ha developed (19 ha reforestation, 1 ha market garden) · 7,000 trees planted · 2 boreholes with water standpipes · 59 people trained")}</li>
     </ul>
   </div>
   <p class="map-note">{L(lang, "GARDD-MALI intervient auprès des communautés à travers le Mali ; la carte présente ses bureaux et le site de terrain actuellement documenté.", "GARDD-MALI works with communities across Mali; this map highlights its offices and the currently documented field site.")}</p>
@@ -830,43 +833,90 @@ def results(lang):
   <div class="section-head"><p class="kicker">{L(lang,"Tableau d’impact","Impact dashboard")}</p><h2>{L(lang,"Chiffres clés vérifiés","Verified key figures")}</h2><p>{L(lang,"Des résultats concrets portés avec les communautés locales et nos partenaires au Mali.","Concrete results achieved alongside local communities and partners across Mali.")}</p></div>
   {impact_kpi_cards(lang, compact=False)}
 
-  <div class="section-subhead"><p class="kicker">{L(lang,"Site documenté","Documented site")}</p><h3>{L(lang,"Projet de restauration et d’agroécologie","Restoration and agroecology project")}</h3></div>
-  <div class="project-grid project-grid-single">
-    <article class="project-card project-card-single">
-      <p class="project-kicker">{L(lang,"Cercle de Diéma","Diéma circle")}</p>
-      <h4>{L(lang,"Gomitradougou — Reboisement, maraîchage et formation","Gomitradougou — Reforestation, market gardening and training")}</h4>
-      <ul class="bullets">
-        <li>{L(lang,"20 ha reboisés avec 7 000 plants de 11 espèces locales adaptées au climat sahélien.",
-               "20 ha reforested with 7,000 seedlings of 11 local species adapted to the Sahelian climate.")}</li>
-        <li>{L(lang,"1 ha de jardin maraîcher communautaire intégré au périmètre.",
-               "1 ha community market garden integrated within the site.")}</li>
-        <li>{L(lang,"Formation du 26 au 30 mars 2026 : 59 participants (41 femmes, 16 hommes et 2 représentants institutionnels).",
-               "Training on 26–30 March 2026: 59 participants (41 women, 16 men and 2 institutional representatives).")}</li>
-        <li>{L(lang,"Première pépinière communautaire : 2 000 plants forestiers et fruitiers produits.",
-               "First community nursery: 2,000 forest and fruit seedlings produced.")}</li>
-      </ul>
-    </article>
-  </div>
-</div></section>
+  <div class="section-subhead"><p class="kicker">{L(lang,"Site documenté","Documented site")}</p><h3>{L(lang,"Gomitradougou (cercle de Diéma) — Restauration, eau et formation","Gomitradougou (Diéma circle) — Restoration, water and training")}</h3></div>
 
-<section class="section section-alt"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Données de terrain","Field data")}</p><h2>{L(lang,"Espèces plantées et participation communautaire","Species planted and community participation")}</h2></div>
-  <div class="charts-grid">
-    <article class="chart-card">
-      <div class="chart-head">
-        <h3>{L(lang,"Plants par espèce à Diéma (Gomitradougou)","Seedlings by species in Diéma (Gomitradougou)")}</h3>
-        <p class="chart-sub">{L(lang,"7 000 plants répartis sur 11 espèces locales","7,000 seedlings across 11 local species")}</p>
+  <article class="impact-group impact-group-physical" aria-labelledby="grp-physical">
+    <header class="impact-group-head">
+      <span class="impact-group-letter" aria-hidden="true">A</span>
+      <div>
+        <p class="project-kicker">{L(lang,"Cercle de Diéma · Gomitradougou","Diéma circle · Gomitradougou")}</p>
+        <h4 id="grp-physical">{L(lang,"Réalisations physiques","Physical achievements")}</h4>
       </div>
-      {species_bar_svg(lang)}
-    </article>
-    <article class="chart-card chart-card-donut">
-      <div class="chart-head">
-        <h3>{L(lang,"Participants à la formation de mars 2026","March 2026 training participants")}</h3>
-        <p class="chart-sub">{L(lang,"Gomitradougou (26–30 mars 2026) · 59 personnes formées","Gomitradougou (26–30 March 2026) · 59 people trained")}</p>
+    </header>
+    <div class="impact-group-body impact-group-body-physical">
+      <div class="phys-col">
+        <div class="phys-stats">
+          <div class="phys-stat phys-stat-land">
+            <p class="phys-tag">{L(lang,"Restauration des terres et reboisement","Land restoration &amp; reforestation")}</p>
+            <p class="phys-num">20 ha</p>
+            <p class="phys-text">{L(lang,"<strong>20 hectares aménagés</strong> : 19 ha de reboisement et 1 ha de maraîchage communautaire.","<strong>20 hectares developed</strong> in total: 19 ha of reforestation and 1 ha of community market gardening.")}</p>
+            <div class="split-bar" role="img" aria-label="{L(lang,"19 ha de reboisement et 1 ha de maraîchage communautaire","19 ha reforestation and 1 ha community market gardening")}">
+              <span class="split-seg split-forest" style="width:95%"></span><span class="split-seg split-garden" style="width:5%"></span>
+            </div>
+            <ul class="split-legend">
+              <li><span class="leg-dot split-forest" aria-hidden="true"></span>{L(lang,"19 ha de reboisement","19 ha reforestation")}</li>
+              <li><span class="leg-dot split-garden" aria-hidden="true"></span>{L(lang,"1 ha de maraîchage communautaire","1 ha community market gardening")}</li>
+            </ul>
+          </div>
+          <div class="phys-pair">
+            <div class="phys-stat">
+              <p class="phys-num">{L(lang,"7 000","7,000")}</p>
+              <p class="phys-text">{L(lang,"<strong>arbres plantés</strong> (11 espèces locales) adaptées au climat sahélien.","<strong>trees planted</strong> (11 local species) adapted to the Sahelian climate.")}</p>
+            </div>
+            <div class="phys-stat phys-stat-water">
+              <p class="phys-tag">{L(lang,"Accès à l’eau","Access to water")}</p>
+              <p class="phys-num">2</p>
+              <p class="phys-text">{L(lang,"<strong>forages réalisés et équipés de bornes-fontaines</strong>.","<strong>boreholes built and equipped with water standpipes</strong>.")}</p>
+            </div>
+          </div>
+          <p class="phys-note">{L(lang,"Première pépinière communautaire : 2 000 plants forestiers et fruitiers produits.","First community nursery: 2,000 forest and fruit seedlings produced.")}</p>
+        </div>
       </div>
-      {training_donut_svg(lang)}
-    </article>
-  </div>
+      <div class="chart-card chart-card-nested">
+        <div class="chart-head">
+          <h3>{L(lang,"Arbres plantés par espèce à Diéma (Gomitradougou)","Trees planted by species in Diéma (Gomitradougou)")}</h3>
+          <p class="chart-sub">{L(lang,"7 000 arbres plantés, répartis sur 11 espèces locales","7,000 trees planted across 11 local species")}</p>
+        </div>
+        {species_bar_svg(lang)}
+      </div>
+    </div>
+  </article>
+
+  <article class="impact-group impact-group-training" aria-labelledby="grp-training">
+    <header class="impact-group-head">
+      <span class="impact-group-letter" aria-hidden="true">B</span>
+      <div>
+        <p class="project-kicker">{L(lang,"Bénéficiaires des formations","Training beneficiaries")}</p>
+        <h4 id="grp-training">{L(lang,"Formations et autonomisation des femmes","Training &amp; women’s empowerment")}</h4>
+      </div>
+    </header>
+    <div class="impact-group-body impact-group-body-training">
+      <div class="train-col">
+        <p class="train-total"><span class="phys-num">59</span> <span>{L(lang,"<strong>personnes formées</strong> : 41 femmes, 16 hommes et 2 représentants institutionnels.","<strong>people trained</strong> in total: 41 women, 16 men and 2 institutional representatives.")}</span></p>
+        <p class="train-date">{L(lang,"Formation communautaire, 26–30 mars 2026, Gomitradougou.","Community training, 26–30 March 2026, Gomitradougou.")}</p>
+        <div class="benef-tiles">
+          <div class="benef-tile benef-women"><p class="benef-num">41</p><p class="benef-label">{L(lang,"Femmes","Women")}</p><p class="benef-pct">{L(lang,"69,5 %","69.5%")}</p></div>
+          <div class="benef-tile benef-men"><p class="benef-num">16</p><p class="benef-label">{L(lang,"Hommes","Men")}</p><p class="benef-pct">{L(lang,"27,1 %","27.1%")}</p></div>
+          <div class="benef-tile benef-inst"><p class="benef-num">2</p><p class="benef-label">{L(lang,"Représentants institutionnels","Institutional representatives")}</p><p class="benef-pct">{L(lang,"3,4 %","3.4%")}</p></div>
+        </div>
+        <div class="split-bar split-bar-benef" role="img" aria-label="{L(lang,"41 femmes (69,5 %), 16 hommes (27,1 %) et 2 représentants institutionnels (3,4 %)","41 women (69.5%), 16 men (27.1%) and 2 institutional representatives (3.4%)")}">
+          <span class="split-seg benef-women" style="width:69.49%"></span><span class="split-seg benef-men" style="width:27.12%"></span><span class="split-seg benef-inst" style="width:3.39%"></span>
+        </div>
+        <p class="women-highlight">{L(lang,"<strong>41 femmes (69,5 %)</strong> parmi les personnes formées : les femmes sont au cœur de l’autonomisation communautaire.","<strong>41 women (69.5%)</strong> of the people trained: women are at the heart of community empowerment.")}</p>
+        <div class="fund-stat">
+          <p class="phys-num">33</p>
+          <p class="phys-text">{L(lang,"<strong>personnes formées à la gestion des caisses communautaires</strong>.","<strong>people trained in community fund management</strong>.")}</p>
+        </div>
+      </div>
+      <div class="chart-card chart-card-donut chart-card-nested">
+        <div class="chart-head">
+          <h3>{L(lang,"Participants à la formation de mars 2026","March 2026 training participants")}</h3>
+          <p class="chart-sub">{L(lang,"Gomitradougou (26–30 mars 2026) · 59 personnes formées","Gomitradougou (26–30 March 2026) · 59 people trained")}</p>
+        </div>
+        {training_donut_svg(lang)}
+      </div>
+    </div>
+  </article>
 </div></section>
 
 <section class="section" id="{map_id}"><div class="wrap">
@@ -892,8 +942,8 @@ def results(lang):
 </div></section>
 {cta_band(lang)}'''
     return (L(lang, "Résultats & Impact · GARDD-MALI", "Results & Impact · GARDD-MALI"),
-            L(lang, "Impact vérifié et résultats de terrain de GARDD-MALI : 20 ha restaurés, 7 000 plants mis en terre, 59 personnes formées, carte des interventions au Mali et engagement international.",
-              "Verified impact and field results of GARDD-MALI: 20 ha restored, 7,000 seedlings planted, 59 people trained, map of Mali sites and international engagement."), body)
+            L(lang, "Impact vérifié et résultats de terrain de GARDD-MALI : 20 ha aménagés (19 ha de reboisement et 1 ha de maraîchage), 7 000 arbres plantés, 2 forages équipés de bornes-fontaines, 59 personnes formées, carte des interventions au Mali et engagement international.",
+              "Verified impact and field results of GARDD-MALI: 20 ha developed (19 ha reforestation and 1 ha market gardening), 7,000 trees planted, 2 boreholes with water standpipes, 59 people trained, map of Mali sites and international engagement."), body)
 
 PUB_CATS = [
  ("research", "Articles scientifiques &amp; recherche", "Scientific articles &amp; research papers"),
@@ -1270,9 +1320,9 @@ BUILDERS = {"home": home, "about": about, "programmes": programmes, "results": r
             "legal": legal_notice, "privacy": privacy}
 
 SITEMAP_LASTMOD = {
-    "home": "2026-12-27",
+    "home": "2026-12-28",
     "about": "2026-12-27",
-    "results": "2026-12-27",
+    "results": "2026-12-28",
     "publications": "2026-12-27",
     "legal": "2026-12-27",
 }
