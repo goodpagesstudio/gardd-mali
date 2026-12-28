@@ -702,14 +702,18 @@ def home(lang):
 </div></section>
 <section class="section section-alt"><div class="wrap">
   <div class="section-head"><p class="kicker">{L(lang,"Dernière publication","Latest publication")}</p><h2>{L(lang,"Analyses &amp; tribunes","Analyses &amp; opinion")}</h2></div>
-  <article class="pub-card pub-published pub-teaser">
+  <article class="pub-card pub-published pub-teaser pub-with-photo">
+    <figure class="pub-photo"><img src="{asset("assets/img/cphia-2026-salif.jpg", lang)}" width="1000" height="1333" loading="lazy" decoding="async" alt="{L(lang, "Salif Kone devant la bannière officielle de l’International CPHIA 2026 et de l’Union africaine", "Salif Kone standing in front of the official International CPHIA 2026 and African Union backdrop")}"></figure>
+    <div class="pub-body">
     <div class="pub-top"><span class="badge badge-analysis">{L(lang,"Analyses &amp; tribunes","Analyses &amp; opinion")}</span><span class="pill pill-source">{L(lang,"Newsletter ONU Femmes, 2e édition","UN Women Newsletter, 2nd edition")}</span></div>
     <h3>{L(lang,"Du Youth CPHIA à l’action : la jeunesse africaine au cœur de la santé, du climat et de la coopération",
             "From Youth CPHIA to Action: African Youth at the Heart of Health, Climate and Cooperation")}</h3>
     <p class="pub-meta"><span>{L(lang,"Salif Kone, Président de GARDD-MALI","Salif Kone, President of GARDD-MALI")}</span></p>
+    <p class="pub-meta pub-date"><time datetime="2026-12-04">{L(lang,"Publié en ligne le 4 décembre 2026 · Newsletter ONU Femmes (2e édition)","Published online 4 December 2026 · UN Women Newsletter (2nd edition)")}</time></p>
     <p class="pub-summary">{L(lang,"Un retour sur l’expérience de Salif Kone au CPHIA 2026 et sur l’importance de transformer les connaissances, les discussions et les liens en actions concrètes pour la santé, la résilience climatique et le développement durable à travers l’Afrique.",
       "A reflection on Salif Kone’s experience at CPHIA 2026 and on the importance of turning knowledge, discussions and connections into concrete action for health, climate resilience and sustainable development across Africa.")}</p>
     <div class="pub-actions"><a class="btn btn-primary" href="http://eepurl.com/rcLTtJhraR" target="_blank" rel="noopener noreferrer">{L(lang,"Lire la publication originale","Read the original publication")}</a><a class="btn btn-ghost" href="{href("publications", lang, lang)}">{L(lang,"Toutes les publications","All publications")}</a></div>
+    </div>
   </article>
 </div></section>
 {cta_band(lang)}'''
@@ -912,14 +916,18 @@ def publications(lang):
          "Placeholder for the public reports GARDD-MALI prepares and approves for publication.")),
     ]
     cat_label = {k: L(lang, fr, en) for k, fr, en in PUB_CATS}
-    published = f'''<article class="pub-card pub-published" data-cat="analysis" id="youth-cphia">
+    published = f'''<article class="pub-card pub-published pub-with-photo" data-cat="analysis" id="youth-cphia">
+      <figure class="pub-photo"><img src="{asset("assets/img/cphia-2026-salif.jpg", lang)}" width="1000" height="1333" loading="lazy" decoding="async" alt="{L(lang, "Salif Kone devant la bannière officielle de l’International CPHIA 2026 et de l’Union africaine", "Salif Kone standing in front of the official International CPHIA 2026 and African Union backdrop")}"></figure>
+      <div class="pub-body">
       <div class="pub-top"><span class="badge badge-analysis">{cat_label["analysis"]}</span><span class="pill pill-source">{L(lang,"Newsletter ONU Femmes, 2e édition","UN Women Newsletter, 2nd edition")}</span></div>
       <h3>{L(lang,"Du Youth CPHIA à l’action : la jeunesse africaine au cœur de la santé, du climat et de la coopération",
               "From Youth CPHIA to Action: African Youth at the Heart of Health, Climate and Cooperation")}</h3>
       <p class="pub-meta"><span>{L(lang,"Salif Kone, Président de GARDD-MALI","Salif Kone, President of GARDD-MALI")}</span></p>
+      <p class="pub-meta pub-date"><time datetime="2026-12-04">{L(lang,"Publié en ligne le 4 décembre 2026 · Newsletter ONU Femmes (2e édition)","Published online 4 December 2026 · UN Women Newsletter (2nd edition)")}</time></p>
       <p class="pub-summary">{L(lang,"Dans cet article, Salif Kone revient sur son expérience au CPHIA 2026. Il souligne l’importance de transformer les connaissances, les discussions et les liens tissés en actions concrètes pour la santé, la résilience climatique et le développement durable à travers l’Afrique.",
         "In this article, Salif Kone reflects on his experience at CPHIA 2026. He highlights the importance of turning knowledge, discussions and connections into concrete action for health, climate resilience and sustainable development across Africa.")}</p>
       <div class="pub-actions"><a class="btn btn-primary" href="http://eepurl.com/rcLTtJhraR" target="_blank" rel="noopener noreferrer">{L(lang,"Lire la publication originale","Read the original publication")}</a></div>
+      </div>
     </article>'''
     cards = published + "".join(f'''<article class="pub-card" data-cat="{cat}">
       <div class="pub-top"><span class="badge badge-{cat}">{cat_label[cat]}</span><span class="pill">{soon}</span></div>
@@ -936,6 +944,20 @@ def publications(lang):
       "blog": L(lang, "Expériences de terrain, leçons apprises, actualités des projets et recommandations pratiques.", "Field experiences, lessons learned, project updates and practical recommendations."),
       "reports": L(lang, "Rapports publics, publiés après validation par GARDD-MALI.", "Public reports, published after approval by GARDD-MALI."),
     }
+    article_ld = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": L(lang, "Du Youth CPHIA à l’action : la jeunesse africaine au cœur de la santé, du climat et de la coopération",
+                    "From Youth CPHIA to Action: African Youth at the Heart of Health, Climate and Cooperation"),
+      "author": {"@type": "Person", "name": "Salif Kone", "jobTitle": L(lang, "Président de GARDD-MALI", "President of GARDD-MALI")},
+      "publisher": {"@type": "Organization", "name": "ONU Femmes" if lang == "fr" else "UN Women"},
+      "datePublished": "2026-12-04",
+      "image": BASE + "assets/img/cphia-2026-salif.jpg",
+      "url": "http://eepurl.com/rcLTtJhraR",
+      "inLanguage": lang,
+      "isPartOf": {"@type": "PublicationIssue", "name": L(lang, "Newsletter ONU Femmes, 2e édition", "UN Women Newsletter, 2nd edition")},
+    }
+    article_ld_html = '<script type="application/ld+json">\n' + json.dumps(article_ld, ensure_ascii=False, indent=2) + '\n</script>\n'
     cat_list = "".join(f'<li><strong>{L(lang, fr, en)}</strong><span>{cat_intro[k]}</span></li>' for k, fr, en in PUB_CATS)
     body = page_hero("Publications",
         L(lang, "Publications scientifiques, Rapports &amp; Blog", "Scientific Publications, Reports &amp; Blog"),
@@ -953,7 +975,7 @@ def publications(lang):
   <div class="pub-cards" id="pub-cards">{cards}</div>
 </div></section>
 {cta_band(lang)}
-<script>
+{article_ld_html}<script>
 (function(){{
   var tabs=[].slice.call(document.querySelectorAll('.filter-tab'));
   var cards=[].slice.call(document.querySelectorAll('.pub-card'));

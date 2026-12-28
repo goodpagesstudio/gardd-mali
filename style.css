@@ -616,3 +616,17 @@ p{margin:0 0 1.1em}
 }
 
 #impact,#carte,#map{scroll-margin-top:92px}
+
+/* Round 9 add-on: CPHIA 2026 portrait photo on Salif Kone's article card and homepage teaser */
+.pub-card.pub-published.pub-with-photo{display:grid;grid-template-columns:minmax(200px,290px) minmax(0,1fr);gap:1.6rem;align-items:start}
+.pub-cards .pub-card.pub-published.pub-with-photo{grid-column:1 / -1}
+.pub-teaser.pub-with-photo{max-width:900px;grid-template-columns:minmax(180px,240px) minmax(0,1fr)}
+.pub-photo{margin:0;border-radius:14px;overflow:hidden;background:#cfe3f2;aspect-ratio:3 / 4}
+.pub-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.pub-body{display:flex;flex-direction:column;min-width:0;align-self:stretch}
+.pub-date{margin:-.15rem 0 .75rem;font-size:.88rem}
+.pub-date time{font-weight:600;color:var(--green-deep)}
+@media (max-width:760px){
+  .pub-card.pub-published.pub-with-photo,.pub-teaser.pub-with-photo{grid-template-columns:minmax(0,1fr);gap:1.1rem}
+  .pub-photo{width:100%;max-width:320px}
+}
