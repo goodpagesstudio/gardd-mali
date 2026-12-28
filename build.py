@@ -463,12 +463,12 @@ IMPACT_KPIS = [
     ("60+", "60+",
      "Organisations membres", "Member organizations",
      "Observatoire de la biodiversité", "Biodiversity Observatory"),
-    ("40 ha", "40 ha",
+    ("20 ha", "20 ha",
      "Terres restaurées", "Land restored",
-     "Deux sites (20 + 20 ha)", "Across two sites (20 + 20 ha)"),
-    ("15 700+", "15,700+",
+     "Diéma (Gomitradougou)", "Diéma (Gomitradougou)"),
+    ("7 000", "7,000",
      "Plants mis en terre", "Seedlings planted",
-     "7 000 + 8 000 + 700 plants", "7,000 + 8,000 + 700 seedlings"),
+     "11 espèces locales, Diéma", "11 local species, Diéma"),
     ("59", "59",
      "Personnes formées", "People trained",
      "Dont 41 femmes (69,5 %)", "Including 41 women (69.5%)"),
@@ -585,7 +585,6 @@ def mali_map_svg(lang):
     title_id = "mali-map-title"
     title_txt = L(lang, "Carte du Mali indiquant les bureaux et sites de terrain de GARDD-MALI",
                   "Map of Mali showing GARDD-MALI offices and field sites")
-    l_tour = L(lang, "Site de Hara · Nioro du Sahel", "Hara site · Nioro du Sahel")
     l_diema = L(lang, "Site de Gomitradougou", "Gomitradougou site")
     l_bamako = L(lang, "Bureau de coordination", "Coordination office")
     l_sikasso = L(lang, "Siège social", "Head office")
@@ -604,7 +603,6 @@ def mali_map_svg(lang):
 
   <!-- Leader lines -->
   <g fill="none" stroke="#4d5850" stroke-width="1.4" stroke-dasharray="3 2.5" opacity="0.85">
-    <path d="M188.8,318 L188.8,246 L178,246"/>
     <path d="M208,345 L238,345"/>
     <path d="M228,408 L178,458 L166,458"/>
     <path d="M309,441.4 L364,441.4"/>
@@ -612,8 +610,6 @@ def mali_map_svg(lang):
 
   <!-- Field site markers (orange) -->
   <g class="map-marker-site">
-    <circle cx="188.8" cy="325.6" r="11" fill="#E87722" opacity="0.22"/>
-    <circle cx="188.8" cy="325.6" r="6" fill="#E87722" stroke="#ffffff" stroke-width="2"/>
     <circle cx="200.4" cy="345.0" r="11" fill="#E87722" opacity="0.22"/>
     <circle cx="200.4" cy="345.0" r="6" fill="#E87722" stroke="#ffffff" stroke-width="2"/>
   </g>
@@ -628,9 +624,6 @@ def mali_map_svg(lang):
 
   <!-- Non-overlapping labels -->
   <g class="map-labels">
-    <text x="172" y="242" text-anchor="end" class="map-lbl-title">Tourougoumbé</text>
-    <text x="172" y="259" text-anchor="end" class="map-lbl-sub">{l_tour}</text>
-
     <text x="244" y="341" text-anchor="start" class="map-lbl-title">Diéma</text>
     <text x="244" y="358" text-anchor="start" class="map-lbl-sub">{l_diema}</text>
 
@@ -650,13 +643,12 @@ def mali_map_svg(lang):
     </ul>
   </div>
   <div class="map-leg-group">
-    <p class="map-leg-head"><span class="map-sym map-sym-site" aria-hidden="true"></span>{L(lang, "Sites de restauration documentés", "Documented restoration sites")}</p>
+    <p class="map-leg-head"><span class="map-sym map-sym-site" aria-hidden="true"></span>{L(lang, "Site de restauration documenté", "Documented restoration site")}</p>
     <ul>
       <li><strong>Diéma (Gomitradougou)</strong> — {L(lang, "20 ha · 7 000 plants · 59 personnes formées", "20 ha · 7,000 seedlings · 59 people trained")}</li>
-      <li><strong>Tourougoumbé (Hara, Nioro du Sahel)</strong> — {L(lang, "20 ha · 8 000 Acacia senegal + 700 Ziziphus", "20 ha · 8,000 Acacia senegal + 700 Ziziphus")}</li>
     </ul>
   </div>
-  <p class="map-note">{L(lang, "GARDD-MALI intervient auprès des communautés à travers le Mali ; la carte présente ses bureaux et les sites de terrain actuellement documentés.", "GARDD-MALI works with communities across Mali; this map highlights its offices and currently documented field sites.")}</p>
+  <p class="map-note">{L(lang, "GARDD-MALI intervient auprès des communautés à travers le Mali ; la carte présente ses bureaux et le site de terrain actuellement documenté.", "GARDD-MALI works with communities across Mali; this map highlights its offices and the currently documented field site.")}</p>
 </div>'''
     return f'<div class="map-layout">{svg}{legend}</div>'
 
@@ -828,15 +820,15 @@ def results(lang):
     map_id = L(lang, "carte", "map")
     body = page_hero(L(lang, "Résultats &amp; Impact", "Results &amp; Impact"),
         L(lang, "Résultats de terrain et impact", "Field results and impact"),
-        L(lang, "Chiffres vérifiés, sites de reboisement, formations communautaires, carte des interventions et engagement international de GARDD-MALI.",
-          "Verified figures, reforestation sites, community training, intervention map and international engagement of GARDD-MALI.")) + f'''
+        L(lang, "Chiffres vérifiés, site de reboisement, formations communautaires, carte des interventions et engagement international de GARDD-MALI.",
+          "Verified figures, reforestation site, community training, intervention map and international engagement of GARDD-MALI.")) + f'''
 <section class="section" id="impact"><div class="wrap">
   <div class="section-head"><p class="kicker">{L(lang,"Tableau d’impact","Impact dashboard")}</p><h2>{L(lang,"Chiffres clés vérifiés","Verified key figures")}</h2><p>{L(lang,"Des résultats concrets portés avec les communautés locales et nos partenaires au Mali.","Concrete results achieved alongside local communities and partners across Mali.")}</p></div>
   {impact_kpi_cards(lang, compact=False)}
 
-  <div class="section-subhead"><p class="kicker">{L(lang,"Sites documentés","Documented sites")}</p><h3>{L(lang,"Projets de restauration et d’agroécologie","Restoration and agroecology projects")}</h3></div>
-  <div class="project-grid">
-    <article class="project-card">
+  <div class="section-subhead"><p class="kicker">{L(lang,"Site documenté","Documented site")}</p><h3>{L(lang,"Projet de restauration et d’agroécologie","Restoration and agroecology project")}</h3></div>
+  <div class="project-grid project-grid-single">
+    <article class="project-card project-card-single">
       <p class="project-kicker">{L(lang,"Cercle de Diéma","Diéma circle")}</p>
       <h4>{L(lang,"Gomitradougou — Reboisement, maraîchage et formation","Gomitradougou — Reforestation, market gardening and training")}</h4>
       <ul class="bullets">
@@ -848,18 +840,6 @@ def results(lang):
                "Training on 26–30 March 2026: 59 participants (41 women, 16 men and 2 institutional representatives).")}</li>
         <li>{L(lang,"Première pépinière communautaire : 2 000 plants forestiers et fruitiers produits.",
                "First community nursery: 2,000 forest and fruit seedlings produced.")}</li>
-      </ul>
-    </article>
-    <article class="project-card">
-      <p class="project-kicker">{L(lang,"Région de Nioro du Sahel","Nioro du Sahel region")}</p>
-      <h4>{L(lang,"Hara, commune de Baniéré Koré (cercle de Tourougoumbé)","Hara, Baniéré Koré commune, Tourougoumbé circle")}</h4>
-      <ul class="bullets">
-        <li>{L(lang,"20 ha de terres dégradées restaurés par reboisement communautaire.",
-               "20 ha of degraded land restored through community reforestation.")}</li>
-        <li>{L(lang,"8 000 plants d’<em>Acacia senegal</em> mis en terre sur le périmètre.",
-               "8,000 <em>Acacia senegal</em> seedlings planted across the site.")}</li>
-        <li>{L(lang,"700 plants de <em>Ziziphus mauritiana</em> plantés en haie vive de protection autour de la parcelle.",
-               "700 <em>Ziziphus mauritiana</em> planted as a living protective fence around the site.")}</li>
       </ul>
     </article>
   </div>
@@ -886,7 +866,7 @@ def results(lang):
 </div></section>
 
 <section class="section" id="{map_id}"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Présence au Mali","Presence in Mali")}</p><h2>{L(lang,"Bureaux et sites de terrain au Mali","Offices and field sites in Mali")}</h2><p>{L(lang,"Nos bureaux à Sikasso et à Bamako ainsi que les sites de restauration actuellement documentés dans l’ouest du Mali.","Our offices in Sikasso and Bamako alongside currently documented restoration sites in western Mali.")}</p></div>
+  <div class="section-head"><p class="kicker">{L(lang,"Présence au Mali","Presence in Mali")}</p><h2>{L(lang,"Bureaux et sites de terrain au Mali","Offices and field sites in Mali")}</h2><p>{L(lang,"Nos bureaux à Sikasso et à Bamako ainsi que le site de restauration actuellement documenté dans l’ouest du Mali.","Our offices in Sikasso and Bamako alongside the currently documented restoration site in western Mali.")}</p></div>
   {mali_map_svg(lang)}
 </div></section>
 
@@ -908,8 +888,8 @@ def results(lang):
 </div></section>
 {cta_band(lang)}'''
     return (L(lang, "Résultats & Impact · GARDD-MALI", "Results & Impact · GARDD-MALI"),
-            L(lang, "Impact vérifié et résultats de terrain de GARDD-MALI : 40 ha restaurés, 15 700+ plants mis en terre, 59 personnes formées, carte des interventions au Mali et engagement international.",
-              "Verified impact and field results of GARDD-MALI: 40 ha restored, 15,700+ seedlings planted, 59 people trained, map of Mali sites and international engagement."), body)
+            L(lang, "Impact vérifié et résultats de terrain de GARDD-MALI : 20 ha restaurés, 7 000 plants mis en terre, 59 personnes formées, carte des interventions au Mali et engagement international.",
+              "Verified impact and field results of GARDD-MALI: 20 ha restored, 7,000 seedlings planted, 59 people trained, map of Mali sites and international engagement."), body)
 
 PUB_CATS = [
  ("research", "Articles scientifiques &amp; recherche", "Scientific articles &amp; research papers"),

@@ -556,6 +556,13 @@ p{margin:0 0 1.1em}
 .project-kicker{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--terra-deep);margin:0 0 .45rem}
 .project-card h4{font-size:1.25rem;margin:0 0 .9rem;color:var(--green-deep)}
 .project-card .bullets{margin:0}
+/* Round 9: single documented project (Diéma) — full-width card, two-column details on desktop */
+.project-grid-single{grid-template-columns:minmax(0,1fr)}
+.project-card-single{border-left:4px solid var(--ochre)}
+@media (min-width:721px){
+  .project-card-single .bullets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2.2rem;row-gap:.35rem}
+  .project-card-single .bullets li{margin:.2rem 0}
+}
 
 /* Pure inline SVG charts */
 .charts-grid{display:grid;grid-template-columns:1.22fr .78fr;gap:1.4rem;align-items:stretch}
