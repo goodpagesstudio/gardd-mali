@@ -586,11 +586,39 @@ def training_donut_svg(lang):
 
 def mali_map_svg(lang):
     title_id = "mali-map-title"
-    title_txt = L(lang, "Carte du Mali indiquant les bureaux et sites de terrain de GARDD-MALI",
-                  "Map of Mali showing GARDD-MALI offices and field sites")
+    title_txt = L(
+        lang,
+        "Carte des zones d’intervention de GARDD-MALI au Mali (11 régions et District de Bamako, découpage administratif 2023)",
+        "Map of GARDD-MALI areas of intervention in Mali (11 regions and Bamako District, 2023 administrative division)",
+    )
     l_diema = L(lang, "Site de Gomitradougou", "Gomitradougou site")
     l_bamako = L(lang, "Bureau de coordination", "Coordination office")
     l_sikasso = L(lang, "Siège social", "Head office")
+    l_timbuktu = L(lang, "Tombouctou", "Timbuktu")
+
+    # All 16 locations projected with exact cos(17.5°) lon/lat transform onto 640x520 MALI_PATH
+    # (kind, x, y, fr_title, en_title)
+    area_markers = [
+        (249.0, 438.4, "Bougouni (Région de Bougouni)", "Bougouni (Bougouni Region)"),
+        (265.9, 448.2, "Cercle de Kolondiéba (Région de Bougouni)", "Kolondiéba Cercle (Bougouni Region)"),
+        (306.7, 409.2, "Koutiala (Région de Koutiala)", "Koutiala (Koutiala Region)"),
+        (191.6, 389.9, "Kita (Région de Kita)", "Kita (Kita Region)"),
+        (246.8, 395.1, "Koulikoro (Région de Koulikoro)", "Koulikoro (Koulikoro Region)"),
+        (283.8, 378.0, "Ségou (Région de Ségou)", "Ségou (Ségou Region)"),
+        (309.8, 362.1, "Cercle de Macina / Ké-Macina (Région de Ségou)", "Macina Cercle / Ké-Macina (Ségou Region)"),
+        (343.3, 346.5, "Mopti (Région de Mopti)", "Mopti (Mopti Region)"),
+        (359.7, 350.5, "Bandiagara (Région de Bandiagara)", "Bandiagara (Bandiagara Region)"),
+        (377.0, 278.0, "Tombouctou (Région de Tombouctou)", "Timbuktu (Timbuktu Region)"),
+        (348.8, 303.1, "Cercle de Niafunké (Région de Tombouctou)", "Niafunké Cercle (Timbuktu Region)"),
+        (461.5, 293.0, "Gao (Région de Gao)", "Gao (Gao Region)"),
+        (477.2, 311.2, "Cercle d’Ansongo (Région de Gao)", "Ansongo Cercle (Gao Region)"),
+    ]
+    area_svg = "\n".join(
+        f'    <g class="map-dot"><title>{L(lang, fr_t, en_t)}</title>'
+        f'<circle cx="{x}" cy="{y}" r="5.2" fill="#2E7D3A" stroke="#ffffff" stroke-width="1.8"/></g>'
+        for x, y, fr_t, en_t in area_markers
+    )
+
     svg = f'''<svg class="impact-svg mali-svg" viewBox="0 0 640 520" role="img" aria-labelledby="{title_id}">
   <title id="{title_id}">{title_txt}</title>
   <rect x="0" y="0" width="640" height="520" rx="14" fill="#f7faf7"/>
@@ -602,41 +630,79 @@ def mali_map_svg(lang):
   </g>
   <!-- Accurate Mali silhouette -->
   <path d="{MALI_PATH}" fill="#e5f2e7" stroke="#2E7D3A" stroke-width="2.2" stroke-linejoin="round"/>
-  <text x="412" y="232" text-anchor="middle" class="map-country" aria-hidden="true">MALI</text>
+  <text x="415" y="210" text-anchor="middle" class="map-country" aria-hidden="true">MALI</text>
 
-  <!-- Leader lines -->
-  <g fill="none" stroke="#4d5850" stroke-width="1.4" stroke-dasharray="3 2.5" opacity="0.85">
-    <path d="M208,345 L238,345"/>
-    <path d="M228,408 L178,458 L166,458"/>
-    <path d="M309,441.4 L364,441.4"/>
+  <!-- Subtle leader lines for collision-free labels -->
+  <g fill="none" stroke="#4d5850" stroke-width="1.25" stroke-dasharray="3 2.5" opacity="0.82">
+    <path d="M200.4,335 L200.4,298"/>
+    <path d="M186,389.9 L114,389.9"/>
+    <path d="M229,406 L154,448 L146,448"/>
+    <path d="M244,390 L238,374"/>
+    <path d="M246,444 L222,494 L214,494"/>
+    <path d="M307,446 L354,468 L362,468"/>
+    <path d="M313,409.2 L368,409.2"/>
+    <path d="M283.8,372 L279,348"/>
+    <path d="M348,342 L368,325"/>
+    <path d="M365,351.5 L402,358"/>
   </g>
 
-  <!-- Field site markers (orange) -->
+  <!-- Intervention area markers (green circles) -->
+  <g class="map-marker-areas">
+{area_svg}
+  </g>
+
+  <!-- Documented project site marker (orange) -->
   <g class="map-marker-site">
-    <circle cx="200.4" cy="345.0" r="11" fill="#E87722" opacity="0.22"/>
+    <title>{L(lang, "Cercle de Diéma — Site de Gomitradougou (Région de Nioro)", "Diéma Cercle — Gomitradougou site (Nioro Region)")}</title>
+    <circle cx="200.4" cy="345.0" r="11" fill="#E87722" opacity="0.24"/>
     <circle cx="200.4" cy="345.0" r="6" fill="#E87722" stroke="#ffffff" stroke-width="2"/>
   </g>
 
-  <!-- Office markers (teal) -->
+  <!-- Office markers (teal squares) -->
   <g class="map-marker-office">
-    <circle cx="234.1" cy="401.8" r="10" fill="#2A6F8F" opacity="0.2"/>
-    <rect x="228.6" y="396.3" width="11" height="11" rx="2.5" fill="#2A6F8F" stroke="#ffffff" stroke-width="2"/>
-    <circle cx="300.9" cy="441.4" r="10" fill="#2A6F8F" opacity="0.2"/>
-    <rect x="295.4" y="435.9" width="11" height="11" rx="2.5" fill="#2A6F8F" stroke="#ffffff" stroke-width="2"/>
+    <g>
+      <title>{L(lang, "Bamako — Bureau de coordination (District de Bamako)", "Bamako — Coordination office (Bamako District)")}</title>
+      <circle cx="234.1" cy="401.8" r="9.5" fill="#2A6F8F" opacity="0.22"/>
+      <rect x="228.8" y="396.5" width="10.6" height="10.6" rx="2.4" fill="#2A6F8F" stroke="#ffffff" stroke-width="1.9"/>
+    </g>
+    <g>
+      <title>{L(lang, "Sikasso — Siège social (Région de Sikasso)", "Sikasso — Head office (Sikasso Region)")}</title>
+      <circle cx="300.9" cy="441.4" r="9.5" fill="#2A6F8F" opacity="0.22"/>
+      <rect x="295.6" y="436.1" width="10.6" height="10.6" rx="2.4" fill="#2A6F8F" stroke="#ffffff" stroke-width="1.9"/>
+    </g>
   </g>
 
-  <!-- Non-overlapping labels -->
+  <!-- Non-overlapping labels (regional capitals, Bamako & Diéma) -->
   <g class="map-labels">
-    <text x="244" y="341" text-anchor="start" class="map-lbl-title">Diéma</text>
-    <text x="244" y="358" text-anchor="start" class="map-lbl-sub">{l_diema}</text>
+    <text x="200" y="276" text-anchor="middle" class="map-lbl-title">Diéma</text>
+    <text x="200" y="291" text-anchor="middle" class="map-lbl-sub">{l_diema}</text>
 
-    <text x="160" y="454" text-anchor="end" class="map-lbl-title">Bamako</text>
-    <text x="160" y="471" text-anchor="end" class="map-lbl-sub">{l_bamako}</text>
+    <text x="108" y="394" text-anchor="end" class="map-lbl-city">Kita</text>
 
-    <text x="372" y="437" text-anchor="start" class="map-lbl-title">Sikasso</text>
-    <text x="372" y="454" text-anchor="start" class="map-lbl-sub">{l_sikasso}</text>
+    <text x="140" y="445" text-anchor="end" class="map-lbl-title">Bamako</text>
+    <text x="140" y="460" text-anchor="end" class="map-lbl-sub">{l_bamako}</text>
+
+    <text x="234" y="369" text-anchor="end" class="map-lbl-city">Koulikoro</text>
+
+    <text x="208" y="498" text-anchor="end" class="map-lbl-city">Bougouni</text>
+
+    <text x="368" y="465" text-anchor="start" class="map-lbl-title">Sikasso</text>
+    <text x="368" y="480" text-anchor="start" class="map-lbl-sub">{l_sikasso}</text>
+
+    <text x="374" y="413" text-anchor="start" class="map-lbl-city">Koutiala</text>
+
+    <text x="279" y="342" text-anchor="middle" class="map-lbl-city">Ségou</text>
+
+    <text x="373" y="328" text-anchor="start" class="map-lbl-city">Mopti</text>
+
+    <text x="408" y="362" text-anchor="start" class="map-lbl-city">Bandiagara</text>
+
+    <text x="377" y="264" text-anchor="middle" class="map-lbl-city">{l_timbuktu}</text>
+
+    <text x="471" y="290" text-anchor="start" class="map-lbl-city">Gao</text>
   </g>
 </svg>'''
+
     legend = f'''<div class="map-legend">
   <div class="map-leg-group">
     <p class="map-leg-head"><span class="map-sym map-sym-office" aria-hidden="true"></span>{L(lang, "Bureaux de GARDD-MALI", "GARDD-MALI offices")}</p>
@@ -646,14 +712,115 @@ def mali_map_svg(lang):
     </ul>
   </div>
   <div class="map-leg-group">
-    <p class="map-leg-head"><span class="map-sym map-sym-site" aria-hidden="true"></span>{L(lang, "Site de restauration documenté", "Documented restoration site")}</p>
+    <p class="map-leg-head"><span class="map-sym map-sym-site" aria-hidden="true"></span>{L(lang, "Site de projet documenté", "Documented project site")}</p>
     <ul>
-      <li><strong>Diéma (Gomitradougou)</strong> — {L(lang, "20 ha aménagés (19 ha de reboisement, 1 ha de maraîchage) · 7 000 arbres plantés · 2 forages équipés de bornes-fontaines · 59 personnes formées", "20 ha developed (19 ha reforestation, 1 ha market garden) · 7,000 trees planted · 2 boreholes with water standpipes · 59 people trained")}</li>
+      <li><strong>Diéma (Gomitradougou)</strong> — {L(lang, "20 ha aménagés (19 ha de reboisement, 1 ha de maraîchage) · 7 000 arbres plantés · 2 forages · 59 personnes formées", "20 ha developed (19 ha reforestation, 1 ha market garden) · 7,000 trees planted · 2 boreholes · 59 people trained")}</li>
     </ul>
   </div>
-  <p class="map-note">{L(lang, "GARDD-MALI intervient auprès des communautés à travers le Mali ; la carte présente ses bureaux et le site de terrain actuellement documenté.", "GARDD-MALI works with communities across Mali; this map highlights its offices and the currently documented field site.")}</p>
+  <div class="map-leg-group">
+    <p class="map-leg-head"><span class="map-sym map-sym-area" aria-hidden="true"></span>{L(lang, "Zones d’intervention", "Areas of intervention")}</p>
+    <ul>
+      <li>{L(lang, "13 autres localités réparties dans 10 régions (voir le tableau complet ci-dessous, groupé selon le découpage administratif 2023).", "13 additional locations across 10 regions (see the full table below, grouped under Mali’s 2023 administrative division).")}</li>
+    </ul>
+  </div>
+  <p class="map-note">{L(lang, "Seules les localités d’intervention sont recensées pour les nouvelles zones ; les chiffres vérifiés présentés sur cette page concernent exclusivement le site documenté de Gomitradougou (cercle de Diéma).", "Only the intervention locations are listed for the new areas; all verified figures shown on this page apply strictly to the documented Gomitradougou site (Diéma cercle).")}</p>
 </div>'''
-    return f'<div class="map-layout">{svg}{legend}</div>'
+
+    # Region -> Cercle -> Communes table (Mali 2023 administrative division: Bamako District + 11 regions)
+    tba = L(lang, '<span class="commune-tba">À préciser</span>', '<span class="commune-tba">To be added</span>')
+    rows_data = [
+        (
+            L(lang, "District de Bamako", "Bamako District"),
+            L(lang, 'Bamako <span class="loc-tag loc-tag-office">Bureau de coordination</span>', 'Bamako <span class="loc-tag loc-tag-office">Coordination office</span>'),
+            tba,
+        ),
+        (
+            L(lang, "Région de Sikasso", "Sikasso Region"),
+            L(lang, 'Sikasso <span class="loc-tag loc-tag-office">Siège social</span>', 'Sikasso <span class="loc-tag loc-tag-office">Head office</span>'),
+            tba,
+        ),
+        (
+            L(lang, "Région de Nioro (Nioro du Sahel)", "Nioro Region (Nioro du Sahel)"),
+            L(lang, 'Cercle de Diéma <span class="loc-tag loc-tag-site">Site documenté</span>', 'Diéma Cercle <span class="loc-tag loc-tag-site">Documented site</span>'),
+            L(lang, '<strong>Gomitradougou</strong> <span class="commune-tba">(commune à préciser)</span>', '<strong>Gomitradougou</strong> <span class="commune-tba">(commune to be confirmed)</span>'),
+        ),
+        (
+            L(lang, "Région de Bougouni", "Bougouni Region"),
+            L(lang, "Bougouni ; Cercle de Kolondiéba", "Bougouni; Kolondiéba Cercle"),
+            tba,
+        ),
+        (
+            L(lang, "Région de Koutiala", "Koutiala Region"),
+            L(lang, "Koutiala", "Koutiala"),
+            tba,
+        ),
+        (
+            L(lang, "Région de Kita", "Kita Region"),
+            L(lang, "Kita", "Kita"),
+            tba,
+        ),
+        (
+            L(lang, "Région de Koulikoro", "Koulikoro Region"),
+            L(lang, "Koulikoro", "Koulikoro"),
+            tba,
+        ),
+        (
+            L(lang, "Région de Ségou", "Ségou Region"),
+            L(lang, "Ségou ; Cercle de Macina (Ké-Macina)", "Ségou; Macina Cercle (Ké-Macina)"),
+            tba,
+        ),
+        (
+            L(lang, "Région de Mopti", "Mopti Region"),
+            L(lang, "Mopti", "Mopti"),
+            tba,
+        ),
+        (
+            L(lang, "Région de Bandiagara", "Bandiagara Region"),
+            L(lang, "Bandiagara", "Bandiagara"),
+            tba,
+        ),
+        (
+            L(lang, "Région de Tombouctou", "Timbuktu Region"),
+            L(lang, "Tombouctou ; Cercle de Niafunké", "Timbuktu; Niafunké Cercle"),
+            tba,
+        ),
+        (
+            L(lang, "Région de Gao", "Gao Region"),
+            L(lang, "Gao ; Cercle d’Ansongo", "Gao; Ansongo Cercle"),
+            tba,
+        ),
+    ]
+
+    th_reg = L(lang, "Région", "Region")
+    th_cer = L(lang, "Cercle(s)", "Cercle(s)")
+    th_com = L(lang, "Communes", "Communes")
+    rows_html = "\n".join(
+        f'        <tr><th scope="row" data-label="{th_reg}">{reg}</th>'
+        f'<td data-label="{th_cer}">{cer}</td>'
+        f'<td data-label="{th_com}">{com}</td></tr>'
+        for reg, cer, com in rows_data
+    )
+
+    table_html = f'''<div class="coverage-table-wrap">
+  <div class="coverage-table-head">
+    <h3>{L(lang, "Couverture géographique par région et cercle", "Geographic coverage by region and cercle")}</h3>
+    <p>{L(lang, "Classement conforme au découpage administratif de 2023 (District de Bamako et 19 régions). La colonne « Communes » sera complétée au fur et à mesure des validations.", "Grouped under Mali’s 2023 administrative division (Bamako District and 19 regions). The “Communes” column is ready to be completed as local details are confirmed.")}</p>
+  </div>
+  <table class="coverage-table">
+    <thead>
+      <tr>
+        <th scope="col">{th_reg}</th>
+        <th scope="col">{th_cer}</th>
+        <th scope="col">{th_com}</th>
+      </tr>
+    </thead>
+    <tbody>
+{rows_html}
+    </tbody>
+  </table>
+</div>'''
+
+    return f'<div class="map-layout">{svg}{legend}</div>\n{table_html}'
 
 def home(lang):
     tag = L(lang, "Des communautés actrices de leur développement humain et environnemental durable",
@@ -920,7 +1087,14 @@ def results(lang):
 </div></section>
 
 <section class="section" id="{map_id}"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Présence au Mali","Presence in Mali")}</p><h2>{L(lang,"Bureaux et sites de terrain au Mali","Offices and field sites in Mali")}</h2><p>{L(lang,"Nos bureaux à Sikasso et à Bamako ainsi que le site de restauration actuellement documenté dans l’ouest du Mali.","Our offices in Sikasso and Bamako alongside the currently documented restoration site in western Mali.")}</p></div>
+  <div class="section-head">
+    <div class="section-head-row">
+      <p class="kicker">{L(lang,"Zones d’intervention","Areas of intervention")}</p>
+      <span class="coverage-pill">{L(lang,"11 régions + District de Bamako","11 regions + Bamako District")}</span>
+    </div>
+    <h2>{L(lang,"Zones d’intervention au Mali","Areas of intervention in Mali")}</h2>
+    <p>{L(lang,"GARDD-MALI est présent dans 11 régions et le District de Bamako (découpage administratif de 2023). Les chiffres de projet détaillés sur cette page proviennent du site actuellement documenté de Gomitradougou (cercle de Diéma).","GARDD-MALI operates across 11 regions and the Bamako District (2023 administrative division). The detailed project figures shown on this page come from the currently documented Gomitradougou site (Diéma cercle).")}</p>
+  </div>
   {mali_map_svg(lang)}
 </div></section>
 
@@ -942,8 +1116,8 @@ def results(lang):
 </div></section>
 {cta_band(lang)}'''
     return (L(lang, "Résultats & Impact · GARDD-MALI", "Results & Impact · GARDD-MALI"),
-            L(lang, "Impact vérifié et résultats de terrain de GARDD-MALI : 20 ha aménagés (19 ha de reboisement et 1 ha de maraîchage), 7 000 arbres plantés, 2 forages équipés de bornes-fontaines, 59 personnes formées, carte des interventions au Mali et engagement international.",
-              "Verified impact and field results of GARDD-MALI: 20 ha developed (19 ha reforestation and 1 ha market gardening), 7,000 trees planted, 2 boreholes with water standpipes, 59 people trained, map of Mali sites and international engagement."), body)
+            L(lang, "Impact vérifié et résultats de terrain de GARDD-MALI : présence dans 11 régions et le District de Bamako, 20 ha aménagés à Gomitradougou (19 ha de reboisement, 1 ha de maraîchage), 7 000 arbres plantés, 2 forages équipés de bornes-fontaines et 59 personnes formées.",
+              "Verified impact and field results of GARDD-MALI: active across 11 regions and Bamako District, 20 ha developed in Gomitradougou (19 ha reforestation, 1 ha market gardening), 7,000 trees planted, 2 boreholes with water standpipes and 59 people trained."), body)
 
 PUB_CATS = [
  ("research", "Articles scientifiques &amp; recherche", "Scientific articles &amp; research papers"),

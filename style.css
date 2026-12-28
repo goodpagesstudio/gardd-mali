@@ -701,3 +701,39 @@ p{margin:0 0 1.1em}
   .benef-tile{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:.6rem}
   .benef-num,.benef-pct{margin:0}
 }
+
+/* Round 11: Zones d'intervention map labels, coverage pill & grouped Region -> Cercle -> Communes table */
+.section-head-row{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1rem;margin-bottom:.25rem}
+.section-head-row .kicker{margin:0}
+.coverage-pill{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .8rem;border-radius:999px;background:#e5f2e7;border:1px solid #c5dfc9;color:var(--green-deep);font-size:.84rem;font-weight:700;letter-spacing:.01em;line-height:1.2}
+.map-lbl-city{font-family:var(--sans);font-size:12.5px;font-weight:600;fill:#233528}
+.map-sym-area{background:#2E7D3A;border-radius:50%}
+
+.coverage-table-wrap{margin-top:1.5rem;background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius);padding:1.45rem 1.55rem;box-shadow:0 4px 16px rgba(20,40,25,.04)}
+.coverage-table-head{margin-bottom:1.1rem}
+.coverage-table-head h3{font-family:var(--serif);font-size:1.3rem;margin:0 0 .3rem;color:var(--green-deep);font-weight:580}
+.coverage-table-head p{font-size:.92rem;color:var(--muted);margin:0;line-height:1.5}
+.coverage-table{width:100%;border-collapse:collapse;font-size:.93rem}
+.coverage-table thead th{text-align:left;padding:.7rem .85rem;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--green-deep);background:var(--sand);border-bottom:2px solid var(--line)}
+.coverage-table thead th:first-child{border-radius:8px 0 0 0}
+.coverage-table thead th:last-child{border-radius:0 8px 0 0}
+.coverage-table tbody th,.coverage-table tbody td{padding:.75rem .85rem;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;line-height:1.45}
+.coverage-table tbody tr:last-child th,.coverage-table tbody tr:last-child td{border-bottom:none}
+.coverage-table tbody th{font-weight:650;color:var(--green-deep);width:32%}
+.coverage-table tbody td:nth-child(2){width:38%;color:var(--ink)}
+.coverage-table tbody td:nth-child(3){width:30%;color:var(--ink)}
+.loc-tag{display:inline-block;margin-left:.4rem;padding:.14rem .5rem;border-radius:999px;font-size:.76rem;font-weight:650;vertical-align:middle;white-space:nowrap}
+.loc-tag-office{background:#e4f1f6;color:#1e556e;border:1px solid #c3dfe9}
+.loc-tag-site{background:#fdf0e4;color:#a84e0a;border:1px solid #f4cfa8}
+.commune-tba{color:var(--muted);font-style:italic;font-size:.88rem}
+
+@media (max-width:680px){
+  .coverage-table-wrap{padding:1.1rem 1rem}
+  .coverage-table thead{display:none}
+  .coverage-table,.coverage-table tbody,.coverage-table tr,.coverage-table th,.coverage-table td{display:block;width:100%}
+  .coverage-table tbody tr{padding:.8rem .85rem;margin-bottom:.75rem;background:var(--sand);border:1px solid var(--line);border-radius:10px}
+  .coverage-table tbody tr:last-child{margin-bottom:0}
+  .coverage-table tbody th,.coverage-table tbody td{padding:.22rem 0;border-bottom:none;width:100%!important}
+  .coverage-table tbody th{font-size:.98rem;margin-bottom:.25rem}
+  .coverage-table tbody td::before{content:attr(data-label) " : ";font-weight:650;color:var(--muted);font-size:.84rem}
+}
