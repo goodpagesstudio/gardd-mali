@@ -19,6 +19,8 @@ PAIRS = [
     ("partner", "partenariats.html", "en/partner.html"),
     ("support", "nous-soutenir.html", "en/support.html"),
     ("contact", "contact.html", "en/contact.html"),
+    ("legal", "mentions-legales.html", "en/legal-notice.html"),
+    ("privacy", "confidentialite.html", "en/privacy.html"),
 ]
 NAV = {
     "fr": [("home", "Accueil"), ("about", "À propos"), ("programmes", "Programmes"), ("results", "Résultats"),
@@ -145,14 +147,16 @@ T = {
             foot_about="Groupe Action Recherche pour le Développement Durable au Mali. Des communautés actrices de leur développement humain et environnemental durable.",
             foot_links="Pages", foot_contact="Contact", follow="Suivez-nous",
             credit='Site réalisé par <a href="https://goodpagesstudio.github.io/">Good Pages Studio</a>',
-            rights="© 2026 GARDD-MALI",
+            rights="© 2026 GARDD-MALI", legal_label="Informations légales",
+            legal_links=(("legal", "Mentions légales"), ("privacy", "Confidentialité et cookies")),
             subj_partner="Partenariat%20avec%20GARDD-MALI", subj_contact="Contact%20GARDD-MALI",
             subj_support="Soutenir%20GARDD-MALI"),
  "en": dict(skip="Skip to content", menu="Menu", nav_label="Main navigation", lang_label="Language",
             foot_about="Action Research Group for Sustainable Development in Mali. Communities driving their own sustainable human and environmental development.",
             foot_links="Pages", foot_contact="Contact", follow="Follow us",
             credit='Site by <a href="https://goodpagesstudio.github.io/">Good Pages Studio</a>',
-            rights="© 2026 GARDD-MALI",
+            rights="© 2026 GARDD-MALI", legal_label="Legal information",
+            legal_links=(("legal", "Legal Notice"), ("privacy", "Privacy &amp; Cookies")),
             subj_partner="Partnership%20with%20GARDD-MALI", subj_contact="Contact%20GARDD-MALI",
             subj_support="Supporting%20GARDD-MALI"),
 }
@@ -173,6 +177,9 @@ def layout(lang, key, title, desc, body):
     switch = f'<div class="lang" role="group" aria-label="{t["lang_label"]}">{langitem("fr")}<span class="sep" aria-hidden="true">|</span>{langitem("en")}</div>'
     home = href("home", lang, lang)
     foot_links = "".join(f'<li><a href="{href(k, lang, lang)}">{label}</a></li>' for k, label in NAV[lang])
+    legal_links = "".join(
+        f'<li><a href="{href(k, lang, lang)}"{" aria-current=\"page\"" if k == key else ""}>{label}</a></li>'
+        for k, label in t["legal_links"])
     og_locale = "fr_FR" if lang == "fr" else "en_US"
     seat = L(lang, "Siège social : Sikasso, Quartier Kamalé Sirakoro, Route de Koutiala",
              "Head office: Sikasso, Kamalé Sirakoro District, Koutiala Road")
@@ -251,7 +258,7 @@ def layout(lang, key, title, desc, body):
       </ul>
     </div>
   </div>
-  <div class="wrap footer-bottom"><span>{t["rights"]}</span><span>{t["credit"]}</span></div>
+  <div class="wrap footer-bottom"><span>{t["rights"]}</span><nav class="footer-legal" aria-label="{t["legal_label"]}"><ul>{legal_links}</ul></nav><span>{t["credit"]}</span></div>
 </footer>
 <script>
 (function(){{
@@ -851,8 +858,102 @@ def contact(lang):
             L(lang, "Contacter GARDD-MALI au Mali, par e-mail, téléphone ou WhatsApp.",
               "Contact GARDD-MALI in Mali, by email, phone, or WhatsApp."), body)
 
+def legal_notice(lang):
+    mail = f'<a href="mailto:{EMAIL}">{EMAIL.replace("@", "@<wbr>")}</a>'
+    studio = '<a href="https://goodpagesstudio.github.io/" target="_blank" rel="noopener">Good Pages Studio</a>'
+    host = '<a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a>'
+    wa = f'<a href="{WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">{WHATSAPP_NUM}</a>'
+    body = page_hero(L(lang, "Informations légales", "Legal information"),
+        L(lang, "Mentions légales", "Legal Notice"),
+        L(lang, "Informations sur l’éditeur, les coordonnées, la conception et l’hébergement de ce site.",
+          "Information about the publisher, contact details, design and hosting of this website.")) + f'''
+<section class="section"><div class="wrap legal-doc">
+  <h2>{L(lang, "Éditeur du site", "Publisher")}</h2>
+  <p>{L(lang, "Ce site est édité par <strong>GARDD-MALI</strong> (Groupe Action Recherche pour le Développement Durable au Mali), une organisation malienne à but non lucratif, apolitique et laïque.",
+        "This website is published by <strong>GARDD-MALI</strong> (Groupe Action Recherche pour le Développement Durable au Mali), a Malian non-profit organisation that is non-political and secular.")}</p>
+
+  <h2>{L(lang, "Bureaux", "Offices")}</h2>
+  <ul class="legal-list">
+    <li><strong>{L(lang, "Siège social", "Head office")}</strong>{L(lang, " : ", ": ")}Sikasso, {L(lang, "Quartier Kamalé Sirakoro, Route de Koutiala", "Kamalé Sirakoro District, Koutiala Road")}</li>
+    <li><strong>{L(lang, "Bureau de coordination", "Coordination office")}</strong>{L(lang, " : ", ": ")}Bamako, {L(lang, "Faladiè, près de l’IJA", "Faladiè, near the IJA")}</li>
+  </ul>
+
+  <h2>Contact</h2>
+  <ul class="legal-list">
+    <li><strong>E-mail</strong>{L(lang, " : ", ": ")}{mail}</li>
+    <li><strong>{L(lang, "Téléphone", "Phone")}</strong>{L(lang, " : ", ": ")}<a href="tel:+22375830310">+223 75 83 03 10</a></li>
+    <li><strong>WhatsApp</strong>{L(lang, " : ", ": ")}{wa}</li>
+    <li><strong>{L(lang, "Téléphone", "Phone")}</strong>{L(lang, " : ", ": ")}<a href="tel:+22396102042">+223 96 10 20 42</a></li>
+  </ul>
+
+  <h2>{L(lang, "Directeur de la publication", "Publication director")}</h2>
+  <p>{L(lang, "Salif KONE, Président", "Salif KONE, President")}</p>
+
+  <h2>{L(lang, "Conception et réalisation", "Design and build")}</h2>
+  <p>{L(lang, f"Site réalisé gratuitement par {studio}.", f"Designed and built free of charge by {studio}.")}</p>
+
+  <h2>{L(lang, "Hébergement", "Hosting")}</h2>
+  <p>{L(lang, f"Ce site est hébergé par {host}, un service exploité par GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.",
+        f"This website is hosted on {host}, a service operated by GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.")}</p>
+
+  <h2>{L(lang, "Propriété intellectuelle", "Intellectual property")}</h2>
+  <p>{L(lang, "Les textes, photos et logos de ce site appartiennent à GARDD-MALI, sauf mention contraire.",
+        "The texts, photos and logos on this website belong to GARDD-MALI, unless stated otherwise.")}</p>
+
+  <p class="legal-more"><a href="{href("privacy", lang, lang)}">{L(lang, "Confidentialité et cookies →", "Privacy &amp; Cookies →")}</a></p>
+</div></section>'''
+    return (L(lang, "Mentions légales · GARDD-MALI", "Legal Notice · GARDD-MALI"),
+            L(lang, "Mentions légales de GARDD-MALI : éditeur du site, bureaux à Sikasso et à Bamako, coordonnées, directeur de la publication, conception et hébergement.",
+              "Legal notice of GARDD-MALI: website publisher, offices in Sikasso and Bamako, contact details, publication director, design and hosting."), body)
+
+def privacy(lang):
+    mail = f'<a href="mailto:{EMAIL}">{EMAIL.replace("@", "@<wbr>")}</a>'
+    gh_privacy = ('<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" '
+                  'target="_blank" rel="noopener">' + L(lang, "déclaration de confidentialité de GitHub", "GitHub’s Privacy Statement") + '</a>')
+    body = page_hero(L(lang, "Informations légales", "Legal information"),
+        L(lang, "Confidentialité et cookies", "Privacy &amp; Cookies"),
+        L(lang, "Comment ce site traite les données des visiteurs, expliqué simplement.",
+          "How this website handles visitor data, explained simply.")) + f'''
+<section class="section"><div class="wrap legal-doc">
+  <h2>{L(lang, "Un site d’information statique", "A static informational website")}</h2>
+  <p>{L(lang, "Ce site est un site d’information statique. Il ne propose ni formulaire, ni compte, ni connexion, et il ne collecte ni ne conserve lui-même aucune donnée personnelle.",
+        "This is a static informational website. It has no forms, accounts or logins, and it does not collect or store any personal data itself.")}</p>
+
+  <h2>{L(lang, "Cookies et suivi", "Cookies and tracking")}</h2>
+  <p>{L(lang, "Ce site n’utilise aucun cookie, aucun outil de mesure d’audience et aucun script publicitaire ou de suivi.",
+        "This website uses no cookies, no analytics, and no advertising or tracking scripts.")}</p>
+
+  <h2>{L(lang, "Liens e-mail et WhatsApp", "Email and WhatsApp links")}</h2>
+  <p>{L(lang, "Les liens e-mail (<code>mailto:</code>) et WhatsApp (<code>wa.me</code>) ouvrent votre propre application de messagerie, et votre message est envoyé directement à GARDD-MALI. Rien ne transite par le site ni n’y est conservé. GARDD-MALI utilise ces messages uniquement pour vous répondre et ne les vend ni ne les partage.",
+        "Email (<code>mailto:</code>) and WhatsApp (<code>wa.me</code>) links open your own messaging app, and your message is sent directly to GARDD-MALI. Nothing passes through or is stored on the website. GARDD-MALI uses these messages only to reply to you and does not sell or share them.")}</p>
+
+  <h2>{L(lang, "Réseaux sociaux", "Social media")}</h2>
+  <p>{L(lang, "Les icônes des réseaux sociaux (Facebook, LinkedIn, X, Instagram, TikTok, YouTube) sont de simples liens sortants. Une fois que vous cliquez dessus, la politique de confidentialité de chaque plateforme s’applique.",
+        "The social media icons (Facebook, LinkedIn, X, Instagram, TikTok, YouTube) are plain outbound links. Once you click one, that platform’s own privacy policy applies.")}</p>
+
+  <h2>{L(lang, "Hébergement et sécurité", "Hosting and security")}</h2>
+  <p>{L(lang, f"Ce site est hébergé sur GitHub Pages via une connexion chiffrée (HTTPS). Comme tout hébergeur web, GitHub peut enregistrer des données techniques de base (comme les adresses IP) à des fins de sécurité, conformément à la {gh_privacy}.",
+        f"This website is hosted on GitHub Pages over an encrypted connection (HTTPS). Like any web host, GitHub may log basic technical data (such as IP addresses) for security purposes, under {gh_privacy}.")}</p>
+
+  <h2>{L(lang, "Vos droits", "Your rights")}</h2>
+  <p>{L(lang, f"Vous pouvez demander l’accès, la correction ou la suppression de tout message ou de toute donnée que vous avez envoyé à GARDD-MALI, en écrivant à {mail}.",
+        f"You can request access to, correction of, or deletion of any message or data you have sent to GARDD-MALI by emailing {mail}.")}</p>
+
+  <h2>{L(lang, "Mises à jour de cette page", "Updates to this page")}</h2>
+  <p>{L(lang, "Si des formulaires intégrés ou des widgets tiers sont ajoutés plus tard, cette page sera mise à jour.",
+        "If embedded forms or third-party widgets are added later, this page will be updated.")}</p>
+  <p class="legal-updated">{L(lang, "Dernière mise à jour : Décembre 2026", "Last updated: December 2026")}</p>
+
+  <p class="legal-more"><a href="{href("legal", lang, lang)}">{L(lang, "← Mentions légales", "← Legal Notice")}</a></p>
+</div></section>'''
+    return (L(lang, "Confidentialité et cookies · GARDD-MALI", "Privacy &amp; Cookies · GARDD-MALI"),
+            L(lang, "Confidentialité et cookies sur le site de GARDD-MALI : site statique sans cookies ni suivi, liens e-mail et WhatsApp, réseaux sociaux, hébergement et vos droits.",
+              "Privacy and cookies on the GARDD-MALI website: a static site with no cookies or tracking, email and WhatsApp links, social media, hosting and your rights."), body)
+
+
 BUILDERS = {"home": home, "about": about, "programmes": programmes, "results": results,
-            "publications": publications, "events": events, "partner": partner, "support": support, "contact": contact}
+            "publications": publications, "events": events, "partner": partner, "support": support, "contact": contact,
+            "legal": legal_notice, "privacy": privacy}
 
 def write_sitemap(root):
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
