@@ -523,3 +523,89 @@ p{margin:0 0 1.1em}
 .pub-card.pub-published{border:1px solid var(--line);border-top:4px solid var(--ochre);box-shadow:0 6px 20px rgba(20,40,25,.06)}
 .pill.pill-source{border:1px solid transparent;background:var(--ochre-soft);color:#8a4510;letter-spacing:.02em;text-transform:none;font-size:.8rem}
 .pub-teaser{max-width:760px}
+
+/* Round 8: Legal registration note, Impact dashboard, SVG charts & Mali map */
+.footer-reg{font-size:.86rem;color:rgba(251,247,238,.8);margin:.4rem 0 1rem;padding-top:.55rem;border-top:1px solid rgba(251,247,238,.16)}
+.legal-status-box{margin:1.35rem 0;padding:1.1rem 1.25rem;background:var(--sand-2);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px}
+.legal-status-box h3{font-size:1.05rem;margin:0 0 .35rem;color:var(--green-deep)}
+.legal-status-box p{margin:0;font-size:.96rem;color:var(--ink)}
+
+/* Homepage compact KPI teaser strip */
+.impact-strip{background:var(--ivory);border-bottom:1px solid var(--line);padding:3rem 0}
+.impact-strip-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.impact-strip-head h2{margin:0}
+.kpi-strip-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}
+.kpi-tile{background:var(--sand);border:1px solid var(--line);border-top:3px solid var(--green);border-radius:14px;padding:1.1rem 1rem;display:flex;flex-direction:column;gap:.2rem}
+.kpi-tile .kpi-num{font-family:var(--serif);font-size:clamp(1.6rem,2.6vw,2.15rem);font-weight:600;line-height:1.08;color:var(--green-deep)}
+.kpi-tile .kpi-label{font-weight:600;font-size:.92rem;color:var(--ink);line-height:1.3}
+.kpi-tile .kpi-sub{font-size:.8rem;color:var(--muted);line-height:1.35}
+
+/* Results page full KPI grid & project highlight cards */
+.kpi-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem;margin-bottom:2.6rem}
+.kpi-card{background:var(--ivory);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:var(--radius);padding:1.35rem 1.15rem;box-shadow:0 4px 16px rgba(20,40,25,.04)}
+.kpi-card:nth-child(even){border-top-color:var(--ochre)}
+.kpi-card:nth-child(3){border-top-color:var(--terra)}
+.kpi-card .kpi-num{font-family:var(--serif);font-size:clamp(1.85rem,3vw,2.45rem);font-weight:600;line-height:1.05;color:var(--green-deep);margin:0 0 .35rem}
+.kpi-card .kpi-label{font-family:var(--sans);font-size:.96rem;font-weight:600;color:var(--ink);margin:0 0 .25rem;line-height:1.3}
+.kpi-card .kpi-sub{font-size:.84rem;color:var(--muted);margin:0;line-height:1.4}
+
+.section-subhead{margin:0 0 1.2rem}
+.section-subhead h3{font-size:clamp(1.35rem,2.3vw,1.75rem);margin:.2rem 0 0}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
+.project-card{background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1.65rem;box-shadow:0 4px 16px rgba(20,40,25,.04)}
+.project-kicker{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--terra-deep);margin:0 0 .45rem}
+.project-card h4{font-size:1.25rem;margin:0 0 .9rem;color:var(--green-deep)}
+.project-card .bullets{margin:0}
+
+/* Pure inline SVG charts */
+.charts-grid{display:grid;grid-template-columns:1.22fr .78fr;gap:1.4rem;align-items:stretch}
+.chart-card{background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem 1.55rem;box-shadow:0 4px 16px rgba(20,40,25,.04);display:flex;flex-direction:column}
+.chart-head{margin-bottom:1.1rem}
+.chart-head h3{font-size:1.22rem;margin:0 0 .25rem}
+.chart-sub{font-size:.9rem;color:var(--muted);margin:0}
+.impact-svg{width:100%;height:auto;display:block}
+.bar-svg .svg-label{font-family:var(--sans);font-size:12.5px;fill:var(--ink);font-weight:500}
+.bar-svg .svg-val{font-family:var(--sans);font-size:12.5px;fill:var(--green-deep);font-weight:700}
+
+.donut-wrap{display:flex;flex-direction:column;align-items:center;gap:1.25rem;margin:auto 0}
+.donut-svg{max-width:225px;width:100%;height:auto}
+.donut-total{font-family:var(--serif);font-size:42px;font-weight:600;fill:var(--green-deep)}
+.donut-sub{font-family:var(--sans);font-size:13px;fill:var(--muted);font-weight:500}
+.donut-legend{list-style:none;padding:0;margin:0;width:100%;display:grid;gap:.65rem}
+.donut-legend li{display:flex;align-items:center;gap:.65rem;font-size:.94rem;padding:.5rem .7rem;background:var(--sand);border:1px solid var(--line);border-radius:10px}
+.leg-dot{width:12px;height:12px;border-radius:50%;flex:none}
+.leg-name{flex:1;color:var(--ink);font-weight:500}
+.leg-val{color:var(--green-deep);white-space:nowrap}
+.leg-val span{color:var(--muted);font-size:.86rem}
+
+/* Static inline SVG Mali map */
+.map-layout{display:grid;grid-template-columns:1.35fr .65fr;gap:1.5rem;align-items:center;background:var(--ivory);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:0 4px 16px rgba(20,40,25,.04)}
+.mali-svg{border:1px solid var(--line);border-radius:12px}
+.map-country{font-family:var(--serif);font-size:28px;font-weight:600;letter-spacing:.26em;fill:#2E7D3A;opacity:.22}
+.map-lbl-title{font-family:var(--sans);font-size:14px;font-weight:700;fill:var(--ink)}
+.map-lbl-sub{font-family:var(--sans);font-size:11.5px;font-weight:500;fill:var(--muted)}
+.map-legend{display:flex;flex-direction:column;gap:1.15rem}
+.map-leg-group{background:var(--sand);border:1px solid var(--line);border-radius:12px;padding:1rem 1.05rem}
+.map-leg-head{display:flex;align-items:center;gap:.55rem;font-weight:700;font-size:.92rem;color:var(--green-deep);margin:0 0 .55rem}
+.map-leg-group ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.9rem;color:var(--ink)}
+.map-sym{display:inline-block;width:12px;height:12px;flex:none}
+.map-sym-office{background:#2A6F8F;border-radius:3px}
+.map-sym-site{background:#E87722;border-radius:50%}
+.map-note{font-size:.86rem;color:var(--muted);margin:0;line-height:1.5}
+
+@media (max-width:1020px){
+  .kpi-strip-grid,.kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .charts-grid,.map-layout{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  .project-grid{grid-template-columns:1fr}
+  .kpi-strip-grid,.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi-strip-grid .kpi-tile:last-child,.kpi-grid .kpi-card:last-child{grid-column:1 / -1}
+  .chart-card,.map-layout,.project-card{padding:1.15rem 1.05rem}
+}
+@media (max-width:420px){
+  .impact-strip{padding:2.2rem 0}
+  .kpi-tile,.kpi-card{padding:.95rem .85rem}
+}
+
+#impact,#carte,#map{scroll-margin-top:92px}
