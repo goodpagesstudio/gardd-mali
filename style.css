@@ -518,3 +518,8 @@ p{margin:0 0 1.1em}
 .footer-legal ul{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;list-style:none;padding:0;margin:0}
 .footer-legal a[aria-current="page"]{color:#f6dca6;text-decoration:underline}
 @media (max-width:600px){.footer-bottom{flex-direction:column;align-items:flex-start;gap:.6rem}}
+
+/* Published publication cards (solid border, unlike dashed placeholders) */
+.pub-card.pub-published{border:1px solid var(--line);border-top:4px solid var(--ochre);box-shadow:0 6px 20px rgba(20,40,25,.06)}
+.pill.pill-source{border:1px solid transparent;background:var(--ochre-soft);color:#8a4510;letter-spacing:.02em;text-transform:none;font-size:.8rem}
+.pub-teaser{max-width:760px}

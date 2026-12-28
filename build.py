@@ -492,6 +492,18 @@ def home(lang):
   <div class="section-head section-head-row"><div><p class="kicker">{L(lang,"Sur le terrain","In the field")}</p><h2>{L(lang,"GARDD-MALI en action auprès des communautés","GARDD-MALI working alongside communities")}</h2><p>{L(lang,"Jardins maraîchers, préparation de plants, plantation d’arbres et travaux communautaires : quelques images de nos activités de terrain au Mali.","Market gardens, seedling preparation, tree planting and community work: a few images of our field activities in Mali.")}</p></div><a class="btn btn-ghost" href="{href("results", lang, lang)}">{L(lang,"Voir toutes les photos","See all photos")}</a></div>
   {field_grid(lang, ["jardin-maraicher", "arrosage-jardin-communautaire", "jeunes-arbres", "preparation-plants"])}
 </div></section>
+<section class="section section-alt"><div class="wrap">
+  <div class="section-head"><p class="kicker">{L(lang,"Dernière publication","Latest publication")}</p><h2>{L(lang,"Analyses &amp; tribunes","Analyses &amp; opinion")}</h2></div>
+  <article class="pub-card pub-published pub-teaser">
+    <div class="pub-top"><span class="badge badge-analysis">{L(lang,"Analyses &amp; tribunes","Analyses &amp; opinion")}</span><span class="pill pill-source">{L(lang,"Newsletter ONU Femmes, 2e édition","UN Women Newsletter, 2nd edition")}</span></div>
+    <h3>{L(lang,"Du Youth CPHIA à l’action : la jeunesse africaine au cœur de la santé, du climat et de la coopération",
+            "From Youth CPHIA to Action: African Youth at the Heart of Health, Climate and Cooperation")}</h3>
+    <p class="pub-meta"><span>{L(lang,"Salif Kone, Président de GARDD-MALI","Salif Kone, President of GARDD-MALI")}</span></p>
+    <p class="pub-summary">{L(lang,"Un retour sur l’expérience de Salif Kone au CPHIA 2026 et sur l’importance de transformer les connaissances, les discussions et les liens en actions concrètes pour la santé, la résilience climatique et le développement durable à travers l’Afrique.",
+      "A reflection on Salif Kone’s experience at CPHIA 2026 and on the importance of turning knowledge, discussions and connections into concrete action for health, climate resilience and sustainable development across Africa.")}</p>
+    <div class="pub-actions"><a class="btn btn-primary" href="http://eepurl.com/rcLTtJhraR" target="_blank" rel="noopener noreferrer">{L(lang,"Lire la publication originale","Read the original publication")}</a><a class="btn btn-ghost" href="{href("publications", lang, lang)}">{L(lang,"Toutes les publications","All publications")}</a></div>
+  </article>
+</div></section>
 {cta_band(lang)}'''
     title = L(lang, FULL_NAME, FULL_NAME + " · Sustainable development in Mali")
     desc = L(lang,
@@ -626,9 +638,6 @@ def publications(lang):
       ("research", L(lang, "Article scientifique", "Scientific article"),
        L(lang, "Emplacement réservé à un article scientifique ou un travail de recherche de l’équipe de GARDD-MALI ou de chercheurs partenaires.",
          "Placeholder for a scientific article or research paper by the GARDD-MALI team or partner researchers.")),
-      ("analysis", L(lang, "Analyse ou tribune", "Analysis or opinion piece"),
-       L(lang, "Emplacement réservé à une analyse ou une tribune sur le développement durable, le changement climatique, l’agroécologie, la biodiversité ou l’agriculture.",
-         "Placeholder for an analysis or opinion piece on sustainable development, climate change, agroecology, biodiversity or agriculture.")),
       ("blog", L(lang, "Article du blog de terrain", "Field blog post"),
        L(lang, "Emplacement réservé à un article de blog : expériences de terrain, leçons apprises, actualités des projets et recommandations pratiques.",
          "Placeholder for a blog post: field experiences, lessons learned, project updates and practical recommendations.")),
@@ -637,7 +646,16 @@ def publications(lang):
          "Placeholder for the public reports GARDD-MALI prepares and approves for publication.")),
     ]
     cat_label = {k: L(lang, fr, en) for k, fr, en in PUB_CATS}
-    cards = "".join(f'''<article class="pub-card" data-cat="{cat}">
+    published = f'''<article class="pub-card pub-published" data-cat="analysis" id="youth-cphia">
+      <div class="pub-top"><span class="badge badge-analysis">{cat_label["analysis"]}</span><span class="pill pill-source">{L(lang,"Newsletter ONU Femmes, 2e édition","UN Women Newsletter, 2nd edition")}</span></div>
+      <h3>{L(lang,"Du Youth CPHIA à l’action : la jeunesse africaine au cœur de la santé, du climat et de la coopération",
+              "From Youth CPHIA to Action: African Youth at the Heart of Health, Climate and Cooperation")}</h3>
+      <p class="pub-meta"><span>{L(lang,"Salif Kone, Président de GARDD-MALI","Salif Kone, President of GARDD-MALI")}</span></p>
+      <p class="pub-summary">{L(lang,"Dans cet article, Salif Kone revient sur son expérience au CPHIA 2026. Il souligne l’importance de transformer les connaissances, les discussions et les liens tissés en actions concrètes pour la santé, la résilience climatique et le développement durable à travers l’Afrique.",
+        "In this article, Salif Kone reflects on his experience at CPHIA 2026. He highlights the importance of turning knowledge, discussions and connections into concrete action for health, climate resilience and sustainable development across Africa.")}</p>
+      <div class="pub-actions"><a class="btn btn-primary" href="http://eepurl.com/rcLTtJhraR" target="_blank" rel="noopener noreferrer">{L(lang,"Lire la publication originale","Read the original publication")}</a></div>
+    </article>'''
+    cards = published + "".join(f'''<article class="pub-card" data-cat="{cat}">
       <div class="pub-top"><span class="badge badge-{cat}">{cat_label[cat]}</span><span class="pill">{soon}</span></div>
       <h3>{title}</h3>
       <p class="pub-meta"><span>{L(lang,"Date : à venir","Date: to be announced")}</span><span aria-hidden="true">·</span><span>{L(lang,"Auteur(s) : à confirmer","Author(s): to be confirmed")}</span></p>
@@ -655,15 +673,15 @@ def publications(lang):
     cat_list = "".join(f'<li><strong>{L(lang, fr, en)}</strong><span>{cat_intro[k]}</span></li>' for k, fr, en in PUB_CATS)
     body = page_hero("Publications",
         L(lang, "Publications scientifiques, Rapports &amp; Blog", "Scientific Publications, Reports &amp; Blog"),
-        L(lang, "Articles scientifiques, analyses, blog de terrain et rapports publics de GARDD-MALI. Les premières publications seront mises en ligne prochainement.",
-          "Scientific articles, analyses, field blog and public reports from GARDD-MALI. The first publications will be posted soon.")) + f'''
+        L(lang, "Articles scientifiques, analyses, blog de terrain et rapports publics de GARDD-MALI. Découvrez la première analyse publiée et les rubriques à venir.",
+          "Scientific articles, analyses, field blog and public reports from GARDD-MALI. Read the first published analysis and explore the upcoming categories.")) + f'''
 <section class="section"><div class="wrap">
   <div class="section-head"><p class="kicker">{L(lang,"Rubriques","Categories")}</p><h2>{L(lang,"Quatre rubriques pour suivre nos travaux","Four categories to follow our work")}</h2></div>
   <ul class="cat-overview">{cat_list}</ul>
 </div></section>
 <section class="section section-alt"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Bibliothèque","Library")}</p><h2>{L(lang,"Publications à venir","Upcoming publications")}</h2><p>{L(lang,"Les fiches ci-dessous sont des emplacements réservés, clairement identifiés. Aucun contenu n’est publié avant validation par GARDD-MALI.",
-    "The cards below are clearly labeled placeholders. No content is published before approval by GARDD-MALI.")}</p></div>
+  <div class="section-head"><p class="kicker">{L(lang,"Bibliothèque","Library")}</p><h2>{L(lang,"Nos publications","Our publications")}</h2><p>{L(lang,"Les emplacements réservés sont clairement identifiés. Aucun contenu n’est publié avant validation par GARDD-MALI.",
+    "Placeholders are clearly labeled. No content is published before approval by GARDD-MALI.")}</p></div>
   <div class="filter-tabs" role="group" aria-label="{L(lang,"Filtrer par rubrique","Filter by category")}">{tabs}</div>
   <p class="filter-count" aria-live="polite" data-one="{L(lang,"publication affichée","publication shown")}" data-many="{L(lang,"publications affichées","publications shown")}"></p>
   <div class="pub-cards" id="pub-cards">{cards}</div>
@@ -955,6 +973,8 @@ BUILDERS = {"home": home, "about": about, "programmes": programmes, "results": r
             "publications": publications, "events": events, "partner": partner, "support": support, "contact": contact,
             "legal": legal_notice, "privacy": privacy}
 
+SITEMAP_LASTMOD = {"home": "2026-12-27", "publications": "2026-12-27"}
+
 def write_sitemap(root):
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
@@ -963,6 +983,8 @@ def write_sitemap(root):
         for url in (fr_url, en_url):
             lines.append("  <url>")
             lines.append(f"    <loc>{url}</loc>")
+            if key in SITEMAP_LASTMOD:
+                lines.append(f"    <lastmod>{SITEMAP_LASTMOD[key]}</lastmod>")
             lines.append(f'    <xhtml:link rel="alternate" hreflang="fr" href="{fr_url}"/>')
             lines.append(f'    <xhtml:link rel="alternate" hreflang="en" href="{en_url}"/>')
             lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{fr_url}"/>')
