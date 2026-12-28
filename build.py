@@ -726,92 +726,101 @@ def mali_map_svg(lang):
   <p class="map-note">{L(lang, "Seules les localités d’intervention sont recensées pour les nouvelles zones ; les chiffres vérifiés présentés sur cette page concernent exclusivement le site documenté de Gomitradougou (cercle de Diéma).", "Only the intervention locations are listed for the new areas; all verified figures shown on this page apply strictly to the documented Gomitradougou site (Diéma cercle).")}</p>
 </div>'''
 
-    # Region -> Cercle -> Communes table (Mali 2023 administrative division: Bamako District + 11 regions)
-    tba = L(lang, '<span class="commune-tba">À préciser</span>', '<span class="commune-tba">To be added</span>')
+    # Region -> Cercle table (Mali 2023 administrative division: Bamako District + 11 regions)
+    # Set SHOW_COMMUNES_COL = True once GARDD-MALI provides validated commune names.
+    SHOW_COMMUNES_COL = False
     rows_data = [
         (
             L(lang, "District de Bamako", "Bamako District"),
             L(lang, 'Bamako <span class="loc-tag loc-tag-office">Bureau de coordination</span>', 'Bamako <span class="loc-tag loc-tag-office">Coordination office</span>'),
-            tba,
+            "",
         ),
         (
             L(lang, "Région de Sikasso", "Sikasso Region"),
             L(lang, 'Sikasso <span class="loc-tag loc-tag-office">Siège social</span>', 'Sikasso <span class="loc-tag loc-tag-office">Head office</span>'),
-            tba,
+            "",
         ),
         (
             L(lang, "Région de Nioro (Nioro du Sahel)", "Nioro Region (Nioro du Sahel)"),
-            L(lang, 'Cercle de Diéma <span class="loc-tag loc-tag-site">Site documenté</span>', 'Diéma Cercle <span class="loc-tag loc-tag-site">Documented site</span>'),
-            L(lang, '<strong>Gomitradougou</strong> <span class="commune-tba">(commune à préciser)</span>', '<strong>Gomitradougou</strong> <span class="commune-tba">(commune to be confirmed)</span>'),
+            L(lang, 'Cercle de Diéma (Gomitradougou) <span class="loc-tag loc-tag-site">Site documenté</span>', 'Diéma Cercle (Gomitradougou) <span class="loc-tag loc-tag-site">Documented site</span>'),
+            "",
         ),
         (
             L(lang, "Région de Bougouni", "Bougouni Region"),
             L(lang, "Bougouni ; Cercle de Kolondiéba", "Bougouni; Kolondiéba Cercle"),
-            tba,
+            "",
         ),
         (
             L(lang, "Région de Koutiala", "Koutiala Region"),
             L(lang, "Koutiala", "Koutiala"),
-            tba,
+            "",
         ),
         (
             L(lang, "Région de Kita", "Kita Region"),
             L(lang, "Kita", "Kita"),
-            tba,
+            "",
         ),
         (
             L(lang, "Région de Koulikoro", "Koulikoro Region"),
             L(lang, "Koulikoro", "Koulikoro"),
-            tba,
+            "",
         ),
         (
             L(lang, "Région de Ségou", "Ségou Region"),
             L(lang, "Ségou ; Cercle de Macina (Ké-Macina)", "Ségou; Macina Cercle (Ké-Macina)"),
-            tba,
+            "",
         ),
         (
             L(lang, "Région de Mopti", "Mopti Region"),
             L(lang, "Mopti", "Mopti"),
-            tba,
+            "",
         ),
         (
             L(lang, "Région de Bandiagara", "Bandiagara Region"),
             L(lang, "Bandiagara", "Bandiagara"),
-            tba,
+            "",
         ),
         (
             L(lang, "Région de Tombouctou", "Timbuktu Region"),
             L(lang, "Tombouctou ; Cercle de Niafunké", "Timbuktu; Niafunké Cercle"),
-            tba,
+            "",
         ),
         (
             L(lang, "Région de Gao", "Gao Region"),
             L(lang, "Gao ; Cercle d’Ansongo", "Gao; Ansongo Cercle"),
-            tba,
+            "",
         ),
     ]
 
     th_reg = L(lang, "Région", "Region")
     th_cer = L(lang, "Cercle(s)", "Cercle(s)")
     th_com = L(lang, "Communes", "Communes")
-    rows_html = "\n".join(
-        f'        <tr><th scope="row" data-label="{th_reg}">{reg}</th>'
-        f'<td data-label="{th_cer}">{cer}</td>'
-        f'<td data-label="{th_com}">{com}</td></tr>'
-        for reg, cer, com in rows_data
-    )
+    if SHOW_COMMUNES_COL:
+        table_cls = "coverage-table"
+        thead_cols = f'\n        <th scope="col">{th_reg}</th>\n        <th scope="col">{th_cer}</th>\n        <th scope="col">{th_com}</th>'
+        rows_html = "\n".join(
+            f'        <tr><th scope="row" data-label="{th_reg}">{reg}</th>'
+            f'<td data-label="{th_cer}">{cer}</td>'
+            f'<td data-label="{th_com}">{com}</td></tr>'
+            for reg, cer, com in rows_data
+        )
+    else:
+        table_cls = "coverage-table coverage-table-2col"
+        thead_cols = f'\n        <th scope="col">{th_reg}</th>\n        <th scope="col">{th_cer}</th>'
+        rows_html = "\n".join(
+            f'        <tr><th scope="row" data-label="{th_reg}">{reg}</th>'
+            f'<td data-label="{th_cer}">{cer}</td></tr>'
+            for reg, cer, _ in rows_data
+        )
 
     table_html = f'''<div class="coverage-table-wrap">
   <div class="coverage-table-head">
     <h3>{L(lang, "Couverture géographique par région et cercle", "Geographic coverage by region and cercle")}</h3>
-    <p>{L(lang, "Classement conforme au découpage administratif de 2023 (District de Bamako et 19 régions). La colonne « Communes » sera complétée au fur et à mesure des validations.", "Grouped under Mali’s 2023 administrative division (Bamako District and 19 regions). The “Communes” column is ready to be completed as local details are confirmed.")}</p>
+    <p>{L(lang, "Classement conforme au découpage administratif de 2023 (District de Bamako et 19 régions).", "Grouped under Mali’s 2023 administrative division (Bamako District and 19 regions).")}</p>
   </div>
-  <table class="coverage-table">
+  <table class="{table_cls}">
     <thead>
-      <tr>
-        <th scope="col">{th_reg}</th>
-        <th scope="col">{th_cer}</th>
-        <th scope="col">{th_com}</th>
+      <tr>{thead_cols}
       </tr>
     </thead>
     <tbody>

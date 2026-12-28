@@ -722,10 +722,11 @@ p{margin:0 0 1.1em}
 .coverage-table tbody th{font-weight:650;color:var(--green-deep);width:32%}
 .coverage-table tbody td:nth-child(2){width:38%;color:var(--ink)}
 .coverage-table tbody td:nth-child(3){width:30%;color:var(--ink)}
+.coverage-table-2col tbody th{width:42%}
+.coverage-table-2col tbody td:nth-child(2){width:58%}
 .loc-tag{display:inline-block;margin-left:.4rem;padding:.14rem .5rem;border-radius:999px;font-size:.76rem;font-weight:650;vertical-align:middle;white-space:nowrap}
 .loc-tag-office{background:#e4f1f6;color:#1e556e;border:1px solid #c3dfe9}
 .loc-tag-site{background:#fdf0e4;color:#a84e0a;border:1px solid #f4cfa8}
-.commune-tba{color:var(--muted);font-style:italic;font-size:.88rem}
 
 @media (max-width:680px){
   .coverage-table-wrap{padding:1.1rem 1rem}
