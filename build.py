@@ -1306,11 +1306,37 @@ def events(lang):
             L(lang, "Événements et visites de GARDD-MALI, dont la réception à l’Ambassade des Pays-Bas au Mali le 29 juillet 2026, et comment proposer un événement.",
               "GARDD-MALI events and visits, including the reception at the Embassy of the Netherlands in Mali on July 29, 2026, and how to propose an event."), body)
 
+PARTNERS_NETWORKS = [
+    {
+        "img": "assets/img/coacps-logo.jpg",
+        "w": 480,
+        "h": 480,
+        "pill_fr": "Membre du réseau",
+        "pill_en": "Network member",
+        "name_fr": "COACPS",
+        "name_en": "COACPS",
+        "alt_fr": "Logo de la Coalition des Organisations Africaines pour le Climat, la Paix et la Sécurité (COACPS)",
+        "alt_en": "Logo of the Coalition of African Organisations for Climate, Peace and Security (COACPS)",
+        "caption_fr": "Coalition des Organisations Africaines pour le Climat, la Paix et la Sécurité (COACPS) : réseau panafricain engagé face aux défis du changement climatique, de la paix et de la sécurité en Afrique.",
+        "caption_en": "Coalition of African Organisations for Climate, Peace and Security (COACPS): a pan-African network addressing climate change, peacebuilding and security challenges across Africa.",
+    },
+]
+
 def partner(lang):
     t = T[lang]
     cards = "".join(
         f'<article class="ptype"><h3>{L(lang, a, b)}</h3><p>{L(lang, c, d)}</p></article>'
         for a, b, c, d in WHY)
+    net_cards = "".join(f'''<article class="network-card">
+      <div class="network-logo-frame">
+        <img src="{asset(p["img"], lang)}" width="{p["w"]}" height="{p["h"]}" alt="{L(lang, p["alt_fr"], p["alt_en"])}" loading="lazy" decoding="async">
+      </div>
+      <div class="network-body">
+        <span class="network-pill">{L(lang, p["pill_fr"], p["pill_en"])}</span>
+        <h3>{L(lang, p["name_fr"], p["name_en"])}</h3>
+        <p>{L(lang, p["caption_fr"], p["caption_en"])}</p>
+      </div>
+    </article>''' for p in PARTNERS_NETWORKS)
     body = page_hero(L(lang, "Partenariats", "Partner"), L(lang, "Pourquoi collaborer avec GARDD-MALI ?", "Why partner with GARDD-MALI?"),
         L(lang, "Un partenaire fiable, ancré auprès des communautés à travers le Mali.",
           "A reliable partner, rooted with communities across Mali.")) + f'''
@@ -1319,6 +1345,10 @@ def partner(lang):
   <div class="partner-types">{cards}</div>
   <div class="actions"><a class="btn btn-primary" href="mailto:{EMAIL}?subject={t["subj_partner"]}">{L(lang,"Proposer un partenariat","Propose a partnership")}</a><a class="btn btn-ghost" href="{href("support", lang, lang)}">{L(lang,"Nous soutenir","Support us")}</a></div>
   <p style="margin-top:1rem;color:var(--muted)">{L(lang,"Adresse e-mail :","Email address:")} <a href="mailto:{EMAIL}">{EMAIL.replace("@", "@<wbr>")}</a></p>
+</div></section>
+<section class="section section-alt" id="{L(lang,"reseaux","networks")}"><div class="wrap">
+  <div class="section-head"><p class="kicker">{L(lang,"Réseaux &amp; coalitions","Networks &amp; coalitions")}</p><h2>{L(lang,"Nos partenaires et réseaux","Our partners &amp; networks")}</h2></div>
+  <div class="networks-grid">{net_cards}</div>
 </div></section>
 {cta_band(lang)}'''
     return (L(lang, "Partenariats · GARDD-MALI", "Partner · GARDD-MALI"),

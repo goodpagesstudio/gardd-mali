@@ -738,3 +738,17 @@ p{margin:0 0 1.1em}
   .coverage-table tbody th{font-size:.98rem;margin-bottom:.25rem}
   .coverage-table tbody td::before{content:attr(data-label) " : ";font-weight:650;color:var(--muted);font-size:.84rem}
 }
+
+/* Round 13: Partners & networks grid (COACPS and future network/partner logos) */
+.networks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),440px));gap:1.4rem;align-items:stretch}
+.network-card{background:var(--ivory);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:var(--radius);padding:1.35rem 1.4rem 1.5rem;box-shadow:0 4px 16px rgba(20,40,25,.04);display:flex;flex-direction:column;gap:1.1rem}
+.network-logo-frame{background:#f3f7fa;border:1px solid var(--line);border-radius:12px;padding:1rem;display:grid;place-items:center}
+.network-logo-frame img{display:block;width:100%;max-width:196px;height:auto;border-radius:6px}
+.network-body{display:flex;flex-direction:column;align-items:flex-start;gap:.55rem}
+.network-pill{display:inline-flex;align-items:center;padding:.22rem .7rem;border-radius:999px;background:#e4f1f6;color:#1e556e;border:1px solid #c3dfe9;font-size:.78rem;font-weight:700;letter-spacing:.02em;line-height:1.25}
+.network-body h3{font-family:var(--serif);font-size:1.32rem;margin:0;color:var(--green-deep);font-weight:580;line-height:1.2}
+.network-body p{margin:0;font-size:.94rem;color:var(--ink);line-height:1.58}
+@media (max-width:680px){
+  .network-card{padding:1.1rem 1.05rem 1.25rem}
+  .network-logo-frame img{max-width:168px}
+}
