@@ -757,11 +757,14 @@ p{margin:0 0 1.1em}
 .en-tag{font-size:.76em;opacity:.72;font-weight:500;letter-spacing:0}
 .kpi-sub{overflow-wrap:anywhere}
 @media (min-width:1081px){
-  html[lang="nl"] .header-inner{gap:.55rem}
-  html[lang="nl"] .brand-sub{font-size:.66rem}
-  html[lang="nl"] .nav ul{gap:.08rem}
-  html[lang="nl"] .nav a{padding:.42rem .42rem;font-size:.84rem;white-space:nowrap}
-  html[lang="nl"] .lang a,html[lang="nl"] .lang span{min-width:28px;padding:0 .34rem;font-size:.82rem}
+  html[lang="nl"] .header-inner{gap:.45rem}
+  html[lang="nl"] .brand{gap:.5rem}
+  html[lang="nl"] .brand .emblem{width:36px;height:36px}
+  html[lang="nl"] .brand-name{font-size:1.12rem}
+  html[lang="nl"] .brand-sub{display:none}
+  html[lang="nl"] .nav ul{gap:.05rem}
+  html[lang="nl"] .nav a{padding:.38rem .36rem;font-size:.81rem;white-space:nowrap}
+  html[lang="nl"] .lang a,html[lang="nl"] .lang span{min-width:26px;padding:0 .3rem;font-size:.8rem}
 }
 @media (max-width:440px){
   .header-inner{gap:.4rem}
