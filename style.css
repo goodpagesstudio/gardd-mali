@@ -752,3 +752,15 @@ p{margin:0 0 1.1em}
   .network-card{padding:1.1rem 1.05rem 1.25rem}
   .network-logo-frame img{max-width:168px}
 }
+
+/* Round 14: 3-language switcher mobile fit & subtle (EN) fallback tag on NL pages */
+.en-tag{font-size:.78em;opacity:.72;font-weight:500;letter-spacing:.01em}
+@media (max-width:440px){
+  .header-inner{gap:.4rem}
+  .brand{gap:.4rem}
+  .brand .emblem{width:30px;height:30px}
+  .brand-name{font-size:1.02rem}
+  .lang{padding:2px}
+  .lang a,.lang span{min-width:25px;height:26px;padding:0 .28rem;font-size:.78rem}
+  .menu-btn{padding:.44rem .65rem;font-size:.82rem;gap:.35rem}
+}

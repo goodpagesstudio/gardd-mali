@@ -22,25 +22,49 @@ PAIRS = [
     ("legal", "mentions-legales.html", "en/legal-notice.html"),
     ("privacy", "confidentialite.html", "en/privacy.html"),
 ]
+NL_FILES = {
+    "home": "nl/index.html",
+    "about": "nl/about.html",
+    "results": "nl/results.html",
+    "partner": "nl/partner.html",
+}
 NAV = {
     "fr": [("home", "Accueil"), ("about", "À propos"), ("programmes", "Programmes"), ("results", "Résultats"),
            ("publications", "Publications"), ("events", "Événements"), ("partner", "Partenariats"), ("support", "Soutenir"), ("contact", "Contact")],
     "en": [("home", "Home"), ("about", "About"), ("programmes", "Programmes"), ("results", "Results"),
            ("publications", "Publications"), ("events", "Events"), ("partner", "Partner"), ("support", "Support"), ("contact", "Contact")],
+    "nl": [("home", "Home"), ("about", "Over ons"), ("programmes", 'Programma’s <span class="en-tag">(EN)</span>'), ("results", "Resultaten"),
+           ("publications", 'Publicaties <span class="en-tag">(EN)</span>'), ("events", 'Evenementen <span class="en-tag">(EN)</span>'), ("partner", "Samenwerken"), ("support", 'Steun ons <span class="en-tag">(EN)</span>'), ("contact", 'Contact <span class="en-tag">(EN)</span>')],
 }
-FILE = {k: {"fr": fr, "en": en} for k, fr, en in PAIRS}
+FILE = {k: {"fr": fr, "en": en, **({"nl": NL_FILES[k]} if k in NL_FILES else {})} for k, fr, en in PAIRS}
 
 def href(key, target_lang, from_lang):
-    f = FILE[key][target_lang]
-    if from_lang == "en":
+    if target_lang == "nl" and "nl" not in FILE[key]:
+        f = FILE[key]["en"]
+    else:
+        f = FILE[key][target_lang]
+    if from_lang in ("en", "nl"):
+        return "../" + f
+    return f
+
+def switch_href(key, target_lang, from_lang):
+    if target_lang == "nl" and "nl" not in FILE[key]:
+        f = FILE["home"]["nl"]
+    else:
+        f = FILE[key][target_lang]
+    if from_lang in ("en", "nl"):
         return "../" + f
     return f
 
 def asset(path, lang):
-    return ("../" if lang == "en" else "") + path
+    return ("../" if lang in ("en", "nl") else "") + path
 
-def L(lang, fr, en):
-    return fr if lang == "fr" else en
+def L(lang, fr, en, nl=None):
+    if lang == "fr":
+        return fr
+    if lang == "nl" and nl is not None:
+        return nl
+    return en
 
 LOGO_ALT = "GARDD-MALI — Groupe Action Recherche pour le Développement Durable au Mali"
 
@@ -48,7 +72,7 @@ def nav_brand(lang):
     """Navbar brand: official circular emblem + GARDD-MALI wordmark."""
     return (f'<img class="emblem" src="{asset("assets/img/emblem.png", lang)}" width="512" height="512" alt="">'
             '<span class="brand-text"><span class="brand-name">GARDD-MALI</span>'
-            f'<span class="brand-sub">{L(lang, "Développement durable au Mali", "Sustainable development in Mali")}</span></span>')
+            f'<span class="brand-sub">{L(lang, "Développement durable au Mali", "Sustainable development in Mali", "Duurzame ontwikkeling in Mali")}</span></span>')
 
 def lockup(lang, cls="logo-lockup"):
     """Official horizontal lockup (emblem + full name)."""
@@ -96,7 +120,7 @@ def wa_link(lang):
     return f'<a href="{WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">{label}</a>'
 
 def wa_button(lang, cls="btn-whatsapp"):
-    label = L(lang, "Écrire sur WhatsApp", "Message us on WhatsApp")
+    label = L(lang, "Écrire sur WhatsApp", "Message us on WhatsApp", "Stuur ons een WhatsApp-bericht")
     ico = '<svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.5a9.3 9.3 0 0 0-8 14.1L2.6 21.4l4.9-1.3A9.3 9.3 0 1 0 12 2.5zm0 1.8a7.5 7.5 0 1 1-3.9 13.9l-.4-.2-2.6.7.7-2.5-.3-.4A7.5 7.5 0 0 1 12 4.3zm-3.1 3.6c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.9 4.5 3.9 2.2.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3l-1.8-.9c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.5-1.8-.1-.3 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4z"/></svg>'
     return f'<a class="btn {cls}" href="{WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">{ico}{label}</a>'
 
@@ -105,6 +129,8 @@ def public_url(path):
         return BASE
     if path == "en/index.html":
         return BASE + "en/"
+    if path == "nl/index.html":
+        return BASE + "nl/"
     return BASE + path
 
 def jsonld(lang):
@@ -131,11 +157,13 @@ def jsonld(lang):
         ],
         "address": [sikasso, bamako],
         "location": [
-            {"@type": "Place", "name": L(lang, "Siège social — Sikasso", "Head office — Sikasso"), "address": sikasso},
-            {"@type": "Place", "name": L(lang, "Bureau de coordination — Bamako", "Coordination office — Bamako"), "address": bamako},
+            {"@type": "Place", "name": L(lang, "Siège social — Sikasso", "Head office — Sikasso", "Hoofdkantoor — Sikasso"), "address": sikasso},
+            {"@type": "Place", "name": L(lang, "Bureau de coordination — Bamako", "Coordination office — Bamako", "Coördinatiekantoor — Bamako"), "address": bamako},
         ],
         "sameAs": [u for _, u in SOCIALS],
     }
+    if lang == "nl":
+        data["inLanguage"] = "nl"
     return '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=2) + '\n</script>\n'
 
 def socials_html():
@@ -161,6 +189,15 @@ T = {
             legal_links=(("legal", "Legal Notice"), ("privacy", "Privacy &amp; Cookies")),
             subj_partner="Partnership%20with%20GARDD-MALI", subj_contact="Contact%20GARDD-MALI",
             subj_support="Supporting%20GARDD-MALI"),
+ "nl": dict(skip="Ga naar inhoud", menu="Menu", nav_label="Hoofdnavigatie", lang_label="Taal",
+            foot_about="Groupe Action Recherche pour le Développement Durable au Mali. Gemeenschappen die zelf richting geven aan hun duurzame menselijke en ecologische ontwikkeling.",
+            foot_reg="Vereniging zonder winstoogmerk · Registratiebewijs nr. 2021-138/PC-Sik",
+            foot_links="Pagina’s", foot_contact="Contact", follow="Volg ons",
+            credit='Website door <a href="https://goodpagesstudio.github.io/">Good Pages Studio</a>',
+            rights="© 2026 GARDD-MALI", legal_label="Juridische informatie",
+            legal_links=(("legal", 'Juridische kennisgeving <span class="en-tag">(EN)</span>'), ("privacy", 'Privacy &amp; cookies <span class="en-tag">(EN)</span>')),
+            subj_partner="Partnership%20with%20GARDD-MALI", subj_contact="Contact%20GARDD-MALI",
+            subj_support="Supporting%20GARDD-MALI"),
 }
 
 def layout(lang, key, title, desc, body):
@@ -174,19 +211,22 @@ def layout(lang, key, title, desc, body):
     def langitem(code):
         if code == lang:
             return f'<span aria-current="true" lang="{code}">{code.upper()}</span>'
-        label = "English" if code == "en" else "Français"
-        return f'<a href="{href(key, code, lang)}" lang="{code}" hreflang="{code}" aria-label="{label}">{code.upper()}</a>'
-    switch = f'<div class="lang" role="group" aria-label="{t["lang_label"]}">{langitem("fr")}<span class="sep" aria-hidden="true">|</span>{langitem("en")}</div>'
+        label = {"fr": "Français", "en": "English", "nl": "Nederlands"}[code]
+        return f'<a href="{switch_href(key, code, lang)}" lang="{code}" hreflang="{code}" aria-label="{label}">{code.upper()}</a>'
+    switch = f'<div class="lang" role="group" aria-label="{t["lang_label"]}">{langitem("fr")}<span class="sep" aria-hidden="true">|</span>{langitem("en")}<span class="sep" aria-hidden="true">|</span>{langitem("nl")}</div>'
     home = href("home", lang, lang)
     foot_links = "".join(f'<li><a href="{href(k, lang, lang)}">{label}</a></li>' for k, label in NAV[lang])
     legal_links = "".join(
         f'<li><a href="{href(k, lang, lang)}"{" aria-current=\"page\"" if k == key else ""}>{label}</a></li>'
         for k, label in t["legal_links"])
-    og_locale = "fr_FR" if lang == "fr" else "en_US"
+    og_locale = {"fr": "fr_FR", "en": "en_US", "nl": "nl_NL"}[lang]
+    nl_alt_tag = f'\n<link rel="alternate" hreflang="nl" href="{public_url(FILE[key]["nl"])}">' if "nl" in FILE[key] else ""
     seat = L(lang, "Siège social : Sikasso, Quartier Kamalé Sirakoro, Route de Koutiala",
-             "Head office: Sikasso, Kamalé Sirakoro District, Koutiala Road")
+             "Head office: Sikasso, Kamalé Sirakoro District, Koutiala Road",
+             "Hoofdkantoor: Sikasso, Quartier Kamalé Sirakoro, Route de Koutiala")
     coord = L(lang, "Bureau de coordination : Bamako, Faladiè, près de l’IJA",
-              "Coordination office: Bamako, Faladiè, near the IJA")
+              "Coordination office: Bamako, Faladiè, near the IJA",
+              "Coördinatiekantoor: Bamako, Faladiè, nabij het IJA")
     return f'''<!doctype html>
 <html lang="{lang}">
 <head>
@@ -197,7 +237,7 @@ def layout(lang, key, title, desc, body):
 <meta name="theme-color" content="#2E7D3A">
 <link rel="canonical" href="{cur_url}">
 <link rel="alternate" hreflang="fr" href="{fr_url}">
-<link rel="alternate" hreflang="en" href="{en_url}">
+<link rel="alternate" hreflang="en" href="{en_url}">{nl_alt_tag}
 <link rel="alternate" hreflang="x-default" href="{fr_url}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -392,6 +432,67 @@ WHY = [
   "A non-political, secular, non-profit association."),
 ]
 
+
+AREAS_NL = {
+    "agriculture-elevage": ("Landbouw- en veeteeltontwikkeling", "Verbetering van landbouwtechnieken om de voedselzekerheid te versterken."),
+    "environnement-climat": ("Milieu en klimaatverandering", "Klimaatverandering tegengaan, ecosystemen beschermen en natuurlijke hulpbronnen duurzaam beheren."),
+    "services-sociaux": ("Toegang tot sociale basisvoorzieningen", "Verbetering van de toegang tot veilig drinkwater, sanitatie en hygiëne."),
+    "droits-humains": ("Bevordering van mensenrechten", "Bewustwording over de bescherming van de rechten van kinderen, vrouwen en jongeren."),
+    "fleaux-sociaux": ("Aanpak van maatschappelijke knelpunten", "Irreguliere migratie, armoede en andere sociaaleconomische uitdagingen aanpakken."),
+    "gouvernance-democratique": ("Versterking van democratisch bestuur", "Burgerschapsvorming en bewustwording rond goed bestuur."),
+}
+OBJECTIVES_NL = {
+    "01": ("Landbouwproductie en veeteelt", "Bijdragen aan de verbetering van de productiefactoren in landbouw en veeteelt."),
+    "02": ("Klimaat en milieu", "Klimaatverandering tegengaan, het milieu beschermen en de verspreiding van plastic afval terugdringen."),
+    "03": ("Sociale basisvoorzieningen", "De toegang tot gezondheidszorg, onderwijs, water, hygiëne en sanitatie verbeteren."),
+    "04": ("Mensenrechten", "Mensenrechten bevorderen, in het bijzonder die van kinderen, vrouwen en jongeren."),
+    "05": ("Maatschappelijke knelpunten", "Irreguliere migratie en andere grote maatschappelijke uitdagingen aanpakken."),
+    "06": ("Democratisch bestuur", "Democratisch bestuur versterken via educatie en bewustwording."),
+}
+DRIVERS_NL = {
+    "Transparency": ("Transparantie", "Duidelijk, verantwoordelijk en toegankelijk beheer van middelen, projecten en beslissingen."),
+    "Accountability": ("Verantwoording", "Principes van verantwoordelijkheid tegenover gemeenschappen en partners."),
+    "Social innovation": ("Sociale innovatie", "Aanpakken die aansluiten bij de lokale realiteit voor blijvende impact."),
+    "Community engagement": ("Betrokkenheid van gemeenschappen", "Gemobiliseerde gemeenschappen die deelnemen aan elke fase van de projecten."),
+}
+VALUES_NL = {
+    "Sustainability": ("Duurzaamheid", "Langetermijnacties ondernemen die natuurlijke hulpbronnen behouden en levensvatbare ontwikkeling voor toekomstige generaties bevorderen."),
+    "Inclusion": ("Inclusie", "Actieve deelname en versterking van alle bevolkingsgroepen bevorderen, vooral de meest kwetsbaren."),
+    "Transparency": ("Transparantie", "Zorgen voor een duidelijk, verantwoordelijk en toegankelijk beheer van middelen, projecten en beslissingen."),
+    "Responsibility": ("Verantwoordelijkheid", "Concrete initiatieven uitvoeren die de levensomstandigheden verbeteren, met respect voor milieu en ethiek."),
+    "Solidarity": ("Solidariteit", "Samenwerking en onderlinge steun tussen gemeenschappen versterken bij sociale, ecologische en economische uitdagingen."),
+}
+WHY_NL = {
+    "Genuine local roots": ("Echte lokale verankering", "Aanwezig in gemeenten en regio’s door heel Mali, dicht bij de gemeenschappen."),
+    "Participatory governance": ("Participatief bestuur", "Gemeenschappen zijn actieve deelnemers, geen passieve ontvangers, bij elke interventie."),
+    "A multisectoral approach": ("Een multisectorale aanpak", "Landbouw, milieu, sociale voorzieningen, mensenrechten en bestuur in samenhang uitgevoerd."),
+    "Engaged youth and women": ("Betrokken jongeren en vrouwen", "Inclusie, gendergelijkheid en burgerparticipatie staan centraal in ons werk."),
+    "Transparency and accountability": ("Transparantie en verantwoording", "Helder beheer van middelen, projecten en beslissingen."),
+    "A recognized legal framework": ("Een erkend juridisch kader", "Een apolitieke, seculiere vereniging zonder winstoogmerk."),
+}
+FIELD_NL = {
+    "jardin-maraicher": ("Sla- en uienbedden in een moestuin in Mali", "Moestuin en agro-ecologie in Mali"),
+    "cultures-maraicheres": ("Groene groentegewassen in een tuin in Mali", "Groenteteelt op het veld"),
+    "arrosage-jardin-communautaire": ("Vrouwen geven water aan de bedden van een gemeenschapstuin in Mali", "Water geven in een gemeenschapstuin"),
+    "point-eau-jardin": ("Een vrouw vult een emmer bij een waterpunt naast een tuin in Mali", "Toegang tot water voor groenteteelt"),
+    "jeunes-arbres": ("Jonge bomen geplant in een tuin in Mali", "Jonge bomen en herbebossing"),
+    "preparation-plants": ("Vrouwen bereiden jonge zaailingen voor in potten", "Zaailingen voorbereiden voor de kwekerij"),
+    "plantation-jeune-plant": ("Een man plant een jonge zaailing op een veld", "Een jonge zaailing planten"),
+    "travaux-champ-communautaire": ("Leden van de gemeenschap werken samen op een veld", "Gemeenschappelijk veldwerk"),
+}
+IMPACT_KPIS_NL = [
+    ("800+", "Vrijwilligers door heel Mali", "Landelijk vrijwilligersnetwerk"),
+    ("60+", "Aangesloten organisaties", "Biodiversiteitsobservatorium"),
+    ("20 ha", "Hectare ingericht", "19 ha herbebossing · 1 ha groenteteelt (Diéma)"),
+    ("7.000", "Bomen geplant", "11 inheemse soorten, Diéma"),
+    ("2", "Waterputten met tappunten", "Toegang tot water, Diéma (Gomitradougou)"),
+    ("59", "Mensen opgeleid", "41 vrouwen · 16 mannen · 2 inst."),
+]
+DIEMA_SPECIES_NL = {
+    "Henna": "Henna",
+    "Tamarind": "Tamarinde",
+}
+
 def bullets(lang, fr, en):
     items = fr if lang == "fr" else en
     return "<ul class=\"bullets\">" + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
@@ -399,8 +500,9 @@ def bullets(lang, fr, en):
 def focus_cards(lang):
     out = []
     for i, (ic, anchor, fr, en, bfr, ben) in enumerate(AREAS, 1):
-        first = L(lang, bfr[0], ben[0])
-        out.append(f'''<article class="card"><span class="num" aria-hidden="true">0{i}</span><div class="icon">{icon(ic)}</div><h3><a href="{href("programmes", lang, lang)}#{anchor}">{L(lang, fr, en)}</a></h3><p>{first}</p></article>''')
+        nl_t, nl_p = AREAS_NL[anchor]
+        first = L(lang, bfr[0], ben[0], nl_p)
+        out.append(f'''<article class="card"><span class="num" aria-hidden="true">0{i}</span><div class="icon">{icon(ic)}</div><h3><a href="{href("programmes", lang, lang)}#{anchor}">{L(lang, fr, en, nl_t)}</a></h3><p>{first}</p></article>''')
     return '<div class="cards">' + "".join(out) + "</div>"
 
 def page_hero(kicker, h1, p):
@@ -408,10 +510,11 @@ def page_hero(kicker, h1, p):
 
 def cta_band(lang):
     t = T[lang]
-    h = L(lang, "Ensemble, pour un développement durable au Mali", "Together, for sustainable development in Mali")
+    h = L(lang, "Ensemble, pour un développement durable au Mali", "Together, for sustainable development in Mali", "Samen voor duurzame ontwikkeling in Mali")
     p = L(lang, "Partenaires, entreprises et personnes engagées : construisons avec les communautés.",
-          "Partners, companies and committed individuals: let’s build with communities.")
-    return f'''<section class="cta"><div class="wrap"><div><h2>{h}</h2><p>{p}</p><p class="email-plain">{L(lang,"Écrivez-nous :","Email us:")} <a href="mailto:{EMAIL}">{EMAIL.replace("@", "@<wbr>")}</a></p></div><div class="actions" style="margin:0"><a class="btn btn-light" href="mailto:{EMAIL}?subject={t["subj_partner"]}">{L(lang,"Devenir partenaire","Become a partner")}</a><a class="btn btn-ghost-light" href="{href("support", lang, lang)}">{L(lang,"Nous soutenir","Support us")}</a></div></div></section>'''
+          "Partners, companies and committed individuals: let’s build with communities.",
+          "Partners, bedrijven en betrokken mensen: laten we samen bouwen met de gemeenschappen.")
+    return f'''<section class="cta"><div class="wrap"><div><h2>{h}</h2><p>{p}</p><p class="email-plain">{L(lang,"Écrivez-nous :","Email us:","Mail ons:")} <a href="mailto:{EMAIL}">{EMAIL.replace("@", "@<wbr>")}</a></p></div><div class="actions" style="margin:0"><a class="btn btn-light" href="mailto:{EMAIL}?subject={t["subj_partner"]}">{L(lang,"Devenir partenaire","Become a partner","Word partner")}</a><a class="btn btn-ghost-light" href="{href("support", lang, lang)}">{L(lang,"Nous soutenir","Support us","Steun ons (EN)")}</a></div></div></section>'''
 
 def photo_figure(lang, src, w, h, alt, caption, portrait=False):
     cls = "shot portrait" if portrait else "shot"
@@ -448,8 +551,9 @@ FIELD_BY = {f[0]: f for f in FIELD}
 
 def field_figure(lang, key):
     _, w, h, alt_fr, alt_en, cap_fr, cap_en = FIELD_BY[key]
+    alt_nl, cap_nl = FIELD_NL[key]
     return (f'<figure class="shot field"><img src="{asset("assets/img/field/" + key + ".jpg", lang)}" width="{w}" height="{h}" '
-            f'alt="{L(lang, alt_fr, alt_en)}" loading="lazy" decoding="async"><figcaption>{L(lang, cap_fr, cap_en)}</figcaption></figure>')
+            f'alt="{L(lang, alt_fr, alt_en, alt_nl)}" loading="lazy" decoding="async"><figcaption>{L(lang, cap_fr, cap_en, cap_nl)}</figcaption></figure>')
 
 def field_grid(lang, keys, cls="field-grid"):
     return f'<div class="{cls}">' + "".join(field_figure(lang, k) for k in keys) + "</div>"
@@ -496,10 +600,11 @@ MALI_PATH = "M115,342.5 L124.6,337 L129.4,319.4 L138.5,318.7 L158.5,327 L174.6,3
 
 def impact_kpi_cards(lang, compact=False):
     cards = []
-    for n_fr, n_en, l_fr, l_en, s_fr, s_en in IMPACT_KPIS:
-        num = L(lang, n_fr, n_en)
-        lbl = L(lang, l_fr, l_en)
-        sub = L(lang, s_fr, s_en)
+    for idx, (n_fr, n_en, l_fr, l_en, s_fr, s_en) in enumerate(IMPACT_KPIS):
+        n_nl, l_nl, s_nl = IMPACT_KPIS_NL[idx]
+        num = L(lang, n_fr, n_en, n_nl)
+        lbl = L(lang, l_fr, l_en, l_nl)
+        sub = L(lang, s_fr, s_en, s_nl)
         if compact:
             cards.append(f'<div class="kpi-tile"><span class="kpi-num">{num}</span><span class="kpi-label">{lbl}</span><span class="kpi-sub">{sub}</span></div>')
         else:
@@ -510,7 +615,8 @@ def impact_kpi_cards(lang, compact=False):
 def species_bar_svg(lang):
     title_id = "species-chart-title"
     title_txt = L(lang, "Répartition des 7 000 arbres plantés par espèce à Diéma (Gomitradougou)",
-                  "Distribution of 7,000 trees planted by species in Diéma (Gomitradougou)")
+                  "Distribution of 7,000 trees planted by species in Diéma (Gomitradougou)",
+                  "Verdeling van de 7.000 geplante bomen per soort in Diéma (Gomitradougou)")
     rows = []
     row_h = 33
     top_pad = 14
@@ -521,8 +627,8 @@ def species_bar_svg(lang):
     for i, (fr, en, val, is_sci) in enumerate(DIEMA_SPECIES):
         y = top_pad + i * row_h
         w = round((val / max_val) * bar_max_w, 1)
-        lbl = L(lang, fr, en)
-        val_str = f"{val:,}".replace(",", " ") if lang == "fr" else f"{val:,}"
+        lbl = L(lang, fr, en, DIEMA_SPECIES_NL.get(en, en))
+        val_str = f"{val:,}".replace(",", " ") if lang == "fr" else (f"{val:,}".replace(",", ".") if lang == "nl" else f"{val:,}")
         fill = "#2E7D3A" if val >= 1000 else ("#3d8f4a" if val >= 675 else "#2A6F8F")
         font_style = ' font-style="italic"' if is_sci and "(" not in lbl else ""
         rows.append(
@@ -544,13 +650,14 @@ def species_bar_svg(lang):
 def training_donut_svg(lang):
     title_id = "training-donut-title"
     title_txt = L(lang, "Répartition des 59 participants formés à Gomitradougou (mars 2026)",
-                  "Breakdown of 59 training participants in Gomitradougou (March 2026)")
+                  "Breakdown of 59 training participants in Gomitradougou (March 2026)",
+                  "Verdeling van de 59 deelnemers aan de opleiding in Gomitradougou (maart 2026)")
     r = 80
     circ = 2 * 3.1415926535 * r  # 502.655
     segs = [
-        (41, "#2E7D3A", L(lang, "Femmes", "Women"), L(lang, "69,5 %", "69.5%")),
-        (16, "#E87722", L(lang, "Hommes", "Men"), L(lang, "27,1 %", "27.1%")),
-        (2,  "#2A6F8F", L(lang, "Représentants institutionnels", "Institutional representatives"), L(lang, "3,4 %", "3.4%")),
+        (41, "#2E7D3A", L(lang, "Femmes", "Women", "Vrouwen"), L(lang, "69,5 %", "69.5%", "69,5%")),
+        (16, "#E87722", L(lang, "Hommes", "Men", "Mannen"), L(lang, "27,1 %", "27.1%", "27,1%")),
+        (2,  "#2A6F8F", L(lang, "Représentants institutionnels", "Institutional representatives", "Institutionele vertegenwoordigers"), L(lang, "3,4 %", "3.4%", "3,4%")),
     ]
     total = 59
     offset = 0.0
@@ -571,7 +678,7 @@ def training_donut_svg(lang):
             f'<span class="leg-name">{lbl}</span>'
             f'<span class="leg-val"><strong>{count}</strong> <span>({pct})</span></span></li>'
         )
-    center_sub = L(lang, "participants", "trained")
+    center_sub = L(lang, "participants", "trained", "opgeleid")
     svg = (
         f'<svg class="impact-svg donut-svg" viewBox="0 0 240 240" role="img" aria-labelledby="{title_id}">'
         f'<title id="{title_id}">{title_txt}</title>'
@@ -590,33 +697,34 @@ def mali_map_svg(lang):
         lang,
         "Carte des zones d’intervention de GARDD-MALI au Mali (11 régions et District de Bamako, découpage administratif 2023)",
         "Map of GARDD-MALI areas of intervention in Mali (11 regions and Bamako District, 2023 administrative division)",
+        "Kaart van de werkgebieden van GARDD-MALI in Mali (11 regio’s en District Bamako, bestuurlijke indeling 2023)",
     )
-    l_diema = L(lang, "Site de Gomitradougou", "Gomitradougou site")
-    l_bamako = L(lang, "Bureau de coordination", "Coordination office")
-    l_sikasso = L(lang, "Siège social", "Head office")
-    l_timbuktu = L(lang, "Tombouctou", "Timbuktu")
+    l_diema = L(lang, "Site de Gomitradougou", "Gomitradougou site", "Locatie Gomitradougou")
+    l_bamako = L(lang, "Bureau de coordination", "Coordination office", "Coördinatiekantoor")
+    l_sikasso = L(lang, "Siège social", "Head office", "Hoofdkantoor")
+    l_timbuktu = L(lang, "Tombouctou", "Timbuktu", "Timboektoe")
 
     # All 16 locations projected with exact cos(17.5°) lon/lat transform onto 640x520 MALI_PATH
     # (kind, x, y, fr_title, en_title)
     area_markers = [
-        (249.0, 438.4, "Bougouni (Région de Bougouni)", "Bougouni (Bougouni Region)"),
-        (265.9, 448.2, "Cercle de Kolondiéba (Région de Bougouni)", "Kolondiéba Cercle (Bougouni Region)"),
-        (306.7, 409.2, "Koutiala (Région de Koutiala)", "Koutiala (Koutiala Region)"),
-        (191.6, 389.9, "Kita (Région de Kita)", "Kita (Kita Region)"),
-        (246.8, 395.1, "Koulikoro (Région de Koulikoro)", "Koulikoro (Koulikoro Region)"),
-        (283.8, 378.0, "Ségou (Région de Ségou)", "Ségou (Ségou Region)"),
-        (309.8, 362.1, "Cercle de Macina / Ké-Macina (Région de Ségou)", "Macina Cercle / Ké-Macina (Ségou Region)"),
-        (343.3, 346.5, "Mopti (Région de Mopti)", "Mopti (Mopti Region)"),
-        (359.7, 350.5, "Bandiagara (Région de Bandiagara)", "Bandiagara (Bandiagara Region)"),
-        (377.0, 278.0, "Tombouctou (Région de Tombouctou)", "Timbuktu (Timbuktu Region)"),
-        (348.8, 303.1, "Cercle de Niafunké (Région de Tombouctou)", "Niafunké Cercle (Timbuktu Region)"),
-        (461.5, 293.0, "Gao (Région de Gao)", "Gao (Gao Region)"),
-        (477.2, 311.2, "Cercle d’Ansongo (Région de Gao)", "Ansongo Cercle (Gao Region)"),
+        (249.0, 438.4, "Bougouni (Région de Bougouni)", "Bougouni (Bougouni Region)", "Bougouni (Regio Bougouni)"),
+        (265.9, 448.2, "Cercle de Kolondiéba (Région de Bougouni)", "Kolondiéba Cercle (Bougouni Region)", "Cercle Kolondiéba (Regio Bougouni)"),
+        (306.7, 409.2, "Koutiala (Région de Koutiala)", "Koutiala (Koutiala Region)", "Koutiala (Regio Koutiala)"),
+        (191.6, 389.9, "Kita (Région de Kita)", "Kita (Kita Region)", "Kita (Regio Kita)"),
+        (246.8, 395.1, "Koulikoro (Région de Koulikoro)", "Koulikoro (Koulikoro Region)", "Koulikoro (Regio Koulikoro)"),
+        (283.8, 378.0, "Ségou (Région de Ségou)", "Ségou (Ségou Region)", "Ségou (Regio Ségou)"),
+        (309.8, 362.1, "Cercle de Macina / Ké-Macina (Région de Ségou)", "Macina Cercle / Ké-Macina (Ségou Region)", "Cercle Macina / Ké-Macina (Regio Ségou)"),
+        (343.3, 346.5, "Mopti (Région de Mopti)", "Mopti (Mopti Region)", "Mopti (Regio Mopti)"),
+        (359.7, 350.5, "Bandiagara (Région de Bandiagara)", "Bandiagara (Bandiagara Region)", "Bandiagara (Regio Bandiagara)"),
+        (377.0, 278.0, "Tombouctou (Région de Tombouctou)", "Timbuktu (Timbuktu Region)", "Timboektoe (Regio Timboektoe)"),
+        (348.8, 303.1, "Cercle de Niafunké (Région de Tombouctou)", "Niafunké Cercle (Timbuktu Region)", "Cercle Niafunké (Regio Timboektoe)"),
+        (461.5, 293.0, "Gao (Région de Gao)", "Gao (Gao Region)", "Gao (Regio Gao)"),
+        (477.2, 311.2, "Cercle d’Ansongo (Région de Gao)", "Ansongo Cercle (Gao Region)", "Cercle Ansongo (Regio Gao)"),
     ]
     area_svg = "\n".join(
-        f'    <g class="map-dot"><title>{L(lang, fr_t, en_t)}</title>'
+        f'    <g class="map-dot"><title>{L(lang, fr_t, en_t, nl_t)}</title>'
         f'<circle cx="{x}" cy="{y}" r="5.2" fill="#2E7D3A" stroke="#ffffff" stroke-width="1.8"/></g>'
-        for x, y, fr_t, en_t in area_markers
+        for x, y, fr_t, en_t, nl_t in area_markers
     )
 
     svg = f'''<svg class="impact-svg mali-svg" viewBox="0 0 640 520" role="img" aria-labelledby="{title_id}">
@@ -653,7 +761,7 @@ def mali_map_svg(lang):
 
   <!-- Documented project site marker (orange) -->
   <g class="map-marker-site">
-    <title>{L(lang, "Cercle de Diéma — Site de Gomitradougou (Région de Nioro)", "Diéma Cercle — Gomitradougou site (Nioro Region)")}</title>
+    <title>{L(lang, "Cercle de Diéma — Site de Gomitradougou (Région de Nioro)", "Diéma Cercle — Gomitradougou site (Nioro Region)", "Cercle Diéma — Locatie Gomitradougou (Regio Nioro)")}</title>
     <circle cx="200.4" cy="345.0" r="11" fill="#E87722" opacity="0.24"/>
     <circle cx="200.4" cy="345.0" r="6" fill="#E87722" stroke="#ffffff" stroke-width="2"/>
   </g>
@@ -661,12 +769,12 @@ def mali_map_svg(lang):
   <!-- Office markers (teal squares) -->
   <g class="map-marker-office">
     <g>
-      <title>{L(lang, "Bamako — Bureau de coordination (District de Bamako)", "Bamako — Coordination office (Bamako District)")}</title>
+      <title>{L(lang, "Bamako — Bureau de coordination (District de Bamako)", "Bamako — Coordination office (Bamako District)", "Bamako — Coördinatiekantoor (District Bamako)")}</title>
       <circle cx="234.1" cy="401.8" r="9.5" fill="#2A6F8F" opacity="0.22"/>
       <rect x="228.8" y="396.5" width="10.6" height="10.6" rx="2.4" fill="#2A6F8F" stroke="#ffffff" stroke-width="1.9"/>
     </g>
     <g>
-      <title>{L(lang, "Sikasso — Siège social (Région de Sikasso)", "Sikasso — Head office (Sikasso Region)")}</title>
+      <title>{L(lang, "Sikasso — Siège social (Région de Sikasso)", "Sikasso — Head office (Sikasso Region)", "Sikasso — Hoofdkantoor (Regio Sikasso)")}</title>
       <circle cx="300.9" cy="441.4" r="9.5" fill="#2A6F8F" opacity="0.22"/>
       <rect x="295.6" y="436.1" width="10.6" height="10.6" rx="2.4" fill="#2A6F8F" stroke="#ffffff" stroke-width="1.9"/>
     </g>
@@ -705,25 +813,25 @@ def mali_map_svg(lang):
 
     legend = f'''<div class="map-legend">
   <div class="map-leg-group">
-    <p class="map-leg-head"><span class="map-sym map-sym-office" aria-hidden="true"></span>{L(lang, "Bureaux de GARDD-MALI", "GARDD-MALI offices")}</p>
+    <p class="map-leg-head"><span class="map-sym map-sym-office" aria-hidden="true"></span>{L(lang, "Bureaux de GARDD-MALI", "GARDD-MALI offices", "Kantoren van GARDD-MALI")}</p>
     <ul>
-      <li><strong>Sikasso</strong> — {L(lang, "Siège social", "Head office")}</li>
-      <li><strong>Bamako</strong> — {L(lang, "Bureau de coordination", "Coordination office")}</li>
+      <li><strong>Sikasso</strong> — {L(lang, "Siège social", "Head office", "Hoofdkantoor")}</li>
+      <li><strong>Bamako</strong> — {L(lang, "Bureau de coordination", "Coordination office", "Coördinatiekantoor")}</li>
     </ul>
   </div>
   <div class="map-leg-group">
-    <p class="map-leg-head"><span class="map-sym map-sym-site" aria-hidden="true"></span>{L(lang, "Site de projet documenté", "Documented project site")}</p>
+    <p class="map-leg-head"><span class="map-sym map-sym-site" aria-hidden="true"></span>{L(lang, "Site de projet documenté", "Documented project site", "Gedocumenteerde projectlocatie")}</p>
     <ul>
-      <li><strong>Diéma (Gomitradougou)</strong> — {L(lang, "20 ha aménagés (19 ha de reboisement, 1 ha de maraîchage) · 7 000 arbres plantés · 2 forages · 59 personnes formées", "20 ha developed (19 ha reforestation, 1 ha market garden) · 7,000 trees planted · 2 boreholes · 59 people trained")}</li>
+      <li><strong>Diéma (Gomitradougou)</strong> — {L(lang, "20 ha aménagés (19 ha de reboisement, 1 ha de maraîchage) · 7 000 arbres plantés · 2 forages · 59 personnes formées", "20 ha developed (19 ha reforestation, 1 ha market garden) · 7,000 trees planted · 2 boreholes · 59 people trained", "20 ha ingericht (19 ha herbebossing, 1 ha moestuin) · 7.000 bomen geplant · 2 waterputten · 59 mensen opgeleid")}</li>
     </ul>
   </div>
   <div class="map-leg-group">
-    <p class="map-leg-head"><span class="map-sym map-sym-area" aria-hidden="true"></span>{L(lang, "Zones d’intervention", "Areas of intervention")}</p>
+    <p class="map-leg-head"><span class="map-sym map-sym-area" aria-hidden="true"></span>{L(lang, "Zones d’intervention", "Areas of intervention", "Werkgebieden")}</p>
     <ul>
-      <li>{L(lang, "13 autres localités réparties dans 10 régions (voir le tableau complet ci-dessous, groupé selon le découpage administratif 2023).", "13 additional locations across 10 regions (see the full table below, grouped under Mali’s 2023 administrative division).")}</li>
+      <li>{L(lang, "13 autres localités réparties dans 10 régions (voir le tableau complet ci-dessous, groupé selon le découpage administratif 2023).", "13 additional locations across 10 regions (see the full table below, grouped under Mali’s 2023 administrative division).", "13 bijkomende locaties verspreid over 10 regio’s (zie de volledige tabel hieronder, ingedeeld volgens de bestuurlijke indeling van 2023).")}</li>
     </ul>
   </div>
-  <p class="map-note">{L(lang, "Seules les localités d’intervention sont recensées pour les nouvelles zones ; les chiffres vérifiés présentés sur cette page concernent exclusivement le site documenté de Gomitradougou (cercle de Diéma).", "Only the intervention locations are listed for the new areas; all verified figures shown on this page apply strictly to the documented Gomitradougou site (Diéma cercle).")}</p>
+  <p class="map-note">{L(lang, "Seules les localités d’intervention sont recensées pour les nouvelles zones ; les chiffres vérifiés présentés sur cette page concernent exclusivement le site documenté de Gomitradougou (cercle de Diéma).", "Only the intervention locations are listed for the new areas; all verified figures shown on this page apply strictly to the documented Gomitradougou site (Diéma cercle).", "Voor de nieuwe gebieden worden alleen de locaties vermeld; alle geverifieerde cijfers op deze pagina hebben uitsluitend betrekking op de gedocumenteerde locatie Gomitradougou (cercle Diéma).")}</p>
 </div>'''
 
     # Region -> Cercle table (Mali 2023 administrative division: Bamako District + 11 regions)
@@ -731,70 +839,70 @@ def mali_map_svg(lang):
     SHOW_COMMUNES_COL = False
     rows_data = [
         (
-            L(lang, "District de Bamako", "Bamako District"),
-            L(lang, 'Bamako <span class="loc-tag loc-tag-office">Bureau de coordination</span>', 'Bamako <span class="loc-tag loc-tag-office">Coordination office</span>'),
+            L(lang, "District de Bamako", "Bamako District", "District Bamako"),
+            L(lang, 'Bamako <span class="loc-tag loc-tag-office">Bureau de coordination</span>', 'Bamako <span class="loc-tag loc-tag-office">Coordination office</span>', 'Bamako <span class="loc-tag loc-tag-office">Coördinatiekantoor</span>'),
             "",
         ),
         (
-            L(lang, "Région de Sikasso", "Sikasso Region"),
-            L(lang, 'Sikasso <span class="loc-tag loc-tag-office">Siège social</span>', 'Sikasso <span class="loc-tag loc-tag-office">Head office</span>'),
+            L(lang, "Région de Sikasso", "Sikasso Region", "Regio Sikasso"),
+            L(lang, 'Sikasso <span class="loc-tag loc-tag-office">Siège social</span>', 'Sikasso <span class="loc-tag loc-tag-office">Head office</span>', 'Sikasso <span class="loc-tag loc-tag-office">Hoofdkantoor</span>'),
             "",
         ),
         (
-            L(lang, "Région de Nioro (Nioro du Sahel)", "Nioro Region (Nioro du Sahel)"),
-            L(lang, 'Cercle de Diéma (Gomitradougou) <span class="loc-tag loc-tag-site">Site documenté</span>', 'Diéma Cercle (Gomitradougou) <span class="loc-tag loc-tag-site">Documented site</span>'),
+            L(lang, "Région de Nioro (Nioro du Sahel)", "Nioro Region (Nioro du Sahel)", "Regio Nioro (Nioro du Sahel)"),
+            L(lang, 'Cercle de Diéma (Gomitradougou) <span class="loc-tag loc-tag-site">Site documenté</span>', 'Diéma Cercle (Gomitradougou) <span class="loc-tag loc-tag-site">Documented site</span>', 'Cercle Diéma (Gomitradougou) <span class="loc-tag loc-tag-site">Gedocumenteerde locatie</span>'),
             "",
         ),
         (
-            L(lang, "Région de Bougouni", "Bougouni Region"),
-            L(lang, "Bougouni ; Cercle de Kolondiéba", "Bougouni; Kolondiéba Cercle"),
+            L(lang, "Région de Bougouni", "Bougouni Region", "Regio Bougouni"),
+            L(lang, "Bougouni ; Cercle de Kolondiéba", "Bougouni; Kolondiéba Cercle", "Bougouni; Cercle Kolondiéba"),
             "",
         ),
         (
-            L(lang, "Région de Koutiala", "Koutiala Region"),
-            L(lang, "Koutiala", "Koutiala"),
+            L(lang, "Région de Koutiala", "Koutiala Region", "Regio Koutiala"),
+            L(lang, "Koutiala", "Koutiala", "Koutiala"),
             "",
         ),
         (
-            L(lang, "Région de Kita", "Kita Region"),
-            L(lang, "Kita", "Kita"),
+            L(lang, "Région de Kita", "Kita Region", "Regio Kita"),
+            L(lang, "Kita", "Kita", "Kita"),
             "",
         ),
         (
-            L(lang, "Région de Koulikoro", "Koulikoro Region"),
-            L(lang, "Koulikoro", "Koulikoro"),
+            L(lang, "Région de Koulikoro", "Koulikoro Region", "Regio Koulikoro"),
+            L(lang, "Koulikoro", "Koulikoro", "Koulikoro"),
             "",
         ),
         (
-            L(lang, "Région de Ségou", "Ségou Region"),
-            L(lang, "Ségou ; Cercle de Macina (Ké-Macina)", "Ségou; Macina Cercle (Ké-Macina)"),
+            L(lang, "Région de Ségou", "Ségou Region", "Regio Ségou"),
+            L(lang, "Ségou ; Cercle de Macina (Ké-Macina)", "Ségou; Macina Cercle (Ké-Macina)", "Ségou; Cercle Macina (Ké-Macina)"),
             "",
         ),
         (
-            L(lang, "Région de Mopti", "Mopti Region"),
-            L(lang, "Mopti", "Mopti"),
+            L(lang, "Région de Mopti", "Mopti Region", "Regio Mopti"),
+            L(lang, "Mopti", "Mopti", "Mopti"),
             "",
         ),
         (
-            L(lang, "Région de Bandiagara", "Bandiagara Region"),
-            L(lang, "Bandiagara", "Bandiagara"),
+            L(lang, "Région de Bandiagara", "Bandiagara Region", "Regio Bandiagara"),
+            L(lang, "Bandiagara", "Bandiagara", "Bandiagara"),
             "",
         ),
         (
-            L(lang, "Région de Tombouctou", "Timbuktu Region"),
-            L(lang, "Tombouctou ; Cercle de Niafunké", "Timbuktu; Niafunké Cercle"),
+            L(lang, "Région de Tombouctou", "Timbuktu Region", "Regio Timboektoe"),
+            L(lang, "Tombouctou ; Cercle de Niafunké", "Timbuktu; Niafunké Cercle", "Timboektoe; Cercle Niafunké"),
             "",
         ),
         (
-            L(lang, "Région de Gao", "Gao Region"),
-            L(lang, "Gao ; Cercle d’Ansongo", "Gao; Ansongo Cercle"),
+            L(lang, "Région de Gao", "Gao Region", "Regio Gao"),
+            L(lang, "Gao ; Cercle d’Ansongo", "Gao; Ansongo Cercle", "Gao; Cercle Ansongo"),
             "",
         ),
     ]
 
-    th_reg = L(lang, "Région", "Region")
-    th_cer = L(lang, "Cercle(s)", "Cercle(s)")
-    th_com = L(lang, "Communes", "Communes")
+    th_reg = L(lang, "Région", "Region", "Regio")
+    th_cer = L(lang, "Cercle(s)", "Cercle(s)", "Cercle(s)")
+    th_com = L(lang, "Communes", "Communes", "Gemeenten")
     if SHOW_COMMUNES_COL:
         table_cls = "coverage-table"
         thead_cols = f'\n        <th scope="col">{th_reg}</th>\n        <th scope="col">{th_cer}</th>\n        <th scope="col">{th_com}</th>'
@@ -815,8 +923,8 @@ def mali_map_svg(lang):
 
     table_html = f'''<div class="coverage-table-wrap">
   <div class="coverage-table-head">
-    <h3>{L(lang, "Couverture géographique par région et cercle", "Geographic coverage by region and cercle")}</h3>
-    <p>{L(lang, "Classement conforme au découpage administratif de 2023 (District de Bamako et 19 régions).", "Grouped under Mali’s 2023 administrative division (Bamako District and 19 regions).")}</p>
+    <h3>{L(lang, "Couverture géographique par région et cercle", "Geographic coverage by region and cercle", "Geografische dekking per regio en cercle")}</h3>
+    <p>{L(lang, "Classement conforme au découpage administratif de 2023 (District de Bamako et 19 régions).", "Grouped under Mali’s 2023 administrative division (Bamako District and 19 regions).", "Ingedeeld volgens de bestuurlijke indeling van Mali uit 2023 (District Bamako en 19 regio’s).")}</p>
   </div>
   <table class="{table_cls}">
     <thead>
@@ -833,155 +941,175 @@ def mali_map_svg(lang):
 
 def home(lang):
     tag = L(lang, "Des communautés actrices de leur développement humain et environnemental durable",
-            "Communities driving their own sustainable human and environmental development")
+            "Communities driving their own sustainable human and environmental development",
+            "Gemeenschappen die zelf richting geven aan hun duurzame menselijke en ecologische ontwikkeling")
     lead = L(lang,
         "Le Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) est une organisation malienne à but non lucratif, apolitique et laïque, qui travaille avec les communautés dans les localités et les régions à travers le Mali.",
-        "Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) is a Malian non-profit organisation: a non-political, secular association working with communities in localities and regions across Mali.")
+        "Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) is a Malian non-profit organisation: a non-political, secular association working with communities in localities and regions across Mali.",
+        "Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) is een Malinese non-profitorganisatie: een apolitieke, seculiere vereniging die samenwerkt met gemeenschappen in plaatsen en regio’s door heel Mali.")
     embassy_alt = L(lang, "Délégation de GARDD-MALI reçue à l’Ambassade des Pays-Bas au Mali",
-                    "GARDD-MALI delegation received at the Embassy of the Netherlands in Mali")
+                    "GARDD-MALI delegation received at the Embassy of the Netherlands in Mali",
+                    "Delegatie van GARDD-MALI ontvangen op de Nederlandse ambassade in Mali")
     embassy_cap = L(lang, "Reçu à l’Ambassade des Pays-Bas au Mali, 29 juillet 2026",
-                    "Received at the Embassy of the Netherlands in Mali, July 29, 2026")
+                    "Received at the Embassy of the Netherlands in Mali, July 29, 2026",
+                    "Ontvangen op de Nederlandse ambassade in Mali, 29 juli 2026")
     body = f'''<section class="hero"><div class="wrap hero-grid">
   <div>
-    <p class="eyebrow">{L(lang,"Organisation à but non lucratif · Mali","Non-profit organisation · Mali")}</p>
+    <p class="eyebrow">{L(lang,"Organisation à but non lucratif · Mali","Non-profit organisation · Mali","Non-profitorganisatie · Mali")}</p>
     <h1>{tag}</h1>
     <p class="lead">{lead}</p>
     <div class="actions">
-      <a class="btn btn-primary" href="{href("partner", lang, lang)}">{L(lang,"Devenir partenaire","Partner with us")}</a>
-      <a class="btn btn-accent" href="{href("support", lang, lang)}">{L(lang,"Nous soutenir","Support us")}</a>
-      <a class="btn btn-ghost" href="{href("programmes", lang, lang)}">{L(lang,"Découvrir nos programmes","Explore our programmes")}</a>
+      <a class="btn btn-primary" href="{href("partner", lang, lang)}">{L(lang,"Devenir partenaire","Partner with us","Word partner")}</a>
+      <a class="btn btn-accent" href="{href("support", lang, lang)}">{L(lang,"Nous soutenir","Support us","Steun ons (EN)")}</a>
+      <a class="btn btn-ghost" href="{href("programmes", lang, lang)}">{L(lang,"Découvrir nos programmes","Explore our programmes","Ontdek onze programma’s (EN)")}</a>
     </div>
   </div>
   <div class="hero-art">
     <img class="hero-emblem" src="{asset("assets/img/emblem.png", lang)}" width="256" height="256" alt="">
     <p class="hero-name">GARDD-MALI</p>
-    <p class="hero-full">{L(lang,"Groupe Action Recherche pour le Développement Durable au Mali","Action Research Group for Sustainable Development in Mali")}</p>
+    <p class="hero-full">{L(lang,"Groupe Action Recherche pour le Développement Durable au Mali","Action Research Group for Sustainable Development in Mali","Groupe Action Recherche pour le Développement Durable au Mali")}</p>
   </div>
 </div></section>
 <section class="mission-band"><div class="wrap"><img class="band-emblem" src="{asset("assets/img/emblem.png", lang)}" width="256" height="256" alt=""><p>{L(lang,"Promouvoir le bien-être social et durable des communautés, en leur permettant de satisfaire leurs besoins fondamentaux et d’être pleinement autonomes dans leur développement.",
-  "To promote the social and lasting well-being of communities, enabling them to meet their basic needs and be fully self-reliant in their development.")}</p></div></section>
+  "To promote the social and lasting well-being of communities, enabling them to meet their basic needs and be fully self-reliant in their development.",
+  "Het bevorderen van het sociale en duurzame welzijn van gemeenschappen, zodat zij in hun basisbehoeften kunnen voorzien en volledig zelfredzaam worden in hun ontwikkeling.")}</p></div></section>
 <section class="impact-strip" aria-labelledby="home-impact-h"><div class="wrap">
   <div class="impact-strip-head">
-    <div><p class="kicker">{L(lang,"Chiffres clés","Key figures")}</p><h2 id="home-impact-h">{L(lang,"Notre impact sur le terrain","Our impact on the ground")}</h2></div>
-    <a class="btn btn-ghost" href="{href("results", lang, lang)}#impact">{L(lang,"Voir le tableau d’impact","See impact dashboard")}</a>
+    <div><p class="kicker">{L(lang,"Chiffres clés","Key figures","Kerncijfers")}</p><h2 id="home-impact-h">{L(lang,"Notre impact sur le terrain","Our impact on the ground","Onze impact op het terrein")}</h2></div>
+    <a class="btn btn-ghost" href="{href("results", lang, lang)}#impact">{L(lang,"Voir le tableau d’impact","See impact dashboard","Bekijk impactoverzicht")}</a>
   </div>
   {impact_kpi_cards(lang, compact=True)}
 </div></section>
 <section class="section"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Nos domaines d’intervention","Our areas of intervention")}</p><h2>{L(lang,"Six domaines pour agir durablement","Six areas for lasting action")}</h2><p>{L(lang,"L’action de GARDD-MALI s’articule autour de six domaines complémentaires.","GARDD-MALI’s work is organised around six complementary areas.")}</p></div>
+  <div class="section-head"><p class="kicker">{L(lang,"Nos domaines d’intervention","Our areas of intervention","Onze werkterreinen")}</p><h2>{L(lang,"Six domaines pour agir durablement","Six areas for lasting action","Zes domeinen voor blijvende impact")}</h2><p>{L(lang,"L’action de GARDD-MALI s’articule autour de six domaines complémentaires.","GARDD-MALI’s work is organised around six complementary areas.","Het werk van GARDD-MALI richt zich op zes elkaar aanvullende domeinen.")}</p></div>
   {focus_cards(lang)}
 </div></section>
 <section class="section section-alt"><div class="wrap split highlight">
-  <div class="prose"><p class="kicker">{L(lang,"Engagement international","International engagement")}</p><h2>{L(lang,"Reçu à l’Ambassade des Pays-Bas au Mali","Received at the Embassy of the Netherlands in Mali")}</h2><p>{L(lang,"Le 29 juillet 2026, GARDD-MALI a été reçu à l’Ambassade des Pays-Bas au Mali.","On July 29, 2026, GARDD-MALI was received at the Embassy of the Netherlands in Mali.")}</p><a class="btn btn-ghost" href="{href("results", lang, lang)}">{L(lang,"Voir les résultats","See the results")}</a></div>
+  <div class="prose"><p class="kicker">{L(lang,"Engagement international","International engagement","Internationale betrokkenheid")}</p><h2>{L(lang,"Reçu à l’Ambassade des Pays-Bas au Mali","Received at the Embassy of the Netherlands in Mali","Ontvangen op de Nederlandse ambassade in Mali")}</h2><p>{L(lang,"Le 29 juillet 2026, GARDD-MALI a été reçu à l’Ambassade des Pays-Bas au Mali.","On July 29, 2026, GARDD-MALI was received at the Embassy of the Netherlands in Mali.","Op 29 juli 2026 werd GARDD-MALI ontvangen op de Nederlandse ambassade in Mali.")}</p><a class="btn btn-ghost" href="{href("results", lang, lang)}">{L(lang,"Voir les résultats","See the results","Bekijk de resultaten")}</a></div>
   {photo_figure(lang, "assets/img/ambassade-pays-bas-2026.jpg", 1200, 900, embassy_alt, embassy_cap)}
 </div></section>
 <section class="section"><div class="wrap">
-  <div class="section-head section-head-row"><div><p class="kicker">{L(lang,"Sur le terrain","In the field")}</p><h2>{L(lang,"GARDD-MALI en action auprès des communautés","GARDD-MALI working alongside communities")}</h2><p>{L(lang,"Jardins maraîchers, préparation de plants, plantation d’arbres et travaux communautaires : quelques images de nos activités de terrain au Mali.","Market gardens, seedling preparation, tree planting and community work: a few images of our field activities in Mali.")}</p></div><a class="btn btn-ghost" href="{href("results", lang, lang)}">{L(lang,"Voir toutes les photos","See all photos")}</a></div>
+  <div class="section-head section-head-row"><div><p class="kicker">{L(lang,"Sur le terrain","In the field","In het veld")}</p><h2>{L(lang,"GARDD-MALI en action auprès des communautés","GARDD-MALI working alongside communities","GARDD-MALI actief naast de gemeenschappen")}</h2><p>{L(lang,"Jardins maraîchers, préparation de plants, plantation d’arbres et travaux communautaires : quelques images de nos activités de terrain au Mali.","Market gardens, seedling preparation, tree planting and community work: a few images of our field activities in Mali.","Moestuinen, zaailingenkwekerijen, bomen planten en gemeenschapswerk: enkele beelden van onze veldactiviteiten in Mali.")}</p></div><a class="btn btn-ghost" href="{href("results", lang, lang)}">{L(lang,"Voir toutes les photos","See all photos","Bekijk alle foto’s")}</a></div>
   {field_grid(lang, ["jardin-maraicher", "arrosage-jardin-communautaire", "jeunes-arbres", "preparation-plants"])}
 </div></section>
 <section class="section section-alt"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Dernière publication","Latest publication")}</p><h2>{L(lang,"Analyses &amp; tribunes","Analyses &amp; opinion")}</h2></div>
+  <div class="section-head"><p class="kicker">{L(lang,"Dernière publication","Latest publication","Laatste publicatie")}</p><h2>{L(lang,"Analyses &amp; tribunes","Analyses &amp; opinion","Analyses &amp; opinie")}</h2></div>
   <article class="pub-card pub-published pub-teaser pub-with-photo">
-    <figure class="pub-photo"><img src="{asset("assets/img/cphia-2026-salif.jpg", lang)}" width="1000" height="1333" loading="lazy" decoding="async" alt="{L(lang, "Salif Kone devant la bannière officielle de l’International CPHIA 2026 et de l’Union africaine", "Salif Kone standing in front of the official International CPHIA 2026 and African Union backdrop")}"></figure>
+    <figure class="pub-photo"><img src="{asset("assets/img/cphia-2026-salif.jpg", lang)}" width="1000" height="1333" loading="lazy" decoding="async" alt="{L(lang, "Salif Kone devant la bannière officielle de l’International CPHIA 2026 et de l’Union africaine", "Salif Kone standing in front of the official International CPHIA 2026 and African Union backdrop", "Salif Kone voor de officiële banner van International CPHIA 2026 en de Afrikaanse Unie")}"></figure>
     <div class="pub-body">
-    <div class="pub-top"><span class="badge badge-analysis">{L(lang,"Analyses &amp; tribunes","Analyses &amp; opinion")}</span><span class="pill pill-source">{L(lang,"Newsletter ONU Femmes, 2e édition","UN Women Newsletter, 2nd edition")}</span></div>
+    <div class="pub-top"><span class="badge badge-analysis">{L(lang,"Analyses &amp; tribunes","Analyses &amp; opinion","Analyses &amp; opinie")}</span><span class="pill pill-source">{L(lang,"Newsletter ONU Femmes, 2e édition","UN Women Newsletter, 2nd edition","UN Women-nieuwsbrief, 2e editie")}</span></div>
     <h3>{L(lang,"Du Youth CPHIA à l’action : la jeunesse africaine au cœur de la santé, du climat et de la coopération",
-            "From Youth CPHIA to Action: African Youth at the Heart of Health, Climate and Cooperation")}</h3>
-    <p class="pub-meta"><span>{L(lang,"Salif Kone, Président de GARDD-MALI","Salif Kone, President of GARDD-MALI")}</span></p>
-    <p class="pub-meta pub-date"><time datetime="2026-12-04">{L(lang,"Publié en ligne le 4 décembre 2026 · Newsletter ONU Femmes (2e édition)","Published online 4 December 2026 · UN Women Newsletter (2nd edition)")}</time></p>
+            "From Youth CPHIA to Action: African Youth at the Heart of Health, Climate and Cooperation",
+            "Van Youth CPHIA naar actie: Afrikaanse jongeren centraal in gezondheid, klimaat en samenwerking")}</h3>
+    <p class="pub-meta"><span>{L(lang,"Salif Kone, Président de GARDD-MALI","Salif Kone, President of GARDD-MALI","Salif Kone, voorzitter van GARDD-MALI")}</span></p>
+    <p class="pub-meta pub-date"><time datetime="2026-12-04">{L(lang,"Publié en ligne le 4 décembre 2026 · Newsletter ONU Femmes (2e édition)","Published online 4 December 2026 · UN Women Newsletter (2nd edition)","Online gepubliceerd op 4 december 2026 · UN Women-nieuwsbrief (2e editie)")}</time></p>
     <p class="pub-summary">{L(lang,"Un retour sur l’expérience de Salif Kone au CPHIA 2026 et sur l’importance de transformer les connaissances, les discussions et les liens en actions concrètes pour la santé, la résilience climatique et le développement durable à travers l’Afrique.",
-      "A reflection on Salif Kone’s experience at CPHIA 2026 and on the importance of turning knowledge, discussions and connections into concrete action for health, climate resilience and sustainable development across Africa.")}</p>
-    <div class="pub-actions"><a class="btn btn-primary" href="http://eepurl.com/rcLTtJhraR" target="_blank" rel="noopener noreferrer">{L(lang,"Lire la publication originale","Read the original publication")}</a><a class="btn btn-ghost" href="{href("publications", lang, lang)}">{L(lang,"Toutes les publications","All publications")}</a></div>
+      "A reflection on Salif Kone’s experience at CPHIA 2026 and on the importance of turning knowledge, discussions and connections into concrete action for health, climate resilience and sustainable development across Africa.",
+      "Een terugblik op de ervaring van Salif Kone tijdens CPHIA 2026 en het belang om kennis, gesprekken en contacten om te zetten in concrete actie voor gezondheid, klimaatbestendigheid en duurzame ontwikkeling in heel Afrika.")}</p>
+    <div class="pub-actions"><a class="btn btn-primary" href="http://eepurl.com/rcLTtJhraR" target="_blank" rel="noopener noreferrer">{L(lang,"Lire la publication originale","Read the original publication","Lees de oorspronkelijke publicatie")}</a><a class="btn btn-ghost" href="{href("publications", lang, lang)}">{L(lang,"Toutes les publications","All publications","Alle publicaties (EN)")}</a></div>
     </div>
   </article>
 </div></section>
 {cta_band(lang)}'''
-    title = L(lang, FULL_NAME, FULL_NAME + " · Sustainable development in Mali")
+    title = L(lang, FULL_NAME, FULL_NAME + " · Sustainable development in Mali", FULL_NAME + " · Duurzame ontwikkeling in Mali")
     desc = L(lang,
         "GARDD-MALI, Groupe Action Recherche pour le Développement Durable au Mali : organisation à but non lucratif qui travaille avec les communautés dans les localités et les régions à travers le Mali.",
-        "GARDD-MALI — Groupe Action Recherche pour le Développement Durable au Mali: a Malian non-profit organisation working with communities in localities and regions across Mali for sustainable development.")
+        "GARDD-MALI — Groupe Action Recherche pour le Développement Durable au Mali: a Malian non-profit organisation working with communities in localities and regions across Mali for sustainable development.",
+        "GARDD-MALI — Groupe Action Recherche pour le Développement Durable au Mali: een Malinese non-profitorganisatie die samenwerkt met gemeenschappen door heel Mali voor duurzame ontwikkeling.")
     return title, desc, body
-
 def about(lang):
-    drivers = "".join(
-        f'<article class="mini"><h3>{L(lang, a, b)}</h3><p>{L(lang, c, d)}</p></article>'
-        for a, b, c, d in DRIVERS)
     objectives = "".join(
-        f'<article class="obj"><span class="obj-n">{n}</span><div><h3>{L(lang, fr, en)}</h3><p>{L(lang, dfr, den)}</p></div></article>'
-        for n, fr, en, dfr, den in OBJECTIVES)
+        f'<article class="obj"><span class="num">{n}</span><h3>{L(lang, tf, te, OBJECTIVES_NL[n][0])}</h3><p>{L(lang, df, de, OBJECTIVES_NL[n][1])}</p></article>'
+        for n, tf, te, df, de in OBJECTIVES)
+    drivers = "".join(
+        f'<article class="mini"><h3>{L(lang, tf, te, DRIVERS_NL[te][0])}</h3><p>{L(lang, df, de, DRIVERS_NL[te][1])}</p></article>'
+        for tf, te, df, de in DRIVERS)
     values = "".join(
-        f'<article class="mini"><h3>{L(lang, a, b)}</h3><p>{L(lang, c, d)}</p></article>'
-        for a, b, c, d in VALUES)
-    body = page_hero(L(lang, "À propos", "About"), L(lang, "Qui sommes-nous ?", "Who we are"),
+        f'<article class="mini"><h3>{L(lang, tf, te, VALUES_NL[te][0])}</h3><p>{L(lang, df, de, VALUES_NL[te][1])}</p></article>'
+        for tf, te, df, de in VALUES)
+    body = page_hero(L(lang, "À propos", "About", "Over ons"), L(lang, "Qui sommes-nous ?", "Who we are", "Wie wij zijn"),
         L(lang, "Une organisation malienne à but non lucratif, apolitique et laïque.",
-          "A Malian non-profit organisation: a non-political, secular association.")) + f'''
+          "A Malian non-profit organisation: a non-political, secular association.",
+          "Een Malinese non-profitorganisatie: een apolitieke, seculiere vereniging.")) + f'''
 <section class="identity-logo"><div class="wrap"><figure class="identity-lockup">{lockup(lang)}<figcaption>{LOGO_ALT}</figcaption></figure></div></section>
 <section class="section"><div class="wrap split">
-  <div class="prose"><p class="kicker">{L(lang,"Notre identité","Our identity")}</p><h2>GARDD-MALI</h2>
+  <div class="prose"><p class="kicker">{L(lang,"Notre identité","Our identity","Onze identiteit")}</p><h2>GARDD-MALI</h2>
     <p>{L(lang,"Le Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) est une organisation malienne à but non lucratif. C’est une association apolitique et laïque.",
-      "Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) is a Malian non-profit organisation. It is a non-political, secular association.")}</p>
+      "Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) is a Malian non-profit organisation. It is a non-political, secular association.",
+      "Groupe Action Recherche pour le Développement Durable au Mali (GARDD-MALI) is een Malinese non-profitorganisatie. Het is een apolitieke en seculiere vereniging.")}</p>
     <p>{L(lang,"GARDD-MALI travaille avec les communautés dans les localités et les régions à travers le Mali.",
-      "GARDD-MALI works with communities in localities and regions across Mali.")}</p>
+      "GARDD-MALI works with communities in localities and regions across Mali.",
+      "GARDD-MALI werkt samen met gemeenschappen in plaatsen en regio’s door heel Mali.")}</p>
     <p class="scope-note">{L(lang,
       f'Zones d’intervention : à travers le Mali — <a href="{href("results", lang, lang)}#carte">voir la carte et les résultats de terrain →</a>',
-      f'Where we work: across Mali — <a href="{href("results", lang, lang)}#map">see the map and field results →</a>')}</p>
+      f'Where we work: across Mali — <a href="{href("results", lang, lang)}#map">see the map and field results →</a>',
+      f'Waar we werken: door heel Mali — <a href="{href("results", lang, lang)}#map">bekijk de kaart en veldresultaten →</a>')}</p>
     <div class="legal-status-box">
-      <h3>{L(lang,"Statut juridique","Legal status")}</h3>
+      <h3>{L(lang,"Statut juridique","Legal status","Juridische status")}</h3>
       <p>{L(lang,
         "Association à but non lucratif régie par la loi n° 04-038 du 5 août 2004 · Récépissé d’enregistrement n° 2021-138/PC-Sik (Sikasso) · Fondée le 7 juillet 2021.",
-        "Non-profit association under Law No. 04-038 of 5 August 2004 · Registration receipt: No. 2021-138/PC-Sik (Sikasso) · Founded: 7 July 2021.")}</p>
+        "Non-profit association under Law No. 04-038 of 5 August 2004 · Registration receipt: No. 2021-138/PC-Sik (Sikasso) · Founded: 7 July 2021.",
+        "Vereniging zonder winstoogmerk onder Wet nr. 04-038 van 5 augustus 2004 · Registratiebewijs: nr. 2021-138/PC-Sik (Sikasso) · Opgericht: 7 juli 2021.")}</p>
     </div>
     <p>{L(lang,"Les communautés sont placées au cœur de chaque intervention, en tant qu’actrices à part entière de leur propre développement.",
-      "Communities are at the heart of every intervention, as full-fledged actors in their own development.")}</p>
+      "Communities are at the heart of every intervention, as full-fledged actors in their own development.",
+      "Gemeenschappen staan centraal bij elke interventie, als volwaardige actoren van hun eigen ontwikkeling.")}</p>
   </div>
-  <div class="prose"><p class="kicker">{L(lang,"Ce qui nous caractérise","What defines us")}</p><h2>{L(lang,"Ancrage et engagement","Roots and commitment")}</h2>
+  <div class="prose"><p class="kicker">{L(lang,"Ce qui nous caractérise","What defines us","Wat ons kenmerkt")}</p><h2>{L(lang,"Ancrage et engagement","Roots and commitment","Verankering en inzet")}</h2>
     <ul class="bullets">
       <li>{L(lang,"Un engagement multisectoriel : développement agricole et élevage, environnement et climat, services sociaux de base, droits humains, gouvernance démocratique et lutte contre les fléaux sociaux.",
-        "A multisectoral commitment: agricultural and livestock development, environment and climate, basic social services, human rights, democratic governance and the fight against social scourges.")}</li>
+        "A multisectoral commitment: agricultural and livestock development, environment and climate, basic social services, human rights, democratic governance and the fight against social scourges.",
+        "Een multisectorale inzet: landbouw- en veeteeltontwikkeling, milieu en klimaat, sociale basisvoorzieningen, mensenrechten, democratisch bestuur en de aanpak van maatschappelijke knelpunten.")}</li>
       <li>{L(lang,"Une priorité aux jeunes et aux femmes : inclusion, justice sociale, égalité des genres et participation citoyenne guident les projets, plaidoyers et actions communautaires.",
-        "A priority on youth and women: inclusion, social justice, gender equality and citizen participation guide GARDD-MALI’s projects, advocacy and community actions.")}</li>
+        "A priority on youth and women: inclusion, social justice, gender equality and citizen participation guide GARDD-MALI’s projects, advocacy and community actions.",
+        "Prioriteit voor jongeren en vrouwen: inclusie, sociale rechtvaardigheid, gendergelijkheid en burgerparticipatie vormen de leidraad voor de projecten, belangenbehartiging en gemeenschapsacties van GARDD-MALI.")}</li>
       <li>{L(lang,"Des partenariats à trois niveaux : collaboration avec des partenaires techniques, financiers et institutionnels locaux, nationaux et internationaux.",
-        "Partnerships at three levels: collaboration with local, national and international technical, financial and institutional partners.")}</li>
+        "Partnerships at three levels: collaboration with local, national and international technical, financial and institutional partners.",
+        "Samenwerking op drie niveaus: partnerschappen met lokale, nationale en internationale technische, financiële en institutionele partners.")}</li>
     </ul>
   </div>
 </div></section>
 <section class="section section-alt"><div class="wrap split">
-  <blockquote class="quote"><p class="kicker">{L(lang,"Notre vision","Our vision")}</p><p>{L(lang,"« Promouvoir le bien-être social et durable des communautés, en leur permettant de satisfaire leurs besoins fondamentaux et d’être pleinement autonomes dans leur développement. »",
-    "“To promote the social and lasting well-being of communities, enabling them to meet their basic needs and be fully self-reliant in their development.”")}</p></blockquote>
-  <div class="prose"><p class="kicker">{L(lang,"Notre raison d’être","Our purpose")}</p><h2>{L(lang,"Notre mission","Our mission")}</h2>
+  <blockquote class="quote"><p class="kicker">{L(lang,"Notre vision","Our vision","Onze visie")}</p><p>{L(lang,"« Promouvoir le bien-être social et durable des communautés, en leur permettant de satisfaire leurs besoins fondamentaux et d’être pleinement autonomes dans leur développement. »",
+    "“To promote the social and lasting well-being of communities, enabling them to meet their basic needs and be fully self-reliant in their development.”",
+    "“Het bevorderen van het sociale en duurzame welzijn van gemeenschappen, zodat zij in hun basisbehoeften kunnen voorzien en volledig zelfredzaam worden in hun ontwikkeling.”")}</p></blockquote>
+  <div class="prose"><p class="kicker">{L(lang,"Notre raison d’être","Our purpose","Ons doel")}</p><h2>{L(lang,"Notre mission","Our mission","Onze missie")}</h2>
     <p>{L(lang,"Provoquer un changement significatif et durable au sein des populations défavorisées, à travers des actions concrètes et soutenables, afin d’améliorer durablement leurs conditions de vie.",
-      "To bring about meaningful and lasting change among disadvantaged populations, through concrete and sustainable actions, in order to durably improve their living conditions.")}</p>
-    <p class="kicker" style="margin-top:1.4rem">{L(lang,"Portée par","Driven by")}</p>
+      "To bring about meaningful and lasting change among disadvantaged populations, through concrete and sustainable actions, in order to durably improve their living conditions.",
+      "Een betekenisvolle en blijvende verandering tot stand brengen voor kwetsbare bevolkingsgroepen, via concrete en duurzame acties, om hun levensomstandigheden duurzaam te verbeteren.")}</p>
+    <p class="kicker" style="margin-top:1.4rem">{L(lang,"Portée par","Driven by","Gedragen door")}</p>
     <div class="mini-grid two">{drivers}</div>
   </div>
 </div></section>
 <section class="section"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Ce que nous visons","What we aim for")}</p><h2>{L(lang,"Nos objectifs","Our objectives")}</h2></div>
+  <div class="section-head"><p class="kicker">{L(lang,"Ce que nous visons","What we aim for","Waar we naar streven")}</p><h2>{L(lang,"Nos objectifs","Our objectives","Onze doelstellingen")}</h2></div>
   <div class="obj-grid">{objectives}</div>
 </div></section>
 <section class="section section-alt"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Notre méthode","Our approach")}</p><h2>{L(lang,"Une approche communautaire et participative","A community-based, participatory approach")}</h2>
+  <div class="section-head"><p class="kicker">{L(lang,"Notre méthode","Our approach","Onze aanpak")}</p><h2>{L(lang,"Une approche communautaire et participative","A community-based, participatory approach","Een gemeenschapsgerichte, participatieve aanpak")}</h2>
   <p>{L(lang,"GARDD-MALI place les communautés au cœur de ses interventions en renforçant leurs capacités, pour qu’elles deviennent pleinement actrices de leur propre développement — à travers des projets multisectoriels, des plaidoyers et des actions communautaires.",
-    "GARDD-MALI places communities at the heart of its interventions by building their capacities, so they become full actors in their own development — through multisectoral projects, advocacy and community actions.")}</p>
+    "GARDD-MALI places communities at the heart of its interventions by building their capacities, so they become full actors in their own development — through multisectoral projects, advocacy and community actions.",
+    "GARDD-MALI plaatst gemeenschappen centraal bij haar interventies door hun capaciteiten te versterken, zodat zij volwaardige actoren van hun eigen ontwikkeling worden — via multisectorale projecten, belangenbehartiging en gemeenschapsacties.")}</p>
   <p>{L(lang,"Collaboration avec des partenaires techniques, financiers et institutionnels — aux niveaux local, national et international — pour amplifier l’impact et assurer la durabilité des actions.",
-    "Collaboration with technical, financial and institutional partners — at local, national and international levels — to amplify impact and ensure the sustainability of our actions.")}</p></div>
+    "Collaboration with technical, financial and institutional partners — at local, national and international levels — to amplify impact and ensure the sustainability of our actions.",
+    "Samenwerking met technische, financiële en institutionele partners — op lokaal, nationaal en internationaal niveau — om de impact te vergroten en de duurzaamheid van onze acties te waarborgen.")}</p></div>
 </div></section>
 <section class="section"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Ce qui nous guide","What guides us")}</p><h2>{L(lang,"Nos valeurs","Our values")}</h2></div>
+  <div class="section-head"><p class="kicker">{L(lang,"Ce qui nous guide","What guides us","Wat ons leidt")}</p><h2>{L(lang,"Nos valeurs","Our values","Onze waarden")}</h2></div>
   <div class="mini-grid values">{values}</div>
 </div></section>
 <section class="section section-alt"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"L’équipe","The team")}</p><h2>{L(lang,"Gouvernance et équipe","Team")}</h2></div>
+  <div class="section-head"><p class="kicker">{L(lang,"L’équipe","The team","Het team")}</p><h2>{L(lang,"Gouvernance et équipe","Team","Team")}</h2></div>
   <div class="team">
-    <article class="person"><div class="avatar" aria-hidden="true">SK</div><h3>Salif KONE</h3><p class="role">{L(lang,"Président","President")}</p></article>
-    <article class="person placeholder"><div class="avatar" aria-hidden="true">+</div><h3>{L(lang,"Autres membres de l’équipe","Additional team members")}</h3><p class="role">{L(lang,"Emplacement réservé","Placeholder")}</p></article>
+    <article class="person"><div class="avatar" aria-hidden="true">SK</div><h3>Salif KONE</h3><p class="role">{L(lang,"Président","President","Voorzitter")}</p></article>
+    <article class="person placeholder"><div class="avatar" aria-hidden="true">+</div><h3>{L(lang,"Autres membres de l’équipe","Additional team members","Overige teamleden")}</h3><p class="role">{L(lang,"Emplacement réservé","Placeholder","Gereserveerde plek")}</p></article>
   </div>
 </div></section>
 {cta_band(lang)}'''
-    return (L(lang, "À propos · GARDD-MALI", "About · GARDD-MALI"),
+    return (L(lang, "À propos · GARDD-MALI", "About · GARDD-MALI", "Over ons · GARDD-MALI"),
             L(lang, "À propos de GARDD-MALI : vision, mission, objectifs, approche communautaire et participative, valeurs et équipe du Groupe Action Recherche pour le Développement Durable au Mali.",
-              "About GARDD-MALI: vision, mission, objectives, community-based participatory approach, values and team of the Action Research Group for Sustainable Development in Mali."), body)
-
+              "About GARDD-MALI: vision, mission, objectives, community-based participatory approach, values and team of the Action Research Group for Sustainable Development in Mali.",
+              "Over GARDD-MALI: visie, missie, doelstellingen, participatieve aanpak, waarden, juridische status en team van Groupe Action Recherche pour le Développement Durable au Mali."), body)
 def programmes(lang):
     items = []
     for i, (ic, anchor, fr, en, bfr, ben) in enumerate(AREAS, 1):
@@ -997,61 +1125,63 @@ def programmes(lang):
 
 def results(lang):
     embassy_cap = L(lang, "Reçu à l’Ambassade des Pays-Bas au Mali, 29 juillet 2026",
-                    "Received at the Embassy of the Netherlands in Mali, July 29, 2026")
-    au_cap = L(lang, "GARDD-MALI à l’Union africaine", "GARDD-MALI at the African Union")
-    cdc_cap = L(lang, "GARDD-MALI à Africa CDC", "GARDD-MALI at Africa CDC")
-    map_id = L(lang, "carte", "map")
-    body = page_hero(L(lang, "Résultats &amp; Impact", "Results &amp; Impact"),
-        L(lang, "Résultats de terrain et impact", "Field results and impact"),
+                    "Received at the Embassy of the Netherlands in Mali, July 29, 2026",
+                    "Ontvangen op de Nederlandse ambassade in Mali, 29 juli 2026")
+    au_cap = L(lang, "GARDD-MALI à l’Union africaine", "GARDD-MALI at the African Union", "GARDD-MALI bij de Afrikaanse Unie")
+    cdc_cap = L(lang, "GARDD-MALI à Africa CDC", "GARDD-MALI at Africa CDC", "GARDD-MALI bij Africa CDC")
+    map_id = L(lang, "carte", "map", "map")
+    body = page_hero(L(lang, "Résultats &amp; Impact", "Results &amp; Impact", "Resultaten &amp; Impact"),
+        L(lang, "Résultats de terrain et impact", "Field results and impact", "Veldresultaten en impact"),
         L(lang, "Chiffres vérifiés, site de reboisement, formations communautaires, carte des interventions et engagement international de GARDD-MALI.",
-          "Verified figures, reforestation site, community training, intervention map and international engagement of GARDD-MALI.")) + f'''
+          "Verified figures, reforestation site, community training, intervention map and international engagement of GARDD-MALI.",
+          "Geverifieerde cijfers, herbebossingslocatie, gemeenschapsopleidingen, kaart van werkgebieden en internationale betrokkenheid van GARDD-MALI.")) + f'''
 <section class="section" id="impact"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Tableau d’impact","Impact dashboard")}</p><h2>{L(lang,"Chiffres clés vérifiés","Verified key figures")}</h2><p>{L(lang,"Des résultats concrets portés avec les communautés locales et nos partenaires au Mali.","Concrete results achieved alongside local communities and partners across Mali.")}</p></div>
+  <div class="section-head"><p class="kicker">{L(lang,"Tableau d’impact","Impact dashboard","Impactoverzicht")}</p><h2>{L(lang,"Chiffres clés vérifiés","Verified key figures","Geverifieerde kerncijfers")}</h2><p>{L(lang,"Des résultats concrets portés avec les communautés locales et nos partenaires au Mali.","Concrete results achieved alongside local communities and partners across Mali.","Concrete resultaten gerealiseerd samen met lokale gemeenschappen en partners door heel Mali.")}</p></div>
   {impact_kpi_cards(lang, compact=False)}
 
-  <div class="section-subhead"><p class="kicker">{L(lang,"Site documenté","Documented site")}</p><h3>{L(lang,"Gomitradougou (cercle de Diéma) — Restauration, eau et formation","Gomitradougou (Diéma circle) — Restoration, water and training")}</h3></div>
+  <div class="section-subhead"><p class="kicker">{L(lang,"Site documenté","Documented site","Gedocumenteerde locatie")}</p><h3>{L(lang,"Gomitradougou (cercle de Diéma) — Restauration, eau et formation","Gomitradougou (Diéma circle) — Restoration, water and training","Gomitradougou (cercle Diéma) — Herstel, water en opleiding")}</h3></div>
 
   <article class="impact-group impact-group-physical" aria-labelledby="grp-physical">
     <header class="impact-group-head">
       <span class="impact-group-letter" aria-hidden="true">A</span>
       <div>
-        <p class="project-kicker">{L(lang,"Cercle de Diéma · Gomitradougou","Diéma circle · Gomitradougou")}</p>
-        <h4 id="grp-physical">{L(lang,"Réalisations physiques","Physical achievements")}</h4>
+        <p class="project-kicker">{L(lang,"Cercle de Diéma · Gomitradougou","Diéma circle · Gomitradougou","Cercle Diéma · Gomitradougou")}</p>
+        <h4 id="grp-physical">{L(lang,"Réalisations physiques","Physical achievements","Fysieke resultaten")}</h4>
       </div>
     </header>
     <div class="impact-group-body impact-group-body-physical">
       <div class="phys-col">
         <div class="phys-stats">
           <div class="phys-stat phys-stat-land">
-            <p class="phys-tag">{L(lang,"Restauration des terres et reboisement","Land restoration &amp; reforestation")}</p>
+            <p class="phys-tag">{L(lang,"Restauration des terres et reboisement","Land restoration &amp; reforestation","Landherstel &amp; herbebossing")}</p>
             <p class="phys-num">20 ha</p>
-            <p class="phys-text">{L(lang,"<strong>20 hectares aménagés</strong> : 19 ha de reboisement et 1 ha de maraîchage communautaire.","<strong>20 hectares developed</strong> in total: 19 ha of reforestation and 1 ha of community market gardening.")}</p>
-            <div class="split-bar" role="img" aria-label="{L(lang,"19 ha de reboisement et 1 ha de maraîchage communautaire","19 ha reforestation and 1 ha community market gardening")}">
+            <p class="phys-text">{L(lang,"<strong>20 hectares aménagés</strong> : 19 ha de reboisement et 1 ha de maraîchage communautaire.","<strong>20 hectares developed</strong> in total: 19 ha of reforestation and 1 ha of community market gardening.","<strong>20 hectare ingericht</strong> in totaal: 19 ha herbebossing en 1 ha gemeenschappelijke groenteteelt.")}</p>
+            <div class="split-bar" role="img" aria-label="{L(lang,"19 ha de reboisement et 1 ha de maraîchage communautaire","19 ha reforestation and 1 ha community market gardening","19 ha herbebossing en 1 ha gemeenschappelijke groenteteelt")}">
               <span class="split-seg split-forest" style="width:95%"></span><span class="split-seg split-garden" style="width:5%"></span>
             </div>
             <ul class="split-legend">
-              <li><span class="leg-dot split-forest" aria-hidden="true"></span>{L(lang,"19 ha de reboisement","19 ha reforestation")}</li>
-              <li><span class="leg-dot split-garden" aria-hidden="true"></span>{L(lang,"1 ha de maraîchage communautaire","1 ha community market gardening")}</li>
+              <li><span class="leg-dot split-forest" aria-hidden="true"></span>{L(lang,"19 ha de reboisement","19 ha reforestation","19 ha herbebossing")}</li>
+              <li><span class="leg-dot split-garden" aria-hidden="true"></span>{L(lang,"1 ha de maraîchage communautaire","1 ha community market gardening","1 ha gemeenschappelijke groenteteelt")}</li>
             </ul>
           </div>
           <div class="phys-pair">
             <div class="phys-stat">
-              <p class="phys-num">{L(lang,"7 000","7,000")}</p>
-              <p class="phys-text">{L(lang,"<strong>arbres plantés</strong> (11 espèces locales) adaptées au climat sahélien.","<strong>trees planted</strong> (11 local species) adapted to the Sahelian climate.")}</p>
+              <p class="phys-num">{L(lang,"7 000","7,000","7.000")}</p>
+              <p class="phys-text">{L(lang,"<strong>arbres plantés</strong> (11 espèces locales) adaptées au climat sahélien.","<strong>trees planted</strong> (11 local species) adapted to the Sahelian climate.","<strong>bomen geplant</strong> (11 inheemse soorten) aangepast aan het Sahelklimaat.")}</p>
             </div>
             <div class="phys-stat phys-stat-water">
-              <p class="phys-tag">{L(lang,"Accès à l’eau","Access to water")}</p>
+              <p class="phys-tag">{L(lang,"Accès à l’eau","Access to water","Toegang tot water")}</p>
               <p class="phys-num">2</p>
-              <p class="phys-text">{L(lang,"<strong>forages réalisés et équipés de bornes-fontaines</strong>.","<strong>boreholes built and equipped with water standpipes</strong>.")}</p>
+              <p class="phys-text">{L(lang,"<strong>forages réalisés et équipés de bornes-fontaines</strong>.","<strong>boreholes built and equipped with water standpipes</strong>.","<strong>waterputten aangelegd en uitgerust met tappunten</strong>.")}</p>
             </div>
           </div>
-          <p class="phys-note">{L(lang,"Première pépinière communautaire : 2 000 plants forestiers et fruitiers produits.","First community nursery: 2,000 forest and fruit seedlings produced.")}</p>
+          <p class="phys-note">{L(lang,"Première pépinière communautaire : 2 000 plants forestiers et fruitiers produits.","First community nursery: 2,000 forest and fruit seedlings produced.","Eerste gemeenschapskwekerij: 2.000 bos- en fruitboomzaailingen gekweekt.")}</p>
         </div>
       </div>
       <div class="chart-card chart-card-nested">
         <div class="chart-head">
-          <h3>{L(lang,"Arbres plantés par espèce à Diéma (Gomitradougou)","Trees planted by species in Diéma (Gomitradougou)")}</h3>
-          <p class="chart-sub">{L(lang,"7 000 arbres plantés, répartis sur 11 espèces locales","7,000 trees planted across 11 local species")}</p>
+          <h3>{L(lang,"Arbres plantés par espèce à Diéma (Gomitradougou)","Trees planted by species in Diéma (Gomitradougou)","Geplante bomen per soort in Diéma (Gomitradougou)")}</h3>
+          <p class="chart-sub">{L(lang,"7 000 arbres plantés, répartis sur 11 espèces locales","7,000 trees planted across 11 local species","7.000 bomen geplant, verdeeld over 11 inheemse soorten")}</p>
         </div>
         {species_bar_svg(lang)}
       </div>
@@ -1062,32 +1192,32 @@ def results(lang):
     <header class="impact-group-head">
       <span class="impact-group-letter" aria-hidden="true">B</span>
       <div>
-        <p class="project-kicker">{L(lang,"Bénéficiaires des formations","Training beneficiaries")}</p>
-        <h4 id="grp-training">{L(lang,"Formations et autonomisation des femmes","Training &amp; women’s empowerment")}</h4>
+        <p class="project-kicker">{L(lang,"Bénéficiaires des formations","Training beneficiaries","Deelnemers aan opleidingen")}</p>
+        <h4 id="grp-training">{L(lang,"Formations et autonomisation des femmes","Training &amp; women’s empowerment","Opleidingen &amp; versterking van vrouwen")}</h4>
       </div>
     </header>
     <div class="impact-group-body impact-group-body-training">
       <div class="train-col">
-        <p class="train-total"><span class="phys-num">59</span> <span>{L(lang,"<strong>personnes formées</strong> : 41 femmes, 16 hommes et 2 représentants institutionnels.","<strong>people trained</strong> in total: 41 women, 16 men and 2 institutional representatives.")}</span></p>
-        <p class="train-date">{L(lang,"Formation communautaire, 26–30 mars 2026, Gomitradougou.","Community training, 26–30 March 2026, Gomitradougou.")}</p>
+        <p class="train-total"><span class="phys-num">59</span> <span>{L(lang,"<strong>personnes formées</strong> : 41 femmes, 16 hommes et 2 représentants institutionnels.","<strong>people trained</strong> in total: 41 women, 16 men and 2 institutional representatives.","<strong>mensen opgeleid</strong> in totaal: 41 vrouwen, 16 mannen en 2 institutionele vertegenwoordigers.")}</span></p>
+        <p class="train-date">{L(lang,"Formation communautaire, 26–30 mars 2026, Gomitradougou.","Community training, 26–30 March 2026, Gomitradougou.","Gemeenschapsopleiding, 26–30 maart 2026, Gomitradougou.")}</p>
         <div class="benef-tiles">
-          <div class="benef-tile benef-women"><p class="benef-num">41</p><p class="benef-label">{L(lang,"Femmes","Women")}</p><p class="benef-pct">{L(lang,"69,5 %","69.5%")}</p></div>
-          <div class="benef-tile benef-men"><p class="benef-num">16</p><p class="benef-label">{L(lang,"Hommes","Men")}</p><p class="benef-pct">{L(lang,"27,1 %","27.1%")}</p></div>
-          <div class="benef-tile benef-inst"><p class="benef-num">2</p><p class="benef-label">{L(lang,"Représentants institutionnels","Institutional representatives")}</p><p class="benef-pct">{L(lang,"3,4 %","3.4%")}</p></div>
+          <div class="benef-tile benef-women"><p class="benef-num">41</p><p class="benef-label">{L(lang,"Femmes","Women","Vrouwen")}</p><p class="benef-pct">{L(lang,"69,5 %","69.5%","69,5%")}</p></div>
+          <div class="benef-tile benef-men"><p class="benef-num">16</p><p class="benef-label">{L(lang,"Hommes","Men","Mannen")}</p><p class="benef-pct">{L(lang,"27,1 %","27.1%","27,1%")}</p></div>
+          <div class="benef-tile benef-inst"><p class="benef-num">2</p><p class="benef-label">{L(lang,"Représentants institutionnels","Institutional representatives","Institutionele vertegenwoordigers")}</p><p class="benef-pct">{L(lang,"3,4 %","3.4%","3,4%")}</p></div>
         </div>
-        <div class="split-bar split-bar-benef" role="img" aria-label="{L(lang,"41 femmes (69,5 %), 16 hommes (27,1 %) et 2 représentants institutionnels (3,4 %)","41 women (69.5%), 16 men (27.1%) and 2 institutional representatives (3.4%)")}">
+        <div class="split-bar split-bar-benef" role="img" aria-label="{L(lang,"41 femmes (69,5 %), 16 hommes (27,1 %) et 2 représentants institutionnels (3,4 %)","41 women (69.5%), 16 men (27.1%) and 2 institutional representatives (3.4%)","41 vrouwen (69,5%), 16 mannen (27,1%) en 2 institutionele vertegenwoordigers (3,4%)")}">
           <span class="split-seg benef-women" style="width:69.49%"></span><span class="split-seg benef-men" style="width:27.12%"></span><span class="split-seg benef-inst" style="width:3.39%"></span>
         </div>
-        <p class="women-highlight">{L(lang,"<strong>41 femmes (69,5 %)</strong> parmi les personnes formées : les femmes sont au cœur de l’autonomisation communautaire.","<strong>41 women (69.5%)</strong> of the people trained: women are at the heart of community empowerment.")}</p>
+        <p class="women-highlight">{L(lang,"<strong>41 femmes (69,5 %)</strong> parmi les personnes formées : les femmes sont au cœur de l’autonomisation communautaire.","<strong>41 women (69.5%)</strong> of the people trained: women are at the heart of community empowerment.","<strong>41 vrouwen (69,5%)</strong> van de opgeleide deelnemers: vrouwen staan centraal in de versterking van de gemeenschap.")}</p>
         <div class="fund-stat">
           <p class="phys-num">33</p>
-          <p class="phys-text">{L(lang,"<strong>personnes formées à la gestion des caisses communautaires</strong>.","<strong>people trained in community fund management</strong>.")}</p>
+          <p class="phys-text">{L(lang,"<strong>personnes formées à la gestion des caisses communautaires</strong>.","<strong>people trained in community fund management</strong>.","<strong>mensen opgeleid in het beheer van gemeenschapskassen</strong>.")}</p>
         </div>
       </div>
       <div class="chart-card chart-card-donut chart-card-nested">
         <div class="chart-head">
-          <h3>{L(lang,"Participants à la formation de mars 2026","March 2026 training participants")}</h3>
-          <p class="chart-sub">{L(lang,"Gomitradougou (26–30 mars 2026) · 59 personnes formées","Gomitradougou (26–30 March 2026) · 59 people trained")}</p>
+          <h3>{L(lang,"Participants à la formation de mars 2026","March 2026 training participants","Deelnemers aan de opleiding van maart 2026")}</h3>
+          <p class="chart-sub">{L(lang,"Gomitradougou (26–30 mars 2026) · 59 personnes formées","Gomitradougou (26–30 March 2026) · 59 people trained","Gomitradougou (26–30 maart 2026) · 59 mensen opgeleid")}</p>
         </div>
         {training_donut_svg(lang)}
       </div>
@@ -1098,36 +1228,37 @@ def results(lang):
 <section class="section" id="{map_id}"><div class="wrap">
   <div class="section-head">
     <div class="section-head-row">
-      <p class="kicker">{L(lang,"Zones d’intervention","Areas of intervention")}</p>
-      <span class="coverage-pill">{L(lang,"11 régions + District de Bamako","11 regions + Bamako District")}</span>
+      <p class="kicker">{L(lang,"Zones d’intervention","Areas of intervention","Werkgebieden")}</p>
+      <span class="coverage-pill">{L(lang,"11 régions + District de Bamako","11 regions + Bamako District","11 regio’s + District Bamako")}</span>
     </div>
-    <h2>{L(lang,"Zones d’intervention au Mali","Areas of intervention in Mali")}</h2>
-    <p>{L(lang,"GARDD-MALI est présent dans 11 régions et le District de Bamako (découpage administratif de 2023). Les chiffres de projet détaillés sur cette page proviennent du site actuellement documenté de Gomitradougou (cercle de Diéma).","GARDD-MALI operates across 11 regions and the Bamako District (2023 administrative division). The detailed project figures shown on this page come from the currently documented Gomitradougou site (Diéma cercle).")}</p>
+    <h2>{L(lang,"Zones d’intervention au Mali","Areas of intervention in Mali","Werkgebieden in Mali")}</h2>
+    <p>{L(lang,"GARDD-MALI est présent dans 11 régions et le District de Bamako (découpage administratif de 2023). Les chiffres de projet détaillés sur cette page proviennent du site actuellement documenté de Gomitradougou (cercle de Diéma).","GARDD-MALI operates across 11 regions and the Bamako District (2023 administrative division). The detailed project figures shown on this page come from the currently documented Gomitradougou site (Diéma cercle).","GARDD-MALI is actief in 11 regio’s en het District Bamako (bestuurlijke indeling van 2023). De gedetailleerde projectcijfers op deze pagina zijn afkomstig van de gedocumenteerde locatie Gomitradougou (cercle Diéma).")}</p>
   </div>
   {mali_map_svg(lang)}
 </div></section>
 
 <section class="section section-alt"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Sur le terrain","In the field")}</p><h2>{L(lang,"Activités de terrain et actions communautaires","Field activities and community action")}</h2><p>{L(lang,"Jardins maraîchers, agroécologie, préparation de plants, plantation d’arbres et travaux communautaires au Mali.","Market gardens, agroecology, seedling preparation, tree planting and community field work in Mali.")}</p></div>
+  <div class="section-head"><p class="kicker">{L(lang,"Sur le terrain","In the field","In het veld")}</p><h2>{L(lang,"Activités de terrain et actions communautaires","Field activities and community action","Veldactiviteiten en gemeenschapsacties")}</h2><p>{L(lang,"Jardins maraîchers, agroécologie, préparation de plants, plantation d’arbres et travaux communautaires au Mali.","Market gardens, agroecology, seedling preparation, tree planting and community field work in Mali.","Moestuinen, agro-ecologie, zaailingen voorbereiden, bomen planten en gemeenschappelijk veldwerk in Mali.")}</p></div>
   {field_grid(lang, [f[0] for f in FIELD])}
   <p class="gallery-note">{L(lang,"D’autres photos et récits de projets seront ajoutés au fur et à mesure de leur validation par GARDD-MALI.",
-    "More photos and project stories will be added as GARDD-MALI approves them.")}</p>
+    "More photos and project stories will be added as GARDD-MALI approves them.",
+    "Meer foto’s en projectverhalen worden toegevoegd zodra GARDD-MALI deze heeft goedgekeurd.")}</p>
 </div></section>
 
 <section class="section"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Engagement international","International engagement")}</p><h2>{L(lang,"Rencontres et représentations","Meetings and representation")}</h2><p>{L(lang,"GARDD-MALI porte la voix des communautés auprès de ses partenaires au Mali et à l’international.","GARDD-MALI brings the voice of communities to its partners in Mali and internationally.")}</p></div>
+  <div class="section-head"><p class="kicker">{L(lang,"Engagement international","International engagement","Internationale betrokkenheid")}</p><h2>{L(lang,"Rencontres et représentations","Meetings and representation","Ontmoetingen en vertegenwoordiging")}</h2><p>{L(lang,"GARDD-MALI porte la voix des communautés auprès de ses partenaires au Mali et à l’international.","GARDD-MALI brings the voice of communities to its partners in Mali and internationally.","GARDD-MALI brengt de stem van gemeenschappen over bij partners in Mali en daarbuiten.")}</p></div>
   <div class="engage-grid">
     {photo_figure(lang, "assets/img/ambassade-pays-bas-2026.jpg", 1200, 900, embassy_cap, embassy_cap)}
     {photo_figure(lang, "assets/img/union-africaine.jpg", 1200, 1600, au_cap, au_cap, True)}
     {photo_figure(lang, "assets/img/africa-cdc.jpg", 1200, 1600, cdc_cap, cdc_cap, True)}
   </div>
-  <div class="actions"><a class="btn btn-ghost" href="{href("events", lang, lang)}">{L(lang,"Voir les événements et visites","See events and visits")}</a></div>
+  <div class="actions"><a class="btn btn-ghost" href="{href("events", lang, lang)}">{L(lang,"Voir les événements et visites","See events and visits","Bekijk evenementen en bezoeken (EN)")}</a></div>
 </div></section>
 {cta_band(lang)}'''
-    return (L(lang, "Résultats & Impact · GARDD-MALI", "Results & Impact · GARDD-MALI"),
+    return (L(lang, "Résultats & Impact · GARDD-MALI", "Results & Impact · GARDD-MALI", "Resultaten & Impact · GARDD-MALI"),
             L(lang, "Impact vérifié et résultats de terrain de GARDD-MALI : présence dans 11 régions et le District de Bamako, 20 ha aménagés à Gomitradougou (19 ha de reboisement, 1 ha de maraîchage), 7 000 arbres plantés, 2 forages équipés de bornes-fontaines et 59 personnes formées.",
-              "Verified impact and field results of GARDD-MALI: active across 11 regions and Bamako District, 20 ha developed in Gomitradougou (19 ha reforestation, 1 ha market gardening), 7,000 trees planted, 2 boreholes with water standpipes and 59 people trained."), body)
-
+              "Verified impact and field results of GARDD-MALI: active across 11 regions and Bamako District, 20 ha developed in Gomitradougou (19 ha reforestation, 1 ha market gardening), 7,000 trees planted, 2 boreholes with water standpipes and 59 people trained.",
+              "Geverifieerde impact en veldresultaten van GARDD-MALI: actief in 11 regio’s en District Bamako, 20 ha ingericht in Gomitradougou (19 ha herbebossing, 1 ha groenteteelt), 7.000 bomen geplant, 2 waterputten met tappunten en 59 mensen opgeleid."), body)
 PUB_CATS = [
  ("research", "Articles scientifiques &amp; recherche", "Scientific articles &amp; research papers"),
  ("analysis", "Analyses &amp; tribunes", "Analyses &amp; opinion"),
@@ -1313,47 +1444,53 @@ PARTNERS_NETWORKS = [
         "h": 480,
         "pill_fr": "Membre du réseau",
         "pill_en": "Network member",
+        "pill_nl": "Netwerklid",
         "name_fr": "COACPS",
         "name_en": "COACPS",
+        "name_nl": "COACPS",
         "alt_fr": "Logo de la Coalition des Organisations Africaines pour le Climat, la Paix et la Sécurité (COACPS)",
         "alt_en": "Logo of the Coalition of African Organisations for Climate, Peace and Security (COACPS)",
+        "alt_nl": "Logo van de Coalition of African Organisations for Climate, Peace and Security (COACPS)",
         "caption_fr": "Coalition des Organisations Africaines pour le Climat, la Paix et la Sécurité (COACPS) : réseau panafricain engagé face aux défis du changement climatique, de la paix et de la sécurité en Afrique.",
         "caption_en": "Coalition of African Organisations for Climate, Peace and Security (COACPS): a pan-African network addressing climate change, peacebuilding and security challenges across Africa.",
+        "caption_nl": "Coalition of African Organisations for Climate, Peace and Security (COACPS): een pan-Afrikaans netwerk dat zich inzet voor klimaatverandering, vredesopbouw en veiligheidsvraagstukken in Afrika.",
     },
 ]
 
 def partner(lang):
     t = T[lang]
     cards = "".join(
-        f'<article class="ptype"><h3>{L(lang, a, b)}</h3><p>{L(lang, c, d)}</p></article>'
+        f'<article class="ptype"><h3>{L(lang, a, b, WHY_NL[b][0])}</h3><p>{L(lang, c, d, WHY_NL[b][1])}</p></article>'
         for a, b, c, d in WHY)
     net_cards = "".join(f'''<article class="network-card">
       <div class="network-logo-frame">
-        <img src="{asset(p["img"], lang)}" width="{p["w"]}" height="{p["h"]}" alt="{L(lang, p["alt_fr"], p["alt_en"])}" loading="lazy" decoding="async">
+        <img src="{asset(p["img"], lang)}" width="{p["w"]}" height="{p["h"]}" alt="{L(lang, p["alt_fr"], p["alt_en"], p["alt_nl"])}" loading="lazy" decoding="async">
       </div>
       <div class="network-body">
-        <span class="network-pill">{L(lang, p["pill_fr"], p["pill_en"])}</span>
-        <h3>{L(lang, p["name_fr"], p["name_en"])}</h3>
-        <p>{L(lang, p["caption_fr"], p["caption_en"])}</p>
+        <span class="network-pill">{L(lang, p["pill_fr"], p["pill_en"], p["pill_nl"])}</span>
+        <h3>{L(lang, p["name_fr"], p["name_en"], p["name_nl"])}</h3>
+        <p>{L(lang, p["caption_fr"], p["caption_en"], p["caption_nl"])}</p>
       </div>
     </article>''' for p in PARTNERS_NETWORKS)
-    body = page_hero(L(lang, "Partenariats", "Partner"), L(lang, "Pourquoi collaborer avec GARDD-MALI ?", "Why partner with GARDD-MALI?"),
+    body = page_hero(L(lang, "Partenariats", "Partner", "Samenwerken"), L(lang, "Pourquoi collaborer avec GARDD-MALI ?", "Why partner with GARDD-MALI?", "Waarom samenwerken met GARDD-MALI?"),
         L(lang, "Un partenaire fiable, ancré auprès des communautés à travers le Mali.",
-          "A reliable partner, rooted with communities across Mali.")) + f'''
+          "A reliable partner, rooted with communities across Mali.",
+          "Een betrouwbare partner, geworteld in gemeenschappen door heel Mali.")) + f'''
 <section class="section"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Un partenaire fiable","A reliable partner")}</p><h2>{L(lang,"Six raisons de collaborer","Six reasons to work together")}</h2></div>
+  <div class="section-head"><p class="kicker">{L(lang,"Un partenaire fiable","A reliable partner","Een betrouwbare partner")}</p><h2>{L(lang,"Six raisons de collaborer","Six reasons to work together","Zes redenen om samen te werken")}</h2></div>
   <div class="partner-types">{cards}</div>
-  <div class="actions"><a class="btn btn-primary" href="mailto:{EMAIL}?subject={t["subj_partner"]}">{L(lang,"Proposer un partenariat","Propose a partnership")}</a><a class="btn btn-ghost" href="{href("support", lang, lang)}">{L(lang,"Nous soutenir","Support us")}</a></div>
-  <p style="margin-top:1rem;color:var(--muted)">{L(lang,"Adresse e-mail :","Email address:")} <a href="mailto:{EMAIL}">{EMAIL.replace("@", "@<wbr>")}</a></p>
+  <div class="actions"><a class="btn btn-primary" href="mailto:{EMAIL}?subject={t["subj_partner"]}">{L(lang,"Proposer un partenariat","Propose a partnership","Stel een samenwerking voor")}</a><a class="btn btn-ghost" href="{href("support", lang, lang)}">{L(lang,"Nous soutenir","Support us","Steun ons (EN)")}</a></div>
+  <p style="margin-top:1rem;color:var(--muted)">{L(lang,"Adresse e-mail :","Email address:","E-mailadres:")} <a href="mailto:{EMAIL}">{EMAIL.replace("@", "@<wbr>")}</a></p>
 </div></section>
-<section class="section section-alt" id="{L(lang,"reseaux","networks")}"><div class="wrap">
-  <div class="section-head"><p class="kicker">{L(lang,"Réseaux &amp; coalitions","Networks &amp; coalitions")}</p><h2>{L(lang,"Nos partenaires et réseaux","Our partners &amp; networks")}</h2></div>
+<section class="section section-alt" id="{L(lang,"reseaux","networks","networks")}"><div class="wrap">
+  <div class="section-head"><p class="kicker">{L(lang,"Réseaux &amp; coalitions","Networks &amp; coalitions","Netwerken &amp; coalities")}</p><h2>{L(lang,"Nos partenaires et réseaux","Our partners &amp; networks","Onze partners &amp; netwerken")}</h2></div>
   <div class="networks-grid">{net_cards}</div>
 </div></section>
 {cta_band(lang)}'''
-    return (L(lang, "Partenariats · GARDD-MALI", "Partner · GARDD-MALI"),
+    return (L(lang, "Partenariats · GARDD-MALI", "Partner · GARDD-MALI", "Samenwerken · GARDD-MALI"),
             L(lang, "Devenir partenaire de GARDD-MALI : une présence auprès des communautés à travers le Mali, gouvernance participative, approche multisectorielle et engagement des jeunes et des femmes.",
-              "Partner with GARDD-MALI: a presence alongside communities across Mali, participatory governance, a multisectoral approach and engaged youth and women."), body)
+              "Partner with GARDD-MALI: a presence alongside communities across Mali, participatory governance, a multisectoral approach and engaged youth and women.",
+              "Samenwerken met GARDD-MALI: aanwezig naast gemeenschappen door heel Mali, participatief bestuur, een multisectorale aanpak en betrokken jongeren en vrouwen."), body)
 
 def support(lang):
     t = T[lang]
@@ -1545,13 +1682,17 @@ def write_sitemap(root):
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for key, fr, en in PAIRS:
         fr_url, en_url = public_url(fr), public_url(en)
-        for url in (fr_url, en_url):
+        nl_url = public_url(NL_FILES[key]) if key in NL_FILES else None
+        urls = (fr_url, en_url, nl_url) if nl_url else (fr_url, en_url)
+        for url in urls:
             lines.append("  <url>")
             lines.append(f"    <loc>{url}</loc>")
             if key in SITEMAP_LASTMOD:
                 lines.append(f"    <lastmod>{SITEMAP_LASTMOD[key]}</lastmod>")
             lines.append(f'    <xhtml:link rel="alternate" hreflang="fr" href="{fr_url}"/>')
             lines.append(f'    <xhtml:link rel="alternate" hreflang="en" href="{en_url}"/>')
+            if nl_url:
+                lines.append(f'    <xhtml:link rel="alternate" hreflang="nl" href="{nl_url}"/>')
             lines.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{fr_url}"/>')
             lines.append("  </url>")
     lines.append("</urlset>")
@@ -1565,16 +1706,22 @@ def write_robots(root):
 def main():
     root = os.path.dirname(os.path.abspath(__file__))
     os.makedirs(os.path.join(root, "en"), exist_ok=True)
+    os.makedirs(os.path.join(root, "nl"), exist_ok=True)
     os.makedirs(os.path.join(root, "assets"), exist_ok=True)
+    count = 0
     for key, fr, en in PAIRS:
-        for lang, path in (("fr", fr), ("en", en)):
+        targets = [("fr", fr), ("en", en)]
+        if key in NL_FILES:
+            targets.append(("nl", NL_FILES[key]))
+        for lang, path in targets:
             title, desc, body = BUILDERS[key](lang)
             with open(os.path.join(root, path), "w", encoding="utf-8") as f:
                 f.write(layout(lang, key, title, desc, body))
+            count += 1
     open(os.path.join(root, ".nojekyll"), "w").close()
     write_sitemap(root)
     write_robots(root)
-    print("built", len(PAIRS) * 2, "pages")
+    print("built", count, "pages")
 
 if __name__ == "__main__":
     main()
