@@ -753,25 +753,26 @@ p{margin:0 0 1.1em}
   .network-logo-frame img{max-width:168px}
 }
 
-/* Round 14: 3-language switcher mobile fit & subtle (EN) fallback tag on NL pages */
+/* Round 14 & 15: 4-language switcher (FR|EN|NL|ES) fit on 1280px desktop & 375px mobile + subtle (EN) fallback tag */
 .en-tag{font-size:.76em;opacity:.72;font-weight:500;letter-spacing:0}
 .kpi-sub{overflow-wrap:anywhere}
 @media (min-width:1081px){
-  html[lang="nl"] .header-inner{gap:.45rem}
-  html[lang="nl"] .brand{gap:.5rem}
-  html[lang="nl"] .brand .emblem{width:36px;height:36px}
-  html[lang="nl"] .brand-name{font-size:1.12rem}
-  html[lang="nl"] .brand-sub{display:none}
-  html[lang="nl"] .nav ul{gap:.05rem}
-  html[lang="nl"] .nav a{padding:.38rem .36rem;font-size:.81rem;white-space:nowrap}
-  html[lang="nl"] .lang a,html[lang="nl"] .lang span{min-width:26px;padding:0 .3rem;font-size:.8rem}
+  .lang a,.lang span{min-width:26px;padding:0 .32rem;font-size:.8rem}
+  html[lang="nl"] .header-inner,html[lang="es"] .header-inner{gap:.42rem}
+  html[lang="nl"] .brand,html[lang="es"] .brand{gap:.48rem}
+  html[lang="nl"] .brand .emblem,html[lang="es"] .brand .emblem{width:34px;height:34px}
+  html[lang="nl"] .brand-name,html[lang="es"] .brand-name{font-size:1.08rem}
+  html[lang="nl"] .brand-sub,html[lang="es"] .brand-sub{display:none}
+  html[lang="nl"] .nav ul,html[lang="es"] .nav ul{gap:.04rem}
+  html[lang="nl"] .nav a,html[lang="es"] .nav a{padding:.36rem .34rem;font-size:.79rem;white-space:nowrap}
+  html[lang="nl"] .lang a,html[lang="nl"] .lang span,html[lang="es"] .lang a,html[lang="es"] .lang span{min-width:24px;padding:0 .26rem;font-size:.78rem}
 }
 @media (max-width:440px){
-  .header-inner{gap:.4rem}
-  .brand{gap:.4rem}
-  .brand .emblem{width:30px;height:30px}
-  .brand-name{font-size:1.02rem}
+  .header-inner{gap:.32rem}
+  .brand{gap:.34rem}
+  .brand .emblem{width:28px;height:28px}
+  .brand-name{font-size:.94rem}
   .lang{padding:2px}
-  .lang a,.lang span{min-width:25px;height:26px;padding:0 .28rem;font-size:.78rem}
-  .menu-btn{padding:.44rem .65rem;font-size:.82rem;gap:.35rem}
+  .lang a,.lang span{min-width:22px;height:25px;padding:0 .22rem;font-size:.73rem}
+  .menu-btn{padding:.4rem .56rem;font-size:.78rem;gap:.3rem}
 }
