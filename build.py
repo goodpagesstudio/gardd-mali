@@ -482,7 +482,7 @@ FIELD_NL = {
 }
 IMPACT_KPIS_NL = [
     ("800+", "Vrijwilligers door heel Mali", "Landelijk vrijwilligersnetwerk"),
-    ("60+", "Aangesloten organisaties", "Biodiversiteitsobservatorium"),
+    ("60+", "Aangesloten organisaties", "Observatorium voor biodiversiteit"),
     ("20 ha", "Hectare ingericht", "19 ha herbebossing · 1 ha groenteteelt (Diéma)"),
     ("7.000", "Bomen geplant", "11 inheemse soorten, Diéma"),
     ("2", "Waterputten met tappunten", "Toegang tot water, Diéma (Gomitradougou)"),
@@ -1019,7 +1019,7 @@ def home(lang):
     return title, desc, body
 def about(lang):
     objectives = "".join(
-        f'<article class="obj"><span class="num">{n}</span><h3>{L(lang, tf, te, OBJECTIVES_NL[n][0])}</h3><p>{L(lang, df, de, OBJECTIVES_NL[n][1])}</p></article>'
+        f'<article class="obj"><span class="obj-n">{n}</span><div><h3>{L(lang, tf, te, OBJECTIVES_NL[n][0])}</h3><p>{L(lang, df, de, OBJECTIVES_NL[n][1])}</p></div></article>'
         for n, tf, te, df, de in OBJECTIVES)
     drivers = "".join(
         f'<article class="mini"><h3>{L(lang, tf, te, DRIVERS_NL[te][0])}</h3><p>{L(lang, df, de, DRIVERS_NL[te][1])}</p></article>'
